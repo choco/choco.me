@@ -5,7 +5,7 @@
 
 /* The site's own values in Nightcap's scope: its button hover and the macOS scene, as Nightcap's
    site draws them. */
-.nc-scope {
+.nightcap-scope {
 	--nav-hover: rgba(11, 19, 48, 0.07);
 	--scene-bar: rgba(246, 246, 248, 0.74);
 	--scene-pressed: rgba(0, 0, 0, 0.13);
@@ -18,7 +18,7 @@
 		linear-gradient(165deg, #b9c9ef 0%, #dfe6f6 60%, #eef1f8 100%);
 }
 @media (prefers-color-scheme: dark) {
-	:root:not([data-theme="light"]) .nc-scope {
+	:root:not([data-theme="light"]) .nightcap-scope {
 		--nav-hover: rgba(238, 241, 250, 0.09);
 		--scene-bar: rgba(28, 30, 44, 0.66);
 		--scene-pressed: rgba(255, 255, 255, 0.2);
@@ -31,7 +31,7 @@
 			linear-gradient(165deg, #22356b 0%, #131e42 55%, #0b1330 100%);
 	}
 }
-:root[data-theme="dark"] .nc-scope {
+:root[data-theme="dark"] .nightcap-scope {
 	--nav-hover: rgba(238, 241, 250, 0.09);
 	--scene-bar: rgba(28, 30, 44, 0.66);
 	--scene-pressed: rgba(255, 255, 255, 0.2);
@@ -95,7 +95,7 @@
 			font-size: 58px;
 		}
 		.display-l,
-		.nc-scope .display-l {
+		.nightcap-scope .display-l {
 			font-size: 40px;
 		}
 	}

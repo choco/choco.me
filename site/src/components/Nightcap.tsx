@@ -40,7 +40,7 @@ export function Nightcap() {
 	return (
 		<section
 			id="nightcap"
-			className="nc-scope"
+			className="nightcap-scope"
 			aria-labelledby="nightcap-title"
 		>
 			<div className={styles.scallopTop} aria-hidden="true" />

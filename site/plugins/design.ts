@@ -26,16 +26,21 @@ const choco = {
 	styles: fileURLToPath(new URL("../src/styles/", import.meta.url)),
 	output: fileURLToPath(new URL("../src/styles/tokens.css", import.meta.url)),
 };
-const nightcap = {
-	vendor: fileURLToPath(new URL("../vendor/nightcap/", import.meta.url)),
-	tokens: fileURLToPath(
-		new URL("../vendor/nightcap/tokens.json", import.meta.url),
-	),
-	licences: fileURLToPath(
-		new URL("../vendor/nightcap/licenses/", import.meta.url),
-	),
-	output: fileURLToPath(new URL("../src/styles/nightcap.css", import.meta.url)),
-};
+const vendor = fileURLToPath(new URL("../vendor/", import.meta.url));
+
+/** Each product whose section wears its own design system, vendored in site/vendor/<product>/
+ *  and scoped to the section's `<product>-scope` class. */
+const products = readdirSync(vendor, { withFileTypes: true })
+	.filter((entry) => entry.isDirectory())
+	.map(({ name }) => ({
+		name,
+		dir: `${vendor}${name}/`,
+		tokens: `${vendor}${name}/tokens.json`,
+		licences: `${vendor}${name}/licenses/`,
+		output: `${choco.styles}${name}.css`,
+		scope: `.${name}-scope`,
+	}));
+type Product = (typeof products)[number];
 
 type Value = string | { light: string; dark: string };
 interface Token<V = string> {
@@ -121,7 +126,7 @@ function themed(
 function themeRules(
 	file: string,
 	tokens: Tokens,
-	scope: ":root" | ".nc-scope",
+	scope: string,
 	declarations: string[],
 ): string[] {
 	const all = [...tokens.color.tokens, ...(tokens.shadow?.tokens ?? [])];
@@ -143,7 +148,7 @@ function themeRules(
 /** The type styles as classes within `scope`, in the components layer so a component's own module
  *  sets over them. Each sets its tracking, normal if it has none, so a product's style replaces
  *  choco.me's of the same name whole. */
-const typeClasses = (tokens: Tokens, scope: "" | ".nc-scope ") =>
+const typeClasses = (tokens: Tokens, scope: string) =>
 	`@layer components{${tokens.type.groups
 		.flatMap(({ family, styles }) =>
 			styles.map(
@@ -214,17 +219,20 @@ async function standIns(font: Font, file: string, stack: string) {
 	return { faces: fontFaces, stack: [first, ...named, ...rest].join(", ") };
 }
 
+// The face a stack leads with.
+const lead = (stack: string) => stack.split(", ")[0].replaceAll('"', "");
+
+const upright = (fonts: Font[], family: string) =>
+	fonts.find((font) => font.family === family && font.style !== "italic");
+
 /** Each family's stack with its face's stand-ins, and their @font-face rules. A family whose face
- *  `dir` doesn't ship keeps its stack. */
-async function families(tokens: Tokens, dir: string, shipped: Set<string>) {
+ *  isn't among the `fonts` shipped from `dir` keeps its stack. */
+async function families(tokens: Tokens, dir: string, fonts: Font[]) {
 	const faces: string[] = [];
 	const stacks: Record<string, string> = {};
 	for (const [key, stack] of Object.entries(tokens.type.families)) {
-		const family = stack.split(", ")[0].replaceAll('"', "");
-		const font = tokens.type.fonts.find(
-			(font) => font.family === family && font.style !== "italic",
-		);
-		if (!font || !shipped.has(family)) {
+		const font = upright(fonts, lead(stack));
+		if (!font) {
 			stacks[key] = stack;
 			continue;
 		}
@@ -275,23 +283,24 @@ function chocoCss(tokens: Tokens, { faces, stacks }: Families): string {
 	].join("\n");
 }
 
-// The faces a Nightcap section sets.
-const NIGHTCAP_FACES = new Set(["Caprasimo", "Figtree"]);
+// The faces a product's section sets: those vendored with its tokens.
+const vendored = (product: Product, tokens: Tokens) =>
+	tokens.type.fonts.filter((font) => existsSync(product.dir + font.file));
 
-/** Nightcap's tokens, scoped to `.nc-scope`: its Day theme by default, its Night theme wherever
- *  choco.me is dark, so a Nightcap section follows the page. */
-function nightcapCss(tokens: Tokens, { faces, stacks }: Families): string {
-	const file = "site/vendor/nightcap/tokens.json";
+/** A product's tokens, scoped to its section's class: its light theme by default and its dark
+ *  wherever choco.me is dark, so the section follows the page. */
+function productCss(
+	product: Product,
+	tokens: Tokens,
+	fonts: Font[],
+	{ faces, stacks }: Families,
+): string {
+	const file = `site/vendor/${product.name}/tokens.json`;
 	return [
 		`/* Generated from ${file} by site/plugins/design.ts. */`,
-		...fontFaces(
-			tokens.type.fonts.filter(
-				(font) => NIGHTCAP_FACES.has(font.family) && font.style !== "italic",
-			),
-			"../../vendor/nightcap/",
-		),
+		...fontFaces(fonts, `../../vendor/${product.name}/`),
 		...faces,
-		...themeRules(file, tokens, ".nc-scope", [
+		...themeRules(file, tokens, product.scope, [
 			...declare(tokens.radius?.tokens ?? []),
 			...Object.entries(stacks).map(
 				([family, stack]) => `--family-${family}:${stack}`,
@@ -299,7 +308,7 @@ function nightcapCss(tokens: Tokens, { faces, stacks }: Families): string {
 			"font-family:var(--family-text)",
 			"color:var(--ink)",
 		]),
-		typeClasses(tokens, ".nc-scope "),
+		typeClasses(tokens, `${product.scope} `),
 		"",
 	].join("\n");
 }
@@ -355,20 +364,31 @@ async function writeFonts(tokens: Tokens) {
 
 async function writeTokens() {
 	const tokens = read(choco.tokens);
-	const nightcapTokens = read(nightcap.tokens);
-	const shipped = new Set(tokens.type.fonts.map((font) => font.family));
-	const [chocoFamilies, nightcapFamilies] = await Promise.all([
-		families(tokens, choco.design, shipped),
-		families(nightcapTokens, nightcap.vendor, NIGHTCAP_FACES),
-		writeFonts(tokens),
-	]);
-	write(choco.output, chocoCss(tokens, chocoFamilies));
-	write(nightcap.output, nightcapCss(nightcapTokens, nightcapFamilies));
+	await writeFonts(tokens);
+	write(
+		choco.output,
+		chocoCss(tokens, await families(tokens, choco.design, tokens.type.fonts)),
+	);
+	for (const product of products) {
+		const productTokens = read(product.tokens);
+		const fonts = vendored(product, productTokens);
+		write(
+			product.output,
+			productCss(
+				product,
+				productTokens,
+				fonts,
+				await families(productTokens, product.dir, fonts),
+			),
+		);
+	}
 }
+
+const sources = [choco.tokens, ...products.map((product) => product.tokens)];
 
 /** What the site takes from the rest of the repo: src/styles/tokens.css from the design system's
  *  tokens, with its fonts cut to what the site keeps in src/styles/fonts/, and
- *  src/styles/nightcap.css from Nightcap's, each with stand-ins sized to its faces, all written
+ *  src/styles/<product>.css from each vendored product's, each with stand-ins sized to its faces, all written
  *  before Vite reads anything and again when their sources change while serving; in each page's
  *  head, the saved appearance, the ground's colour for the browser's chrome and preloads for the
  *  first screen's fonts; and the licences, under licenses/ in the built site. */
@@ -379,15 +399,23 @@ export function design(): Plugin {
 			await writeTokens();
 		},
 		configureServer(server) {
-			server.watcher.add([choco.tokens, nightcap.tokens]);
+			server.watcher.add(sources);
 			server.watcher.on("change", (path) => {
-				if (path === choco.tokens || path === nightcap.tokens) writeTokens();
+				if (sources.includes(path)) writeTokens();
 			});
 		},
 		transformIndexHtml: {
 			order: "post",
 			handler(_html, { bundle }): HtmlTagDescriptor[] {
 				const tokens = read(choco.tokens);
+				const first = ["display", "text"].map((key) => {
+					const font = upright(
+						tokens.type.fonts,
+						lead(tokens.type.families[key]),
+					);
+					if (!font) throw new Error(`design/tokens.json has no ${key} face`);
+					return font.file.replace(/\.woff2$/, "-");
+				});
 				return [
 					// The saved appearance, applied before the first paint and ahead of the stylesheets,
 					// which a script after them would wait for.
@@ -410,7 +438,7 @@ export function design(): Plugin {
 					// headline doesn't wait for the stylesheet to ask for them. Only a build knows their
 					// hashed names.
 					...Object.keys(bundle ?? {})
-						.filter((name) => /^fonts\/(Gluten|Onest)-.*\.woff2$/.test(name))
+						.filter((name) => first.some((face) => name.startsWith(face)))
 						.map((name) => ({
 							tag: "link",
 							attrs: {
@@ -427,7 +455,10 @@ export function design(): Plugin {
 		},
 		generateBundle() {
 			if (this.environment.name !== "client") return;
-			for (const dir of [choco.licences, nightcap.licences]) {
+			for (const dir of [
+				choco.licences,
+				...products.map((product) => product.licences),
+			]) {
 				for (const licence of readdirSync(dir).filter((name) =>
 					name.endsWith(".txt"),
 				)) {

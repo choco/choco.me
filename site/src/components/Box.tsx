@@ -19,7 +19,7 @@ export function Box() {
 		<div className={styles.box} data-clear>
 			<div className={styles.glow} />
 			<div className={`${styles.cup} ${styles.filled}`}>
-				<a className={`${styles.pick} nc-scope`} href="#nightcap">
+				<a className={`${styles.pick} nightcap-scope`} href="#nightcap">
 					<span className="sr-only">
 						Nightcap, the last praline: jump to it
 					</span>
