@@ -64,9 +64,12 @@ export function Doodle({
 	);
 }
 
+/** Nightcap's crescent, on a 24 grid. */
+export const MOON = "M20 14.6A8.6 8.6 0 1 1 9.4 4.1a6.7 6.7 0 0 0 10.6 10.5z";
+
 export const MoonIcon = (props: SVGProps<SVGSVGElement>) => (
 	<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
-		<path d="M20 14.6A8.6 8.6 0 1 1 9.4 4.1a6.7 6.7 0 0 0 10.6 10.5z" />
+		<path d={MOON} />
 	</svg>
 );
 

@@ -1,0 +1,39 @@
+.button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-2);
+	height: 46px;
+	padding: 0 var(--space-6);
+	border: 2px solid transparent;
+	border-radius: var(--radius-pill);
+	font: 600 16px / 1 var(--family-text);
+	text-decoration: none;
+	transition: transform var(--dur-pop) var(--ease-pop);
+}
+.button svg {
+	flex: none;
+	width: 20px;
+	height: 20px;
+}
+.button:hover {
+	transform: translateY(-2px) rotate(-2deg) scale(1.04);
+}
+.button:active {
+	transform: scale(0.96);
+	transition-duration: var(--dur-quick);
+}
+.primary {
+	background: var(--chocolate);
+	color: var(--on-chocolate);
+}
+.flavour {
+	background: var(--flavour, var(--lemon));
+	color: var(--on-flavour);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.button {
+		transition: none;
+	}
+}

@@ -1,16 +1,14 @@
-import { type ReactNode, type RefObject, useEffect } from "react";
+import {
+	type CSSProperties,
+	type ReactNode,
+	type RefObject,
+	useEffect,
+} from "react";
 import { cx } from "../lib/cx";
+import type { Flavour } from "../lib/flavour";
 import { vars } from "../lib/vars";
 import styles from "./Doodles.module.css";
 import { Doodle, type DoodleKind } from "./icons";
-
-export type Flavour =
-	| "strawberry"
-	| "apricot"
-	| "lemon"
-	| "pistachio"
-	| "blueberry"
-	| "lavender";
 
 /** Where a scattered thing sits: across in percent of its layer, down in any length. On phones it
  *  sits at `phone`, or isn't drawn when that's left out. */
@@ -68,14 +66,36 @@ export function Spot({
 			style={vars({
 				"--x": at.x,
 				"--y": at.y,
-				"--phone-x": at.phone?.x ?? at.x,
-				"--phone-y": at.phone?.y ?? at.y,
+				...(at.phone && { "--phone-x": at.phone.x, "--phone-y": at.phone.y }),
 			})}
 			data-doodle={reach}
 			data-phone={at.phone ? "" : undefined}
 		>
 			{children}
 		</span>
+	);
+}
+
+/** A sprinkle filling its spot, in a flavour and turned, moved by `className`'s animation. */
+export function Sprinkle({
+	flavour,
+	turn,
+	className,
+	style,
+}: {
+	flavour: Flavour;
+	turn: number;
+	className: string;
+	style?: CSSProperties;
+}) {
+	return (
+		<span
+			className={cx(styles.sprinkle, className)}
+			style={{
+				...vars({ "--tint": `var(--${flavour})`, "--turn": `${turn}deg` }),
+				...style,
+			}}
+		/>
 	);
 }
 
@@ -95,12 +115,10 @@ export function Doodles({ items }: { items: Scatterable[] }) {
 						reach="sprinkle"
 						className={styles.sprinkleSpot}
 					>
-						<span
-							className={styles.sprinkle}
-							style={vars({
-								"--tint": `var(--${item.flavour})`,
-								"--turn": `${item.turn}deg`,
-							})}
+						<Sprinkle
+							flavour={item.flavour}
+							turn={item.turn}
+							className={styles.tumble}
 						/>
 					</Spot>
 				) : (
@@ -124,26 +142,30 @@ export function Doodles({ items }: { items: Scatterable[] }) {
 
 function obstacles(page: HTMLElement): DOMRect[] {
 	const boxes: DOMRect[] = [];
-	const walker = document.createTreeWalker(page, NodeFilter.SHOW_TEXT);
+	for (const element of page.querySelectorAll("[data-clear]"))
+		boxes.push(element.getBoundingClientRect());
+	// The text outside the marked elements, whose boxes already hold theirs, and outside the layers.
+	const walker = document.createTreeWalker(
+		page,
+		NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT,
+		(node) =>
+			node instanceof Element && node.matches("[data-clear], [data-doodles]")
+				? NodeFilter.FILTER_REJECT
+				: NodeFilter.FILTER_ACCEPT,
+	);
+	const range = document.createRange();
 	for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-		if (
-			!node.textContent?.trim() ||
-			node.parentElement?.closest("[data-doodles]")
-		)
-			continue;
-		const range = document.createRange();
+		if (node.nodeType !== Node.TEXT_NODE || !node.textContent?.trim()) continue;
 		range.selectNodeContents(node);
 		for (const rect of range.getClientRects())
 			if (rect.width > 0) boxes.push(rect);
 	}
-	for (const element of page.querySelectorAll("[data-clear]"))
-		boxes.push(element.getBoundingClientRect());
 	return boxes;
 }
 
 /** Hides each scattered thing that would overlap text or a marked drawing (`data-clear`), once
- *  the page is laid out and again when it resizes or the web fonts reflow its text; then shows
- *  the layers. */
+ *  the page is laid out and again when its width changes or the web fonts reflow its text; then
+ *  shows the layers. */
 export function useClearance(root: RefObject<HTMLElement | null>) {
 	useEffect(() => {
 		const page = root.current;
@@ -182,12 +204,19 @@ export function useClearance(root: RefObject<HTMLElement | null>) {
 			cancelAnimationFrame(frame);
 			frame = requestAnimationFrame(check);
 		};
+		// Only the width moves anything; a phone's toolbar sliding away resizes the window too.
+		let width = window.innerWidth;
+		const resized = () => {
+			if (window.innerWidth === width) return;
+			width = window.innerWidth;
+			schedule();
+		};
 		schedule();
 		document.fonts.ready.then(schedule);
-		window.addEventListener("resize", schedule);
+		window.addEventListener("resize", resized);
 		return () => {
 			cancelAnimationFrame(frame);
-			window.removeEventListener("resize", schedule);
+			window.removeEventListener("resize", resized);
 		};
 	}, [root]);
 }

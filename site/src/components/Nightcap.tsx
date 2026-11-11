@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
 import { cx } from "../lib/cx";
 import { type Placed, Scatter, Spot } from "./Doodles";
-import { GitHubIcon, MoonIcon } from "./icons";
+import { GitHubIcon, MOON, MoonIcon } from "./icons";
 import styles from "./Nightcap.module.css";
 import { Scene } from "./Scene";
 
 const MARKS: Record<"moon" | "star" | "sparkle", ReactNode> = {
-	moon: <path d="M20 14.6A8.6 8.6 0 1 1 9.4 4.1a6.7 6.7 0 0 0 10.6 10.5z" />,
+	moon: <path d={MOON} />,
 	star: (
 		<path d="M12 3.5l2.2 5.3 5.6.5-4.3 3.7 1.3 5.5L12 15.6l-4.8 2.9 1.3-5.5L4.2 9.3l5.6-.5z" />
 	),
@@ -68,7 +68,7 @@ export function Nightcap() {
 						</Spot>
 					))}
 				</Scatter>
-				<div className={styles.inner}>
+				<div className={`column ${styles.inner}`}>
 					<div className={styles.text}>
 						<p className={`label ${styles.label}`}>
 							FOR MAC · FREE AND OPEN SOURCE

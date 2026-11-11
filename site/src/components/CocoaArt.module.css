@@ -1,0 +1,57 @@
+/* The art's viewBox, 1440 × 170 units, fills its box from the bottom, centred: a unit is a pixel
+   up to 1440px wide, and grows with the page beyond. */
+.art {
+	--unit: max(1px, 100cqw / 1440);
+	container-type: inline-size;
+	position: relative;
+	height: 170px;
+	overflow: hidden;
+}
+.cream {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+/* A wisp's column spans 40 units across its --x, from 10 units above the art to 110 down. */
+.steam {
+	position: absolute;
+	bottom: calc(60 * var(--unit));
+	left: calc(50% + (var(--x) - 740) * var(--unit));
+	width: calc(40 * var(--unit));
+	height: calc(120 * var(--unit));
+	animation: steam 4.5s ease-in-out infinite;
+}
+.second {
+	animation-delay: -1.5s;
+}
+.third {
+	animation-delay: -3s;
+}
+.phone {
+	display: none;
+}
+@keyframes steam {
+	0% {
+		transform: translateY(calc(8 * var(--unit)));
+		opacity: 0;
+	}
+	40% {
+		opacity: 1;
+	}
+	100% {
+		transform: translateY(calc(-14 * var(--unit)));
+		opacity: 0;
+	}
+}
+
+@media (max-width: 640px) {
+	.phone {
+		display: block;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.steam {
+		animation: none;
+	}
+}

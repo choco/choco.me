@@ -24,7 +24,7 @@
 	transform: rotate(5deg);
 	transform-origin: 50% calc(166 / 176 * 100%);
 }
-.mascot :global(.blush) {
+.blush {
 	fill: var(--mascot-blush);
 	opacity: 0.35;
 }

@@ -43,6 +43,8 @@
 	border-radius: var(--radius-pill);
 	background: var(--tint);
 	transform: rotate(var(--turn));
+}
+.tumble {
 	animation: tumble var(--dur-drift) linear infinite;
 }
 @keyframes sway {
@@ -73,7 +75,7 @@
 		transition: none;
 	}
 	.doodle,
-	.sprinkle {
+	.tumble {
 		animation: none;
 	}
 }

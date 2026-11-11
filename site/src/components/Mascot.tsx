@@ -2,6 +2,8 @@ import { useEffect, useRef } from "react";
 import styles from "./Mascot.module.css";
 
 const VIEW_BOX = "-12 30 164 176";
+// The bar's squares, three across and two down, each lit along its top and left edges.
+const SQUARES = [48, 74].flatMap((y) => [28, 57.3, 86.7].map((x) => [x, y]));
 
 /** The chocolate bar in its salmon wrapper, leaning on the box's corner: it blinks, waves, and
  *  its eyes follow the pointer. The waving arm and the eyes are each an <svg> of their own, over
@@ -27,8 +29,15 @@ export function Mascot() {
 				eyes.current.style.translate = `${((dx / distance) * reach).toFixed(1)}px ${((dy / distance) * reach).toFixed(1)}px`;
 			});
 		};
-		window.addEventListener("pointermove", look, { passive: true });
+		if (!bar.current) throw new Error("the mascot has no bar");
+		const onScreen = new IntersectionObserver(([entry]) => {
+			if (entry.isIntersecting)
+				window.addEventListener("pointermove", look, { passive: true });
+			else window.removeEventListener("pointermove", look);
+		});
+		onScreen.observe(bar.current);
 		return () => {
+			onScreen.disconnect();
 			cancelAnimationFrame(frame);
 			window.removeEventListener("pointermove", look);
 		};
@@ -102,100 +111,25 @@ export function Mascot() {
 							width="92"
 							height="70"
 							rx="10"
-							fill="#6b4032"
+							fill="var(--bar)"
 							stroke="#4a2c24"
 							strokeWidth="2.8"
 						/>
-						<rect
-							x="28"
-							y="48"
-							width="25.3"
-							height="22"
-							rx="3"
-							fill="#7f4e3e"
-						/>
+						{SQUARES.map(([x, y]) => (
+							<rect
+								key={`${x}-${y}`}
+								x={x}
+								y={y}
+								width="25.3"
+								height="22"
+								rx="3"
+								fill="var(--bar-top)"
+							/>
+						))}
 						<path
-							d="M31 67V51H50.3"
-							fill="none"
-							stroke="#ffffff"
-							strokeOpacity="0.22"
-							strokeWidth="2"
-							strokeLinecap="round"
-						/>
-						<rect
-							x="57.3"
-							y="48"
-							width="25.3"
-							height="22"
-							rx="3"
-							fill="#7f4e3e"
-						/>
-						<path
-							d="M60.3 67V51H79.7"
-							fill="none"
-							stroke="#ffffff"
-							strokeOpacity="0.22"
-							strokeWidth="2"
-							strokeLinecap="round"
-						/>
-						<rect
-							x="86.7"
-							y="48"
-							width="25.3"
-							height="22"
-							rx="3"
-							fill="#7f4e3e"
-						/>
-						<path
-							d="M89.7 67V51H109"
-							fill="none"
-							stroke="#ffffff"
-							strokeOpacity="0.22"
-							strokeWidth="2"
-							strokeLinecap="round"
-						/>
-						<rect
-							x="28"
-							y="74"
-							width="25.3"
-							height="22"
-							rx="3"
-							fill="#7f4e3e"
-						/>
-						<path
-							d="M31 93V77H50.3"
-							fill="none"
-							stroke="#ffffff"
-							strokeOpacity="0.22"
-							strokeWidth="2"
-							strokeLinecap="round"
-						/>
-						<rect
-							x="57.3"
-							y="74"
-							width="25.3"
-							height="22"
-							rx="3"
-							fill="#7f4e3e"
-						/>
-						<path
-							d="M60.3 93V77H79.7"
-							fill="none"
-							stroke="#ffffff"
-							strokeOpacity="0.22"
-							strokeWidth="2"
-							strokeLinecap="round"
-						/>
-						<rect
-							x="86.7"
-							y="74"
-							width="25.3"
-							height="22"
-							rx="3"
-							fill="#7f4e3e"
-						/>
-						<path
-							d="M89.7 93V77H109"
+							d={SQUARES.map(([x, y]) => `M${x + 3} ${y + 19}v-16h19.3`).join(
+								"",
+							)}
 							fill="none"
 							stroke="#ffffff"
 							strokeOpacity="0.22"
@@ -261,8 +195,8 @@ export function Mascot() {
 						strokeLinecap="round"
 						opacity="0.45"
 					/>
-					<ellipse className="blush" cx="40" cy="150" rx="9" ry="5" />
-					<ellipse className="blush" cx="100" cy="150" rx="9" ry="5" />
+					<ellipse className={styles.blush} cx="40" cy="150" rx="9" ry="5" />
+					<ellipse className={styles.blush} cx="100" cy="150" rx="9" ry="5" />
 					<path
 						d="M64 147q6 7 12 0z"
 						fill="var(--cocoa)"

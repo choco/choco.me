@@ -10,7 +10,7 @@
 }
 /* A paper cup: its pleats ring whatever sits inside, which is laid over the cup's padding so a
    cup stays square however its contents size themselves. */
-.box :global(.cm-box__cup) {
+.cup {
 	position: relative;
 	container-type: inline-size;
 	aspect-ratio: 1;
@@ -22,18 +22,18 @@
 		var(--surface) 5deg 10deg
 	);
 }
-.box :global(.cm-box__cup) > * {
+.cup > * {
 	position: absolute;
 	inset: 7px;
 }
-.box :global(.cm-box__crumbs) {
+.crumbs {
 	display: grid;
 	place-items: center;
 	border-radius: calc(var(--radius-md) - 5px);
 	background: var(--box);
 	color: var(--ink-muted);
 }
-.box :global(.cup-art) {
+.art {
 	display: block;
 	width: 100%;
 	height: 100%;
@@ -42,7 +42,7 @@
 }
 
 /* The praline still in the box glows, lit from underneath. */
-.box :global(.pick) {
+.pick {
 	display: block;
 	border-radius: calc(var(--radius-md) - 5px);
 	background:
@@ -56,7 +56,7 @@
 /* Its cup's glow shares the cup's cell, under every cup, and the cup stands above the others, so
    the flag flies in front of the glow and of the cup beside it. */
 .glow,
-.box :global(.cup-filled) {
+.filled {
 	grid-area: 1 / 1;
 }
 .glow {
@@ -66,7 +66,7 @@
 		0 0 26px 8px var(--glow);
 	animation: glow 3.6s ease-in-out infinite;
 }
-.box :global(.cup-filled) {
+.filled {
 	z-index: 1;
 }
 @keyframes glow {
@@ -74,17 +74,17 @@
 		opacity: 0.45;
 	}
 }
-.box :global(.pick .pr) {
+.praline {
 	transform-box: fill-box;
 	transform-origin: center;
 	transition: transform var(--dur-pop) var(--ease-pop);
 }
-.box :global(.pick .flag) {
+.flag {
 	transform-box: fill-box;
 	transform-origin: 0% 100%;
 }
 /* The shadow stays on the cup's floor: as the praline lifts, it spreads and fades. */
-.box :global(.pick .shadow) {
+.shadow {
 	opacity: 0.14;
 	transform-box: fill-box;
 	transform-origin: center;
@@ -92,21 +92,20 @@
 		transform var(--dur-pop) var(--ease-pop),
 		opacity var(--dur-pop) var(--ease-soft);
 }
-.box :global(.pick:hover .shadow),
-.box :global(.pick:focus-visible .shadow) {
+.pick:hover .shadow,
+.pick:focus-visible .shadow {
 	opacity: 0.08;
 	transform: scale(1.2, 1.1);
 }
-.box :global(.pick:hover .pr),
-.box :global(.pick:focus-visible .pr) {
+.pick:hover .praline,
+.pick:focus-visible .praline {
 	transform: translateY(-8px) rotate(-6deg);
 }
-.box :global(.pick:hover .flag),
-.box :global(.pick:focus-visible .flag) {
+.pick:hover .flag,
+.pick:focus-visible .flag {
 	animation: flag 700ms var(--ease-pop);
 }
-.box :global(.pick:focus-visible) {
-	outline: 2px solid var(--focus);
+.pick:focus-visible {
 	outline-offset: 3px;
 }
 @keyframes flag {
@@ -120,12 +119,12 @@
 
 @media (prefers-reduced-motion: reduce) {
 	.glow,
-	.box :global(.pick:hover .flag),
-	.box :global(.pick:focus-visible .flag) {
+	.pick:hover .flag,
+	.pick:focus-visible .flag {
 		animation: none;
 	}
-	.box :global(.pick .pr),
-	.box :global(.pick .shadow) {
+	.praline,
+	.shadow {
 		transition: none;
 	}
 }

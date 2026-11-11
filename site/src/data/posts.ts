@@ -1,16 +1,12 @@
+import type { Flavour } from "../lib/flavour";
+
 export interface Post {
 	slug: string;
 	title: string;
 	/** As shown, such as "Oct 2026". */
 	date: string;
 	minutes: number;
-	flavour:
-		| "strawberry"
-		| "apricot"
-		| "lemon"
-		| "pistachio"
-		| "blueberry"
-		| "lavender";
+	flavour: Flavour;
 }
 
 /** The writing, newest first. While it's empty, the home page shows the writing's empty state.

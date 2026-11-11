@@ -1,25 +1,67 @@
+import { cx } from "../lib/cx";
+import type { Flavour } from "../lib/flavour";
 import { vars } from "../lib/vars";
+import styles from "./CocoaArt.module.css";
+
+// The sprinkles on the cream: each one's middle, its turn, and its flavour.
+const SPRINKLES: [x: number, y: number, turn: number, Flavour][] = [
+	[26, 117.8, -90, "strawberry"],
+	[64, 111.9, -43, "lemon"],
+	[106, 112.4, 4, "pistachio"],
+	[152, 112.5, 51, "blueberry"],
+	[202, 114, -82, "lavender"],
+	[256, 116.5, -35, "apricot"],
+	[314, 116.8, 12, "strawberry"],
+	[351, 115.2, 59, "lemon"],
+	[392, 112, -74, "pistachio"],
+	[437, 101, -27, "blueberry"],
+	[486, 100.6, 20, "lavender"],
+	[539, 103.5, 67, "apricot"],
+	[596, 107.2, -66, "strawberry"],
+	[632, 108.8, -19, "lemon"],
+	[672, 109.7, 28, "pistachio"],
+	[716, 110.8, 75, "blueberry"],
+	[872, 116.1, 36, "strawberry"],
+	[907, 117.3, 83, "lemon"],
+	[946, 116.4, -50, "pistachio"],
+	[989, 113.9, -3, "blueberry"],
+	[1036, 111.7, 44, "lavender"],
+	[1087, 111.6, -89, "apricot"],
+	[1142, 112.7, -42, "strawberry"],
+	[1176, 105, 5, "lemon"],
+	[1214, 104.3, 52, "pistachio"],
+	[1256, 102.7, -81, "blueberry"],
+	[1302, 102.1, -34, "lavender"],
+	[1352, 104.8, 13, "apricot"],
+	[1406, 110.9, 60, "strawberry"],
+];
+
+// A wisp's shape from where it starts: a tall one, and a short one.
+const TALL = "c-14-18 14-30 0-48s14-30 0-44";
+const SHORT = "c-12-16 12-26 0-42s12-26 0-36";
 
 /** The top of the hot cocoa: rising steam (two more wisps on phones), whipped cream with
  *  sprinkles, and the cocoa's surface under it. */
-export function CocoaArt({ className }: { className: string }) {
+export function CocoaArt() {
 	return (
-		<div className={className}>
-			<Wisp x={330} className="s1" d="M330 92c-14-18 14-30 0-48s14-30 0-44" />
-			<Wisp x={1010} className="s2" d="M1010 94c-14-18 14-30 0-48s14-30 0-44" />
-			<Wisp x={1150} className="s3" d="M1150 98c-12-16 12-26 0-42s12-26 0-36" />
+		<div className={styles.art}>
+			<Wisp x={330} y={92} shape={TALL} />
+			<Wisp x={1010} y={94} shape={TALL} className={styles.second} />
+			<Wisp x={1150} y={98} shape={SHORT} className={styles.third} />
 			<Wisp
 				x={818}
-				className="s2 phone"
-				d="M818 94c-14-18 14-30 0-48s14-30 0-44"
+				y={94}
+				shape={TALL}
+				className={cx(styles.second, styles.phone)}
 			/>
 			<Wisp
 				x={868}
-				className="s3 phone"
-				d="M868 98c-12-16 12-26 0-42s12-26 0-36"
+				y={98}
+				shape={SHORT}
+				className={cx(styles.third, styles.phone)}
 			/>
 			<svg
-				className="cream"
+				className={styles.cream}
 				viewBox="0 0 1440 170"
 				preserveAspectRatio="xMidYMax slice"
 				aria-hidden="true"
@@ -32,325 +74,20 @@ export function CocoaArt({ className }: { className: string }) {
 					d="m-20 97.4 3 .7 3 1 3 1.4 3 1.6 3 1.8 3 1.9 3 .8 3-1.4 3-1.4 3-1.2 3-.9 3-.7 3-.4h3l3 .4 3 .7 3 1 3 1.3 3 1.5 3 1.7 3 1.8 3-.5 3-1.6 3-1.5 3-1.3 3-1 3-.7 3-.4 3-.1 3 .3 3 .7 3 .9 3 1.2 3 1.5 3 1.6 3 1.6 3-1.7 3-1.7 3-1.5 3-1.3 3-1.1 3-.7 3-.4h3l3 .4 3 .7 3 1 3 1.2 3 1.5 3 1.6 3 .5 3-1.7 3-1.7 3-1.4 3-1.2 3-.9 3-.6 3-.2 3 .2 3 .5 3 .9 3 1.1 3 1.4 3 1.6 3 1.7 3-.5 3-1.6 3-1.5 3-1.3 3-1 3-.7 3-.4h3l3 .4 3 .7 3 1.1 3 1.3 3 1.6 3 1.7 3 1.8 3-1.6 3-1.6 3-1.3 3-1.2 3-.9 3-.6 3-.2 3 .2 3 .5 3 .8 3 1.2 3 1.3 3 1.6 3 1.7 3 .6 3-1.6 3-1.6 3-1.3 3-1.2 3-.9 3-.5 3-.2 3 .1 3 .5 3 .8 3 1.1 3 1.3 3 1.5 3 1.6 3-.7 3-1.8 3-1.7 3-1.5 3-1.2 3-1 3-.6 3-.2h3l3 .5 3 .7 3 1 3 1.2 3 1.4 3 1.4 3-2 3-1.9 3-1.7 3-1.6 3-1.3 3-.9 3-.7 3-.2 3 .1 3 .5 3 .7 3 1 3 1.2 3 1.4 3 .2 3-1.9 3-1.9 3-1.7 3-1.5 3-1.1 3-.9 3-.4 3-.1 3 .3 3 .6 3 1 3 1.2 3 1.3 3 1.5 3-.7 3-1.8 3-1.7 3-1.5 3-1.2 3-.9 3-.5 3-.2 3 .3 3 .6 3 .9 3 1.2 3 1.5 3 1.6 3 1.7 3-1.7 3-1.6 3-1.4 3-1.2 3-.9 3-.6 3-.2 3 .2 3 .5 3 .9 3 1.2 3 1.4 3 1.7 3 1.8 3 .7 3-1.5 3-1.5 3-1.2 3-1 3-.7 3-.4h3l3 .3 3 .7 3 1 3 1.4 3 1.5 3 1.8 3 1.8 3-.4 3-1.6 3-1.3 3-1.3 3-.9 3-.7 3-.3 3 .1 3 .4 3 .7 3 1.1 3 1.3 3 1.5 3 1.7 3 1.8 3-1.7 3-1.6 3-1.4 3-1.2 3-1 3-.6 3-.3h3l3 .4 3 .8 3 1.1 3 1.3 3 1.5 3 1.6 3 .6 3-1.7 3-1.6 3-1.4 3-1.2 3-.9 3-.6 3-.2 3 .2 3 .5 3 .9 3 1.2 3 1.4 3 1.6 3 1.7 3-.6 3-1.6 3-1.5 3-1.3 3-1 3-.7 3-.3h3l3 .4 3 .8 3 1.1 3 1.3 3 1.6 3 1.8 3 1.9 3-1.6 3-1.4 3-1.3 3-1.1 3-.8 3-.4 3-.1 3 .3 3 .7 3 1 3 1.3 3 1.6 3 1.7 3 2 3 .8 3-1.4 3-1.3 3-1.2 3-.9 3-.6 3-.2 3 .1 3 .4 3 .8 3 1.2 3 1.4 3 1.6 3 1.9 3 1.9 3-.3 3-1.5 3-1.3 3-1.1 3-.9 3-.6 3-.2 3 .1 3 .4 3 .8 3 1.1 3 1.4 3 1.6 3 1.7 3 1.7 3-1.6 3-1.6 3-1.4 3-1.3 3-.9 3-.7 3-.3h3l3 .3 3 .7 3 1 3 1.2 3 1.4 3 1.6 3 .4 3-1.8 3-1.8 3-1.6 3-1.3 3-1.1 3-.7 3-.4h3l3 .3 3 .6 3 .9 3 1.2 3 1.3 3 1.5 3-.8 3-2 3-1.7 3-1.6 3-1.4 3-1 3-.6 3-.3h3l3 .4 3 .8 3 1 3 1.2 3 1.5 3 1.4 3-1.9 3-1.8 3-1.6 3-1.5 3-1.1 3-.8 3-.5 3-.1 3 .3 3 .7 3 .9 3 1.2 3 1.5 3 1.5 3 .5 3-1.7 3-1.7 3-1.4 3-1.2 3-1 3-.5 3-.2 3 .1 3 .6 3 .8 3 1.2 3 1.4 3 1.6 3 1.6 3-.5 3-1.7 3-1.5 3-1.3 3-1.1 3-.7 3-.4 3-.1 3 .3 3 .7 3 1 3 1.2 3 1.5 3 1.6 3 1.7 3-1.8 3-1.6 3-1.5 3-1.3 3-1.1 3-.7 3-.3h3l3 .3 3 .7 3 .9 3 1.3 3 1.4 3 1.5 3 .5 3-1.8 3-1.8 3-1.5 3-1.3 3-1.1 3-.7 3-.3h3l3 .4 3 .6 3 1 3 1.2 3 1.4 3 1.5 3-.7 3-1.9 3-1.7 3-1.5 3-1.3 3-.9 3-.6 3-.2 3 .1 3 .5 3 .8 3 1.1 3 1.4 3 1.4 3 1.6 3-1.8 3-1.7 3-1.6 3-1.3 3-1 3-.8 3-.3h3l3 .4 3 .8 3 1.1 3 1.3 3 1.6 3 1.7 3 .7 3-1.6 3-1.5 3-1.3 3-1.1 3-.7 3-.4h3l3 .4 3 .7 3 1.1 3 1.3 3 1.7 3 1.8 3 1.9 3-.3 3-1.4 3-1.2 3-1.1 3-.8 3-.5 3-.1 3 .3 3 .6 3 .9 3 1.3 3 1.6 3 1.7 3 2 3 2 3-1.4 3-1.3 3-1.2 3-1 3-.6 3-.4h3l3 .3 3 .7 3 1 3 1.3 3 1.6 3 1.8 3 1.8 3 .8 3-1.5 3-1.4-3 28.7-12-.9-12-1-12-1.1-12-1.2-12-1.2-12-1.3-12-1.1-12-1.1-12-.8-12-.7-12-.5-12-.2-12-.1-12 .2-12 .4-12 .6-12 .6-12 .7-12 .8-12 .7-12 .7-12 .6-12 .5-12 .4-12 .2-12 .2h-24l-12-.1h-24l-12 .1-12 .2-12 .4-12 .4-12 .7-12 .7-12 .9-12 1-12 1-12 1-12 .9-12 .9-12 .7-12 .6-12 .3-12 .1-12-.2-12-.3-12-.6-12-.8-12-.9-12-1-12-1.1-12-1.1-12-1-12-1-12-.8-12-.7-12-.6-12-.4-12-.3-12-.1h-12l-12 .1h-12l-12 .1h-24l-12-.1-12-.3-12-.4-12-.4-12-.6-12-.6-12-.7-12-.6-12-.6-12-.4-12-.4-12-.1h-12l-12 .3-12 .5-12 .7-12 .9-12 1-12 1.2-12 1.2-12 1.3-12 1.3-12 1.1-12 1.1-12 .8-12 .7-12 .6-12 .3-12 .1h-12l-12-.2-12-.3-12-.4-12-.3-12-.4-12-.3-12-.2-12-.1h-12l-12 .1-12 .1-12 .3-12 .2-12 .3-12 .2-12 .2H64l-12-.2-12-.3-12-.5-12-.6-12-.9-12-1-12-1.1Z"
 					fill="var(--cream)"
 				/>
-				<rect
-					x="23.5"
-					y="111.8"
-					width="5"
-					height="12"
-					rx="2.5"
-					fill="var(--strawberry)"
-					stroke="var(--cocoa)"
-					strokeWidth="1.4"
-					transform="rotate(-90 26 117.8)"
-				/>
-				<rect
-					x="61.5"
-					y="105.9"
-					width="5"
-					height="12"
-					rx="2.5"
-					fill="var(--lemon)"
-					stroke="var(--cocoa)"
-					strokeWidth="1.4"
-					transform="rotate(-43 64 111.9)"
-				/>
-				<rect
-					x="103.5"
-					y="106.4"
-					width="5"
-					height="12"
-					rx="2.5"
-					fill="var(--pistachio)"
-					stroke="var(--cocoa)"
-					strokeWidth="1.4"
-					transform="rotate(4 106 112.4)"
-				/>
-				<rect
-					x="149.5"
-					y="106.5"
-					width="5"
-					height="12"
-					rx="2.5"
-					fill="var(--blueberry)"
-					stroke="var(--cocoa)"
-					strokeWidth="1.4"
-					transform="rotate(51 152 112.5)"
-				/>
-				<rect
-					x="199.5"
-					y="108"
-					width="5"
-					height="12"
-					rx="2.5"
-					fill="var(--lavender)"
-					stroke="var(--cocoa)"
-					strokeWidth="1.4"
-					transform="rotate(-82 202 114)"
-				/>
-				<rect
-					x="253.5"
-					y="110.5"
-					width="5"
-					height="12"
-					rx="2.5"
-					fill="var(--apricot)"
-					stroke="var(--cocoa)"
-					strokeWidth="1.4"
-					transform="rotate(-35 256 116.5)"
-				/>
-				<rect
-					x="311.5"
-					y="110.8"
-					width="5"
-					height="12"
-					rx="2.5"
-					fill="var(--strawberry)"
-					stroke="var(--cocoa)"
-					strokeWidth="1.4"
-					transform="rotate(12 314 116.8)"
-				/>
-				<rect
-					x="348.5"
-					y="109.2"
-					width="5"
-					height="12"
-					rx="2.5"
-					fill="var(--lemon)"
-					stroke="var(--cocoa)"
-					strokeWidth="1.4"
-					transform="rotate(59 351 115.2)"
-				/>
-				<rect
-					x="389.5"
-					y="106"
-					width="5"
-					height="12"
-					rx="2.5"
-					fill="var(--pistachio)"
-					stroke="var(--cocoa)"
-					strokeWidth="1.4"
-					transform="rotate(-74 392 112)"
-				/>
-				<rect
-					x="434.5"
-					y="95"
-					width="5"
-					height="12"
-					rx="2.5"
-					fill="var(--blueberry)"
-					stroke="var(--cocoa)"
-					strokeWidth="1.4"
-					transform="rotate(-27 437 101)"
-				/>
-				<rect
-					x="483.5"
-					y="94.6"
-					width="5"
-					height="12"
-					rx="2.5"
-					fill="var(--lavender)"
-					stroke="var(--cocoa)"
-					strokeWidth="1.4"
-					transform="rotate(20 486 100.6)"
-				/>
-				<rect
-					x="536.5"
-					y="97.5"
-					width="5"
-					height="12"
-					rx="2.5"
-					fill="var(--apricot)"
-					stroke="var(--cocoa)"
-					strokeWidth="1.4"
-					transform="rotate(67 539 103.5)"
-				/>
-				<rect
-					x="593.5"
-					y="101.2"
-					width="5"
-					height="12"
-					rx="2.5"
-					fill="var(--strawberry)"
-					stroke="var(--cocoa)"
-					strokeWidth="1.4"
-					transform="rotate(-66 596 107.2)"
-				/>
-				<rect
-					x="629.5"
-					y="102.8"
-					width="5"
-					height="12"
-					rx="2.5"
-					fill="var(--lemon)"
-					stroke="var(--cocoa)"
-					strokeWidth="1.4"
-					transform="rotate(-19 632 108.8)"
-				/>
-				<rect
-					x="669.5"
-					y="103.7"
-					width="5"
-					height="12"
-					rx="2.5"
-					fill="var(--pistachio)"
-					stroke="var(--cocoa)"
-					strokeWidth="1.4"
-					transform="rotate(28 672 109.7)"
-				/>
-				<rect
-					x="713.5"
-					y="104.8"
-					width="5"
-					height="12"
-					rx="2.5"
-					fill="var(--blueberry)"
-					stroke="var(--cocoa)"
-					strokeWidth="1.4"
-					transform="rotate(75 716 110.8)"
-				/>
-				<rect
-					x="869.5"
-					y="110.1"
-					width="5"
-					height="12"
-					rx="2.5"
-					fill="var(--strawberry)"
-					stroke="var(--cocoa)"
-					strokeWidth="1.4"
-					transform="rotate(36 872 116.1)"
-				/>
-				<rect
-					x="904.5"
-					y="111.3"
-					width="5"
-					height="12"
-					rx="2.5"
-					fill="var(--lemon)"
-					stroke="var(--cocoa)"
-					strokeWidth="1.4"
-					transform="rotate(83 907 117.3)"
-				/>
-				<rect
-					x="943.5"
-					y="110.4"
-					width="5"
-					height="12"
-					rx="2.5"
-					fill="var(--pistachio)"
-					stroke="var(--cocoa)"
-					strokeWidth="1.4"
-					transform="rotate(-50 946 116.4)"
-				/>
-				<rect
-					x="986.5"
-					y="107.9"
-					width="5"
-					height="12"
-					rx="2.5"
-					fill="var(--blueberry)"
-					stroke="var(--cocoa)"
-					strokeWidth="1.4"
-					transform="rotate(-3 989 113.9)"
-				/>
-				<rect
-					x="1033.5"
-					y="105.7"
-					width="5"
-					height="12"
-					rx="2.5"
-					fill="var(--lavender)"
-					stroke="var(--cocoa)"
-					strokeWidth="1.4"
-					transform="rotate(44 1036 111.7)"
-				/>
-				<rect
-					x="1084.5"
-					y="105.6"
-					width="5"
-					height="12"
-					rx="2.5"
-					fill="var(--apricot)"
-					stroke="var(--cocoa)"
-					strokeWidth="1.4"
-					transform="rotate(-89 1087 111.6)"
-				/>
-				<rect
-					x="1139.5"
-					y="106.7"
-					width="5"
-					height="12"
-					rx="2.5"
-					fill="var(--strawberry)"
-					stroke="var(--cocoa)"
-					strokeWidth="1.4"
-					transform="rotate(-42 1142 112.7)"
-				/>
-				<rect
-					x="1173.5"
-					y="99"
-					width="5"
-					height="12"
-					rx="2.5"
-					fill="var(--lemon)"
-					stroke="var(--cocoa)"
-					strokeWidth="1.4"
-					transform="rotate(5 1176 105)"
-				/>
-				<rect
-					x="1211.5"
-					y="98.3"
-					width="5"
-					height="12"
-					rx="2.5"
-					fill="var(--pistachio)"
-					stroke="var(--cocoa)"
-					strokeWidth="1.4"
-					transform="rotate(52 1214 104.3)"
-				/>
-				<rect
-					x="1253.5"
-					y="96.7"
-					width="5"
-					height="12"
-					rx="2.5"
-					fill="var(--blueberry)"
-					stroke="var(--cocoa)"
-					strokeWidth="1.4"
-					transform="rotate(-81 1256 102.7)"
-				/>
-				<rect
-					x="1299.5"
-					y="96.1"
-					width="5"
-					height="12"
-					rx="2.5"
-					fill="var(--lavender)"
-					stroke="var(--cocoa)"
-					strokeWidth="1.4"
-					transform="rotate(-34 1302 102.1)"
-				/>
-				<rect
-					x="1349.5"
-					y="98.8"
-					width="5"
-					height="12"
-					rx="2.5"
-					fill="var(--apricot)"
-					stroke="var(--cocoa)"
-					strokeWidth="1.4"
-					transform="rotate(13 1352 104.8)"
-				/>
-				<rect
-					x="1403.5"
-					y="104.9"
-					width="5"
-					height="12"
-					rx="2.5"
-					fill="var(--strawberry)"
-					stroke="var(--cocoa)"
-					strokeWidth="1.4"
-					transform="rotate(60 1406 110.9)"
-				/>
+				<g stroke="var(--cocoa)" strokeWidth="1.4">
+					{SPRINKLES.map(([x, y, turn, flavour]) => (
+						<rect
+							key={x}
+							x="-2.5"
+							y="-6"
+							width="5"
+							height="12"
+							rx="2.5"
+							fill={`var(--${flavour})`}
+							transform={`translate(${x} ${y}) rotate(${turn})`}
+						/>
+					))}
+				</g>
 				<path
 					d="m-20 97.4 3 .7 3 1 3 1.4 3 1.6 3 1.8 3 1.9 3 .8 3-1.4 3-1.4 3-1.2 3-.9 3-.7 3-.4h3l3 .4 3 .7 3 1 3 1.3 3 1.5 3 1.7 3 1.8 3-.5 3-1.6 3-1.5 3-1.3 3-1 3-.7 3-.4 3-.1 3 .3 3 .7 3 .9 3 1.2 3 1.5 3 1.6 3 1.6 3-1.7 3-1.7 3-1.5 3-1.3 3-1.1 3-.7 3-.4h3l3 .4 3 .7 3 1 3 1.2 3 1.5 3 1.6 3 .5 3-1.7 3-1.7 3-1.4 3-1.2 3-.9 3-.6 3-.2 3 .2 3 .5 3 .9 3 1.1 3 1.4 3 1.6 3 1.7 3-.5 3-1.6 3-1.5 3-1.3 3-1 3-.7 3-.4h3l3 .4 3 .7 3 1.1 3 1.3 3 1.6 3 1.7 3 1.8 3-1.6 3-1.6 3-1.3 3-1.2 3-.9 3-.6 3-.2 3 .2 3 .5 3 .8 3 1.2 3 1.3 3 1.6 3 1.7 3 .6 3-1.6 3-1.6 3-1.3 3-1.2 3-.9 3-.5 3-.2 3 .1 3 .5 3 .8 3 1.1 3 1.3 3 1.5 3 1.6 3-.7 3-1.8 3-1.7 3-1.5 3-1.2 3-1 3-.6 3-.2h3l3 .5 3 .7 3 1 3 1.2 3 1.4 3 1.4 3-2 3-1.9 3-1.7 3-1.6 3-1.3 3-.9 3-.7 3-.2 3 .1 3 .5 3 .7 3 1 3 1.2 3 1.4 3 .2 3-1.9 3-1.9 3-1.7 3-1.5 3-1.1 3-.9 3-.4 3-.1 3 .3 3 .6 3 1 3 1.2 3 1.3 3 1.5 3-.7 3-1.8 3-1.7 3-1.5 3-1.2 3-.9 3-.5 3-.2 3 .3 3 .6 3 .9 3 1.2 3 1.5 3 1.6 3 1.7 3-1.7 3-1.6 3-1.4 3-1.2 3-.9 3-.6 3-.2 3 .2 3 .5 3 .9 3 1.2 3 1.4 3 1.7 3 1.8 3 .7 3-1.5 3-1.5 3-1.2 3-1 3-.7 3-.4h3l3 .3 3 .7 3 1 3 1.4 3 1.5 3 1.8 3 1.8 3-.4 3-1.6 3-1.3 3-1.3 3-.9 3-.7 3-.3 3 .1 3 .4 3 .7 3 1.1 3 1.3 3 1.5 3 1.7 3 1.8 3-1.7 3-1.6 3-1.4 3-1.2 3-1 3-.6 3-.3h3l3 .4 3 .8 3 1.1 3 1.3 3 1.5 3 1.6 3 .6 3-1.7 3-1.6 3-1.4 3-1.2 3-.9 3-.6 3-.2 3 .2 3 .5 3 .9 3 1.2 3 1.4 3 1.6 3 1.7 3-.6 3-1.6 3-1.5 3-1.3 3-1 3-.7 3-.3h3l3 .4 3 .8 3 1.1 3 1.3 3 1.6 3 1.8 3 1.9 3-1.6 3-1.4 3-1.3 3-1.1 3-.8 3-.4 3-.1 3 .3 3 .7 3 1 3 1.3 3 1.6 3 1.7 3 2 3 .8 3-1.4 3-1.3 3-1.2 3-.9 3-.6 3-.2 3 .1 3 .4 3 .8 3 1.2 3 1.4 3 1.6 3 1.9 3 1.9 3-.3 3-1.5 3-1.3 3-1.1 3-.9 3-.6 3-.2 3 .1 3 .4 3 .8 3 1.1 3 1.4 3 1.6 3 1.7 3 1.7 3-1.6 3-1.6 3-1.4 3-1.3 3-.9 3-.7 3-.3h3l3 .3 3 .7 3 1 3 1.2 3 1.4 3 1.6 3 .4 3-1.8 3-1.8 3-1.6 3-1.3 3-1.1 3-.7 3-.4h3l3 .3 3 .6 3 .9 3 1.2 3 1.3 3 1.5 3-.8 3-2 3-1.7 3-1.6 3-1.4 3-1 3-.6 3-.3h3l3 .4 3 .8 3 1 3 1.2 3 1.5 3 1.4 3-1.9 3-1.8 3-1.6 3-1.5 3-1.1 3-.8 3-.5 3-.1 3 .3 3 .7 3 .9 3 1.2 3 1.5 3 1.5 3 .5 3-1.7 3-1.7 3-1.4 3-1.2 3-1 3-.5 3-.2 3 .1 3 .6 3 .8 3 1.2 3 1.4 3 1.6 3 1.6 3-.5 3-1.7 3-1.5 3-1.3 3-1.1 3-.7 3-.4 3-.1 3 .3 3 .7 3 1 3 1.2 3 1.5 3 1.6 3 1.7 3-1.8 3-1.6 3-1.5 3-1.3 3-1.1 3-.7 3-.3h3l3 .3 3 .7 3 .9 3 1.3 3 1.4 3 1.5 3 .5 3-1.8 3-1.8 3-1.5 3-1.3 3-1.1 3-.7 3-.3h3l3 .4 3 .6 3 1 3 1.2 3 1.4 3 1.5 3-.7 3-1.9 3-1.7 3-1.5 3-1.3 3-.9 3-.6 3-.2 3 .1 3 .5 3 .8 3 1.1 3 1.4 3 1.4 3 1.6 3-1.8 3-1.7 3-1.6 3-1.3 3-1 3-.8 3-.3h3l3 .4 3 .8 3 1.1 3 1.3 3 1.6 3 1.7 3 .7 3-1.6 3-1.5 3-1.3 3-1.1 3-.7 3-.4h3l3 .4 3 .7 3 1.1 3 1.3 3 1.7 3 1.8 3 1.9 3-.3 3-1.4 3-1.2 3-1.1 3-.8 3-.5 3-.1 3 .3 3 .6 3 .9 3 1.3 3 1.6 3 1.7 3 2 3 2 3-1.4 3-1.3 3-1.2 3-1 3-.6 3-.4h3l3 .3 3 .7 3 1 3 1.3 3 1.6 3 1.8 3 1.8 3 .8 3-1.5 3-1.4"
 					fill="none"
@@ -372,22 +109,24 @@ export function CocoaArt({ className }: { className: string }) {
  *  restyling the whole page with it every frame. */
 function Wisp({
 	x,
-	d,
+	y,
+	shape,
 	className,
 }: {
 	x: number;
-	d: string;
-	className: string;
+	y: number;
+	shape: string;
+	className?: string;
 }) {
 	return (
 		<svg
-			className={`steam ${className}`}
+			className={cx(styles.steam, className)}
 			viewBox={`${x - 20} -10 40 120`}
 			style={vars({ "--x": `${x}` })}
 			aria-hidden="true"
 		>
 			<path
-				d={d}
+				d={`M${x} ${y}${shape}`}
 				fill="none"
 				stroke="var(--ink)"
 				strokeWidth="5"

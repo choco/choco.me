@@ -8,9 +8,6 @@
 	flex-wrap: wrap;
 	align-items: center;
 	gap: clamp(40px, 5vw, 72px);
-	max-width: calc(var(--column) + 2 * var(--gut));
-	margin-inline: auto;
-	padding-inline: var(--gut);
 }
 .inner > * {
 	min-width: 0;
@@ -22,12 +19,12 @@
 	gap: 24px;
 }
 
-/* The name's highlight is the hello's one accent. */
 /* Kept on one line, so the hello breaks before the name in any face, the stand-in shown while
    Gluten loads included, and the page doesn't move when Gluten arrives. */
 .hi {
 	white-space: nowrap;
 }
+/* The name's highlight is the hello's one accent. */
 .name {
 	position: relative;
 	display: inline-block;
@@ -70,7 +67,6 @@
 	transform: translateY(-3px) rotate(-8deg) scale(1.06);
 }
 .social:focus-visible {
-	outline: 2px solid var(--focus);
 	outline-offset: 3px;
 }
 
@@ -124,7 +120,6 @@
 	transform: translateY(14px) rotate(-8deg);
 }
 .tucked:focus-visible {
-	outline: 2px solid var(--focus);
 	outline-offset: 3px;
 }
 /* One pixel shorter than its scallops' tile, so a tilted card shows no seam. */
@@ -163,9 +158,6 @@
 .handoff {
 	position: relative;
 	height: 0;
-	max-width: calc(var(--column) + 2 * var(--gut));
-	margin-inline: auto;
-	padding-inline: var(--gut);
 }
 .unwrapped {
 	position: absolute;

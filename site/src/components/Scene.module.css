@@ -7,7 +7,7 @@
 	border-radius: 14px;
 	background: var(--scene-wall);
 	box-shadow:
-		0 10px 24px rgba(0, 0, 0, 0.3),
+		var(--shadow-lift),
 		0 0 0 1px var(--line);
 }
 
@@ -45,7 +45,7 @@
 	justify-content: center;
 	min-width: 28px;
 	height: 20px;
-	border-radius: 999px;
+	border-radius: var(--radius-pill);
 	background: var(--scene-pressed);
 }
 .moon svg {
@@ -240,7 +240,7 @@
 	position: relative;
 	flex: 1 1 auto;
 	height: 4px;
-	border-radius: 999px;
+	border-radius: var(--radius-pill);
 	background: var(--line);
 }
 .track span {

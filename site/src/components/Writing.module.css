@@ -4,9 +4,6 @@
 }
 .inner {
 	position: relative;
-	max-width: calc(var(--column) + 2 * var(--gut));
-	margin-inline: auto;
-	padding-inline: var(--gut);
 }
 .head {
 	display: flex;
@@ -19,7 +16,7 @@
 .dot {
 	width: 7px;
 	height: 20px;
-	border-radius: 999px;
+	border-radius: var(--radius-pill);
 	background: var(--flavour);
 	transform: rotate(30deg);
 	transition: transform var(--dur-pop) var(--ease-pop);
@@ -29,13 +26,16 @@
 	display: flex;
 	flex-direction: column;
 }
-.list a {
+.list a,
+.row {
 	display: grid;
 	grid-template-columns: 16px 96px 1fr auto;
 	align-items: center;
 	gap: 18px;
 	padding: 18px 4px;
 	border-bottom: 2px dashed var(--row-line);
+}
+.list a {
 	color: var(--ink);
 	text-decoration: none;
 }
@@ -54,13 +54,8 @@
 	position: relative;
 }
 .row {
-	display: grid;
 	grid-template-columns: 16px 96px 1fr;
-	align-items: center;
-	gap: 18px;
 	min-height: 26px;
-	padding: 18px 4px;
-	border-bottom: 2px dashed var(--row-line);
 }
 .second .dot {
 	opacity: 0.5;
@@ -233,8 +228,11 @@
 	.section {
 		padding-top: var(--space-20);
 	}
-	.list a {
+	.list a,
+	.row {
 		grid-template-columns: 16px 1fr;
+	}
+	.list a {
 		row-gap: 4px;
 	}
 	.list .dot {
@@ -245,9 +243,6 @@
 	}
 	.read {
 		grid-column: 2;
-	}
-	.row {
-		grid-template-columns: 16px 1fr;
 	}
 	.soon {
 		display: none;

@@ -4,8 +4,8 @@
 @import "./nightcap.css";
 
 /* The site's own values beside the design system's: the side gutter, the filled cup's gold and
-   glow, the writing's dashed rules; and, in Nightcap's scope, its button edge and hover and the
-   macOS scene, as Nightcap's site draws them. */
+   glow, the writing's dashed rules; and, in Nightcap's scope, its button hover and the macOS
+   scene, as Nightcap's site draws them. */
 :root {
 	--gut: clamp(16px, 4vw, 48px);
 	--liner: #f3cf7e;
@@ -13,7 +13,6 @@
 	--row-line: var(--line);
 }
 .nc-scope {
-	--primary-edge: #8a5b00;
 	--nav-hover: rgba(11, 19, 48, 0.07);
 	--scene-bar: rgba(246, 246, 248, 0.74);
 	--scene-pressed: rgba(0, 0, 0, 0.13);
@@ -32,7 +31,6 @@
 		--row-line: #5c4038;
 	}
 	:root:not([data-theme="light"]) .nc-scope {
-		--primary-edge: #f6d58a;
 		--nav-hover: rgba(238, 241, 250, 0.09);
 		--scene-bar: rgba(28, 30, 44, 0.66);
 		--scene-pressed: rgba(255, 255, 255, 0.2);
@@ -51,7 +49,6 @@
 	--row-line: #5c4038;
 }
 :root[data-theme="dark"] .nc-scope {
-	--primary-edge: #f6d58a;
 	--nav-hover: rgba(238, 241, 250, 0.09);
 	--scene-bar: rgba(28, 30, 44, 0.66);
 	--scene-pressed: rgba(255, 255, 255, 0.2);
@@ -96,8 +93,15 @@
 	}
 }
 
-/* The design system's type styles. Gluten never goes below 40px on phones. */
 @layer components {
+	/* The page's column, centred between the side gutters. */
+	.column {
+		max-width: calc(var(--column) + 2 * var(--gut));
+		margin-inline: auto;
+		padding-inline: var(--gut);
+	}
+
+	/* The design system's type styles. Gluten never goes below 40px on phones. */
 	.display-xl {
 		font: 900 96px / 0.95 var(--family-display);
 		letter-spacing: -0.01em;

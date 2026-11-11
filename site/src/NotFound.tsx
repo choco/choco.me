@@ -1,6 +1,6 @@
-import { useRef } from "react";
-import { Doodles, type Scatterable, useClearance } from "./components/Doodles";
-import { Footer } from "./components/Footer";
+import { Button } from "./components/Button";
+import { Doodles, type Scatterable } from "./components/Doodles";
+import { Page } from "./components/Page";
 import styles from "./NotFound.module.css";
 
 const DOODLES: Scatterable[] = [
@@ -26,25 +26,20 @@ const DOODLES: Scatterable[] = [
 
 /** The page for a path that isn't there: an empty cup, a way back to the box, and the hot cocoa. */
 export function NotFound() {
-	const page = useRef<HTMLDivElement>(null);
-	useClearance(page);
 	return (
-		<div ref={page} className="relative min-h-screen overflow-x-clip">
-			<main className={styles.main}>
-				<Doodles items={DOODLES} />
-				<div className={styles.inner}>
-					<p className="label text-strawberry-text">404 · NOT IN THE BOX</p>
-					<h1 className="display-xl text-ink">This cup is empty</h1>
-					<p className={`lead ${styles.text}`}>
-						There's nothing at this address, or someone ate it. The rest of the
-						box is still there.
-					</p>
-					<a className={styles.back} href="/" data-clear>
-						Back to the box
-					</a>
-				</div>
-			</main>
-			<Footer />
-		</div>
+		<Page className={styles.main}>
+			<Doodles items={DOODLES} />
+			<div className={`column ${styles.inner}`}>
+				<p className="label text-strawberry-text">404 · NOT IN THE BOX</p>
+				<h1 className="display-xl text-ink">This cup is empty</h1>
+				<p className={`lead ${styles.text}`}>
+					There's nothing at this address, or someone ate it. The rest of the
+					box is still there.
+				</p>
+				<Button variant="primary" className={styles.back} href="/" data-clear>
+					Back to the box
+				</Button>
+			</div>
+		</Page>
 	);
 }

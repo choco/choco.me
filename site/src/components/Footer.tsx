@@ -1,8 +1,9 @@
 import { useEffect } from "react";
 import { NOTES } from "../data/notes";
-import { vars } from "../lib/vars";
+import type { Flavour } from "../lib/flavour";
+import { Button } from "./Button";
 import { CocoaArt } from "./CocoaArt";
-import { type Flavour, type Placed, Scatter, Spot } from "./Doodles";
+import { type Placed, Scatter, Spot, Sprinkle } from "./Doodles";
 import styles from "./Footer.module.css";
 import { Doodle } from "./icons";
 import { Marshmallows } from "./Marshmallows";
@@ -70,7 +71,7 @@ export function Footer() {
 	return (
 		<footer className={styles.footer}>
 			<div className={styles.surface}>
-				<CocoaArt className={styles.art} />
+				<CocoaArt />
 				<Note
 					flavour="strawberry"
 					arrow="rotate(95deg)"
@@ -87,20 +88,16 @@ export function Footer() {
 							reach="sinker"
 							className={styles.sinkerSpot}
 						>
-							<span
+							<Sprinkle
+								flavour={sinker.flavour}
+								turn={sinker.turn}
 								className={styles.sinker}
-								style={{
-									...vars({
-										"--tint": `var(--${sinker.flavour})`,
-										"--turn": `${sinker.turn}deg`,
-									}),
-									animationDelay: `${sinker.delay}s`,
-								}}
+								style={{ animationDelay: `${sinker.delay}s` }}
 							/>
 						</Spot>
 					))}
 				</Scatter>
-				<div className={styles.inner}>
+				<div className={`column ${styles.inner}`}>
 					<div className={styles.sponsor}>
 						<div className={styles.sponsorText}>
 							<p className={styles.sign}>The next praline is still cooling.</p>
@@ -108,14 +105,15 @@ export function Footer() {
 								If you enjoy my apps and articles, any support is much
 								appreciated.
 							</p>
-							<a
+							<Button
+								variant="flavour"
 								className={styles.cta}
 								href="https://github.com/sponsors/choco"
 								data-clear
 							>
 								<Doodle kind="heart" />
 								Sponsor on GitHub
-							</a>
+							</Button>
 						</div>
 						<Marshmallows className={styles.marshmallows} />
 					</div>

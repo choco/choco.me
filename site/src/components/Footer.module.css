@@ -5,52 +5,6 @@
 .surface {
 	position: relative;
 }
-/* The art's viewBox, 1440 × 170 units, fills its box from the bottom, centred: a unit is a pixel
-   up to 1440px wide, and grows with the page beyond. */
-.art {
-	--unit: max(1px, 100cqw / 1440);
-	container-type: inline-size;
-	position: relative;
-	height: 170px;
-	overflow: hidden;
-}
-.art :global(.cream) {
-	position: absolute;
-	inset: 0;
-	width: 100%;
-	height: 100%;
-}
-/* A wisp's column spans 40 units across its --x, from 10 units above the art to 110 down. */
-.art :global(.steam) {
-	position: absolute;
-	bottom: calc(60 * var(--unit));
-	left: calc(50% + (var(--x) - 740) * var(--unit));
-	width: calc(40 * var(--unit));
-	height: calc(120 * var(--unit));
-	animation: steam 4.5s ease-in-out infinite;
-}
-.art :global(.s2) {
-	animation-delay: -1.5s;
-}
-.art :global(.s3) {
-	animation-delay: -3s;
-}
-.art :global(.phone) {
-	display: none;
-}
-@keyframes steam {
-	0% {
-		transform: translateY(calc(8 * var(--unit)));
-		opacity: 0;
-	}
-	40% {
-		opacity: 1;
-	}
-	100% {
-		transform: translateY(calc(-14 * var(--unit)));
-		opacity: 0;
-	}
-}
 .note {
 	position: absolute;
 	top: -4px;
@@ -68,13 +22,7 @@
 	height: 18px;
 }
 .sinker {
-	display: block;
-	width: 100%;
-	height: 100%;
-	border-radius: 999px;
-	background: var(--tint);
 	opacity: 0.75;
-	transform: rotate(var(--turn));
 	animation: sink 16s linear infinite;
 }
 @keyframes sink {
@@ -97,9 +45,7 @@
 	display: flex;
 	flex-direction: column;
 	gap: 44px;
-	max-width: calc(var(--column) + 2 * var(--gut));
-	margin-inline: auto;
-	padding: 44px var(--gut) 28px;
+	padding-block: 44px 28px;
 }
 .sponsor {
 	display: flex;
@@ -127,122 +73,15 @@
 	text-wrap: pretty;
 }
 .cta {
-	display: inline-flex;
 	align-self: flex-start;
-	align-items: center;
-	justify-content: center;
-	gap: var(--space-2);
-	height: 46px;
 	margin-top: 8px;
-	padding: 0 var(--space-6);
-	border: 2px solid transparent;
-	border-radius: var(--radius-pill);
-	background: var(--lemon);
-	color: var(--on-flavour);
-	font: 600 16px / 1 var(--family-text);
-	text-decoration: none;
-	transition: transform var(--dur-pop) var(--ease-pop);
-}
-.cta svg {
-	flex: none;
-	width: 20px;
-	height: 20px;
-}
-.cta:hover {
-	transform: translateY(-2px) rotate(-2deg) scale(1.04);
-}
-.cta:active {
-	transform: scale(0.96);
-	transition-duration: var(--dur-quick);
-}
-.cta:focus-visible {
-	outline: 2px solid var(--focus);
-	outline-offset: 2px;
 }
 
-/* The marshmallows: the pink one asleep, bubbles rising, beside a seat that waits for a sponsor's.
-   Its layers share one box and one viewBox, 156 × 124 units from (-44, -70): a point (x, y) of the
-   drawing is (x + 44) / 156 across the box and (y + 70) / 124 down it. */
+/* The marshmallows: the pink one asleep, beside a seat that waits for a sponsor's. */
 .marshmallows {
-	position: relative;
 	flex: none;
 	height: 180px;
-	aspect-ratio: 156 / 124;
 	margin-block: -48px -24px;
-}
-.marshmallows svg {
-	position: absolute;
-	inset: 0;
-	width: 100%;
-	height: 100%;
-	overflow: visible;
-}
-/* Each bubble swells about its middle as it rises. */
-.marshmallows :global(.bubble) {
-	animation: bubble 3.6s ease-in infinite;
-}
-.marshmallows :global(.b1) {
-	transform-origin: calc(54 / 156 * 100%) calc(40 / 124 * 100%);
-}
-.marshmallows :global(.b2) {
-	transform-origin: calc(62 / 156 * 100%) calc(24 / 124 * 100%);
-	animation-delay: -1.2s;
-}
-.marshmallows :global(.b3) {
-	transform-origin: calc(52 / 156 * 100%) calc(10 / 124 * 100%);
-	animation-delay: -2.4s;
-}
-@keyframes bubble {
-	0% {
-		transform: translateY(calc(14 / 124 * 100%)) scale(0.6);
-		opacity: 0;
-	}
-	30% {
-		opacity: 0.7;
-	}
-	100% {
-		transform: translateY(calc(-10 / 124 * 100%)) scale(1);
-		opacity: 0;
-	}
-}
-.marshmallows :global(.zz) {
-	transition: opacity 200ms var(--ease-soft);
-}
-.marshmallows :global(.awake) {
-	opacity: 0;
-	transition: opacity 200ms var(--ease-soft);
-}
-.marshmallows :global(.seat) {
-	animation: seat 3.2s ease-in-out infinite;
-	transition: opacity 200ms var(--ease-soft);
-}
-@keyframes seat {
-	50% {
-		opacity: 0.55;
-	}
-}
-.marshmallows :global(.friend) {
-	opacity: 0;
-	transform: translateY(-70px) rotate(-24deg);
-	transform-box: fill-box;
-	transform-origin: center;
-	transition:
-		transform 900ms var(--ease-pop),
-		opacity 300ms var(--ease-soft);
-}
-.sponsor:has(.cta:hover, .cta:focus-visible) .marshmallows :global(.friend) {
-	opacity: 1;
-	transform: none;
-}
-.sponsor:has(.cta:hover, .cta:focus-visible) .marshmallows :global(.seat) {
-	opacity: 0;
-	animation: none;
-}
-.sponsor:has(.cta:hover, .cta:focus-visible) .marshmallows :global(.zz) {
-	opacity: 0;
-}
-.sponsor:has(.cta:hover, .cta:focus-visible) .marshmallows :global(.awake) {
-	opacity: 1;
 }
 
 .meta {
@@ -293,9 +132,6 @@
 	.footer {
 		margin-top: 24px;
 	}
-	.art :global(.phone) {
-		display: block;
-	}
 	.note {
 		top: 10px;
 		left: 16px;
@@ -330,18 +166,8 @@
 	}
 }
 @media (prefers-reduced-motion: reduce) {
-	.art :global(.steam),
 	.sinker,
-	.marshmallows :global(.bubble),
-	.marshmallows :global(.seat),
 	.made:hover .love {
 		animation: none;
-	}
-	.marshmallows :global(.friend),
-	.marshmallows :global(.awake),
-	.marshmallows :global(.zz),
-	.marshmallows :global(.seat),
-	.cta {
-		transition: none;
 	}
 }

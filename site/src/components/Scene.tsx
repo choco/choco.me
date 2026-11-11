@@ -80,7 +80,7 @@ export function Scene() {
 							<Moon />
 						</span>
 						<span>
-							<span className={styles.title}>Night Shift</span>
+							<span>Night Shift</span>
 							<span className={styles.subtitle}>
 								{"Off in Figma:\nyour config’s rule"}
 							</span>
@@ -134,7 +134,7 @@ export function Scene() {
 								<path d="M12 10v3.5l2.3 2.3M9.5 2.5h5" />
 							</svg>
 						</span>
-						<span className={styles.title}>Turn Off</span>
+						<span>Turn Off</span>
 						<span className={styles.key}>
 							<Chevron />
 						</span>
@@ -146,7 +146,7 @@ export function Scene() {
 							<span className={styles.tile}>F</span>
 						</span>
 						<span>
-							<span className={styles.title}>Turn On in Figma</span>
+							<span>Turn On in Figma</span>
 							<span className={styles.subtitle}>
 								{"Always off: your\nconfig’s rule"}
 							</span>
@@ -173,7 +173,7 @@ export function Scene() {
 								<circle cx="12" cy="12" r="6.2" />
 							</svg>
 						</span>
-						<span className={styles.title}>Settings…</span>
+						<span>Settings…</span>
 						<span className={styles.key}>⌘,</span>
 					</div>
 					<div className={styles.item}>
@@ -191,7 +191,7 @@ export function Scene() {
 								<path d="M12 3v8M6.3 6.8a8 8 0 1 0 11.4 0" />
 							</svg>
 						</span>
-						<span className={styles.title}>Quit Nightcap</span>
+						<span>Quit Nightcap</span>
 						<span className={styles.key}>⌘Q</span>
 					</div>
 				</div>

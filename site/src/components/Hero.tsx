@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
+import { LINKS } from "../data/links";
 import { NOTES } from "../data/notes";
 import { POSTS } from "../data/posts";
-import { vars } from "../lib/vars";
+import { type Flavour, flavour } from "../lib/flavour";
 import { Box } from "./Box";
-import { Doodles, type Flavour, type Scatterable } from "./Doodles";
+import { Doodles, type Scatterable } from "./Doodles";
 import styles from "./Hero.module.css";
 import {
 	BlueskyIcon,
@@ -62,32 +63,32 @@ const SOCIALS: {
 }[] = [
 	{
 		label: "Email hello@choco.me",
-		href: "mailto:hello@choco.me",
+		href: LINKS.email,
 		flavour: "apricot",
 		icon: <MailIcon />,
 	},
 	{
 		label: "Bluesky",
-		href: "https://bsky.app/profile/chocobuono.bsky.social",
+		href: LINKS.bluesky,
 		flavour: "blueberry",
 		icon: <BlueskyIcon />,
 	},
 	{
 		label: "Mastodon",
-		href: "https://mastodon.social/@chocobuono",
+		href: LINKS.mastodon,
 		flavour: "lavender",
 		icon: <MastodonIcon />,
 		me: true,
 	},
 	{
 		label: "GitHub",
-		href: "https://github.com/choco",
+		href: LINKS.github,
 		flavour: "pistachio",
 		icon: <GitHubIcon />,
 	},
 	{
 		label: "LinkedIn",
-		href: "https://www.linkedin.com/in/enrico-ghirardi/",
+		href: LINKS.linkedin,
 		flavour: "lemon",
 		icon: <LinkedInIcon className={styles.linkedin} />,
 	},
@@ -100,7 +101,7 @@ export function Hero() {
 		<>
 			<section className={styles.hero}>
 				<Doodles items={DOODLES} />
-				<div className={styles.inner}>
+				<div className={`column ${styles.inner}`}>
 					<div className={styles.text}>
 						<p className="label text-strawberry-text">
 							MADE IN ITALY · LIVING IN ZURICH
@@ -119,7 +120,7 @@ export function Hero() {
 								<a
 									key={social.label}
 									className={styles.social}
-									style={vars({ "--flavour": `var(--${social.flavour})` })}
+									style={flavour(social.flavour)}
 									href={social.href}
 									rel={social.me ? "me" : undefined}
 									aria-label={social.label}
@@ -160,7 +161,7 @@ export function Hero() {
 					</div>
 				</div>
 			</section>
-			<div className={styles.handoff}>
+			<div className={`column ${styles.handoff}`}>
 				<Note
 					flavour="lavender"
 					arrow="scaleX(-1) rotate(110deg)"

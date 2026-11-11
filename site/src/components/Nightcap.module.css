@@ -46,9 +46,7 @@
 	flex-wrap: wrap;
 	align-items: center;
 	gap: clamp(40px, 5vw, 72px);
-	max-width: calc(var(--column) + 2 * var(--gut));
-	margin-inline: auto;
-	padding: 88px var(--gut) 104px;
+	padding-block: 88px 104px;
 }
 .inner > * {
 	min-width: 0;
@@ -111,12 +109,8 @@
 .button:active {
 	transform: scale(0.97);
 }
-.button:focus-visible {
-	outline: 2px solid var(--focus);
-	outline-offset: 2px;
-}
 .primary {
-	border-color: var(--primary-edge);
+	border-color: var(--moon-text);
 	background: var(--moon);
 	color: var(--on-moon);
 }

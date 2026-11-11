@@ -1,7 +1,8 @@
+import { LINKS } from "../data/links";
 import { POSTS, type Post } from "../data/posts";
 import { cx } from "../lib/cx";
-import { vars } from "../lib/vars";
-import { Doodles, type Flavour, type Scatterable } from "./Doodles";
+import { type Flavour, flavour } from "../lib/flavour";
+import { Doodles, type Scatterable } from "./Doodles";
 import styles from "./Writing.module.css";
 
 const DOODLES: Scatterable[] = [
@@ -26,8 +27,6 @@ const DOODLES: Scatterable[] = [
 	},
 ];
 
-const flavour = (name: Flavour) => vars({ "--flavour": `var(--${name})` });
-
 /** From the kitchen: the writing, newest first, or while there's none yet, a notebook page with
  *  the first recipe being written and blank recipe cards waiting on it. */
 export function Writing() {
@@ -39,7 +38,7 @@ export function Writing() {
 			aria-labelledby="writing-title"
 		>
 			<Doodles items={DOODLES} />
-			<div className={styles.inner}>
+			<div className={`column ${styles.inner}`}>
 				<div className={styles.head}>
 					<p className="label text-lavender-text">FROM THE KITCHEN</p>
 					<h2 id="writing-title" className="display-l">
@@ -135,10 +134,8 @@ function Notebook() {
 				<Blank className={styles.front} tint="lemon" hand="Recipe no. 1" />
 			</div>
 			<p className={styles.follow}>
-				I'll share it on{" "}
-				<a href="https://bsky.app/profile/chocobuono.bsky.social">Bluesky</a>{" "}
-				and{" "}
-				<a href="https://mastodon.social/@chocobuono" rel="me">
+				I'll share it on <a href={LINKS.bluesky}>Bluesky</a> and{" "}
+				<a href={LINKS.mastodon} rel="me">
 					Mastodon
 				</a>{" "}
 				when it's ready.
