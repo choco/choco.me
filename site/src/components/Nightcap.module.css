@@ -17,7 +17,11 @@
 	color: var(--ink);
 }
 
+/* A star only twinkles, and keeps a line doodle's reach. */
 .starSpot {
+	--reach-x: 6px;
+	--reach-up: 8px;
+	--reach-down: 2px;
 	width: 24px;
 	height: 24px;
 }

@@ -65,7 +65,6 @@ export function Footer({ className }: { className?: string }) {
 						<Spot
 							key={`${sinker.x}-${sinker.y}`}
 							at={sinker}
-							reach="sinker"
 							className={styles.sinkerSpot}
 						>
 							<Sprinkle

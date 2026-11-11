@@ -19,11 +19,19 @@
 .spot[data-clash] {
 	visibility: hidden;
 }
+/* Each spot's reach is how far its motion carries it past the spot: a line doodle sways a little
+   (sway), and a sprinkle tumbles through a circle as wide as it is long (tumble). */
 .doodleSpot {
+	--reach-x: 6px;
+	--reach-up: 8px;
+	--reach-down: 2px;
 	width: 32px;
 	height: 32px;
 }
 .sprinkleSpot {
+	--reach-x: 10px;
+	--reach-up: 2px;
+	--reach-down: 2px;
 	width: 7px;
 	height: 22px;
 }

@@ -18,7 +18,11 @@
 	background: var(--cocoa);
 	color: var(--milk);
 }
+/* A sinking sprinkle's reach is how far it falls (sink). */
 .sinkerSpot {
+	--reach-x: 8px;
+	--reach-up: 26px;
+	--reach-down: 42px;
 	width: 6px;
 	height: 18px;
 }

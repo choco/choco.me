@@ -50,7 +50,6 @@ export function Nightcap() {
 						<Spot
 							key={`${star.x}-${star.y}`}
 							at={star}
-							reach="line"
 							className={styles.starSpot}
 						>
 							<svg

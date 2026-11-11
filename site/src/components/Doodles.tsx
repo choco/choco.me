@@ -18,16 +18,6 @@ export interface Placed {
 	phone?: { x: string; y: string };
 }
 
-// How far each kind's motion carries it past its spot: line doodles sway a little, a sprinkle
-// tumbles through a circle as wide as it is long, and a sinking sprinkle falls.
-const REACH = {
-	line: { x: 6, up: 8, down: 2 },
-	sprinkle: { x: 10, up: 2, down: 2 },
-	sinker: { x: 8, up: 26, down: 42 },
-} satisfies Record<string, { x: number; up: number; down: number }>;
-
-type Reach = keyof typeof REACH;
-
 /** A layer of things scattered behind a section's content, hidden until the page's clearance
  *  check has run, so none is ever seen on top of text. */
 export function Scatter({
@@ -48,15 +38,15 @@ export function Scatter({
 	);
 }
 
-/** One scattered thing's spot in a `Scatter`, sized by `className`. */
+/** One scattered thing's spot in a `Scatter`. Its `className` sizes it and gives its reach:
+ *  `--reach-x`, `--reach-up` and `--reach-down`, how far its motion carries it past the spot, which
+ *  the clearance check keeps clear too. */
 export function Spot({
 	at,
-	reach,
 	className,
 	children,
 }: {
 	at: Placed;
-	reach: Reach;
 	className: string;
 	children: ReactNode;
 }) {
@@ -68,7 +58,7 @@ export function Spot({
 				"--y": at.y,
 				...(at.phone && { "--phone-x": at.phone.x, "--phone-y": at.phone.y }),
 			})}
-			data-doodle={reach}
+			data-spot
 			data-phone={at.phone ? "" : undefined}
 		>
 			{children}
@@ -112,7 +102,6 @@ export function Doodles({ items }: { items: Scatterable[] }) {
 					<Spot
 						key={`${item.kind}-${item.x}-${item.y}`}
 						at={item}
-						reach="sprinkle"
 						className={styles.sprinkleSpot}
 					>
 						<Sprinkle
@@ -125,7 +114,6 @@ export function Doodles({ items }: { items: Scatterable[] }) {
 					<Spot
 						key={`${item.kind}-${item.x}-${item.y}`}
 						at={item}
-						reach="line"
 						className={styles.doodleSpot}
 					>
 						<Doodle
@@ -174,19 +162,24 @@ export function useClearance(root: RefObject<HTMLElement | null>) {
 		// Every measure comes before any change, so the page is laid out once per check. A clash
 		// only hides a spot (visibility), so a hidden spot still measures where it is.
 		const check = () => {
-			const spots = [...page.querySelectorAll<HTMLElement>("[data-doodle]")];
+			const spots = [...page.querySelectorAll<HTMLElement>("[data-spot]")];
 			const boxes = obstacles(page);
 			const clashes = spots.map((spot) => {
 				const rect = spot.getBoundingClientRect();
 				if (rect.width === 0) return false;
-				const kind = spot.dataset.doodle;
-				if (!kind || !(kind in REACH))
-					throw new Error(`no reach for "${kind}"`);
-				const reach = REACH[kind as Reach];
-				const left = rect.left - reach.x;
-				const right = rect.right + reach.x;
-				const top = rect.top - reach.up;
-				const bottom = rect.bottom + reach.down;
+				const style = getComputedStyle(spot);
+				const reach = (side: "x" | "up" | "down") => {
+					const value = Number.parseFloat(
+						style.getPropertyValue(`--reach-${side}`),
+					);
+					if (Number.isNaN(value))
+						throw new Error(`a scattered thing's spot has no --reach-${side}`);
+					return value;
+				};
+				const left = rect.left - reach("x");
+				const right = rect.right + reach("x");
+				const top = rect.top - reach("up");
+				const bottom = rect.bottom + reach("down");
 				return boxes.some(
 					(box) =>
 						left < box.right &&
