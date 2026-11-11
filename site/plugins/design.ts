@@ -4,6 +4,7 @@ import {
 	mkdirSync,
 	readdirSync,
 	readFileSync,
+	rmSync,
 	writeFileSync,
 } from "node:fs";
 import { dirname } from "node:path";
@@ -300,6 +301,8 @@ async function writeFonts(tokens: Tokens) {
 		const axes = KEPT[font.family];
 		if (!axes) {
 			write(output, source);
+			// A face copied whole drops its key, which would otherwise vouch for a cut it overwrote.
+			rmSync(`${output}.key`, { force: true });
 			continue;
 		}
 		const options = {
