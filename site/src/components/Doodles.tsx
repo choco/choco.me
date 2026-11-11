@@ -26,7 +26,7 @@ const REACH = {
 	sinker: { x: 8, up: 26, down: 42 },
 } satisfies Record<string, { x: number; up: number; down: number }>;
 
-export type Reach = keyof typeof REACH;
+type Reach = keyof typeof REACH;
 
 /** A layer of things scattered behind a section's content, hidden until the page's clearance
  *  check has run, so none is ever seen on top of text. */

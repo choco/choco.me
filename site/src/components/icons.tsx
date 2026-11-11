@@ -1,7 +1,7 @@
 import type { ReactNode, SVGProps } from "react";
 
 /** The design system's line doodles, on their 32 grid, drawn in `currentColor`. */
-export const DOODLES = {
+const DOODLES = {
 	heart: (
 		<path d="M16 26s-9.5-5.6-9.5-12.2A5.2 5.2 0 0 1 16 10.8a5.2 5.2 0 0 1 9.5 3C25.5 20.4 16 26 16 26z" />
 	),

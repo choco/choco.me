@@ -75,12 +75,12 @@ interface Tokens {
 	};
 }
 
-export type Axes = Record<string, number | { min: number; max: number }>;
+type Axes = Record<string, number | { min: number; max: number }>;
 
 /** What the site sets of each variable face. Each axis here is pinned, or cut to a range, when the
  *  build copies the face, and the rest of its design space isn't shipped: a weight or axis value
  *  set outside these renders at the nearest one kept. */
-export const KEPT: Record<string, Axes> = {
+const KEPT: Record<string, Axes> = {
 	Gluten: { slnt: 0, wght: { min: 850, max: 900 } },
 	Onest: { wght: { min: 400, max: 700 } },
 	"Shantell Sans": { wght: 500, INFM: 100, SPAC: 0, BNCE: 0 },
@@ -247,17 +247,12 @@ type Families = Awaited<ReturnType<typeof families>>;
 
 /** choco.me's tokens as CSS: the fonts and their stand-ins, the themed tokens as variables, light
  *  on :root and dark for the dark system appearance unless the page was set to light, and for an
- *  explicit dark choice; the rest as plain variables; then Tailwind's theme from them. */
+ *  explicit dark choice; the rest as plain variables; then Tailwind's colours from them. */
 function chocoCss(tokens: Tokens, { faces, stacks }: Families): string {
 	const file = "design/tokens.json";
-	// The spacing tokens are Tailwind's 4px scale, space-N being N steps.
-	for (const { name, value } of tokens.spacing?.tokens ?? []) {
-		const steps = Number(name.replace(/^space-/, ""));
-		if (value !== `${steps * 4}px`)
-			throw new Error(`${file}: ${name} is ${value}, off the 4px scale`);
-	}
 	const plain = [
 		...(tokens.spacing?.tokens ?? []),
+		...(tokens.radius?.tokens ?? []),
 		...(tokens.layout?.tokens ?? []),
 		...(tokens.easing?.tokens ?? []),
 		...(tokens.duration?.tokens ?? []),
@@ -272,12 +267,7 @@ function chocoCss(tokens: Tokens, { faces, stacks }: Families): string {
 			.map(([family, stack]) => `--family-${family}:${stack}`)
 			.join(";")}}`,
 		// Inline, so a utility reads the variable, which the theme (or a product's scope) switches.
-		`@theme inline{--color-*:initial;${tokens.color.tokens.map(({ name }) => `--color-${name}:var(--${name})`).join(";")};--font-*:initial;${Object.keys(
-			tokens.type.families,
-		)
-			.map((family) => `--font-${family}:var(--family-${family})`)
-			.join(";")}}`,
-		`@theme static{--spacing:4px;--radius-*:initial;--shadow-*:initial;${declare(tokens.radius?.tokens ?? []).join(";")}}`,
+		`@theme inline{--color-*:initial;${tokens.color.tokens.map(({ name }) => `--color-${name}:var(--${name})`).join(";")}}`,
 		typeClasses(tokens, ""),
 		"",
 	].join("\n");
