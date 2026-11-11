@@ -51,6 +51,16 @@ function Line({ text, loaded }: { text: string; loaded: boolean }) {
 	);
 }
 
+export interface NoteProps {
+	flavour: "strawberry" | "pistachio" | "lavender";
+	/** The arrow's turn, as a CSS transform. */
+	arrow: string;
+	arrowFirst?: boolean;
+	className?: string;
+	/** The note's words, from src/data/notes.ts. */
+	lines: readonly string[];
+}
+
 /** A handwritten aside with the curly arrow, turned to point at its subject from the words. Its
  *  letters take over from the plain line once Shantell Sans has loaded, since their edges fit that
  *  face alone; until then, and in the prerendered page, there's only the line. */
@@ -60,15 +70,7 @@ export function Note({
 	arrowFirst = false,
 	className,
 	lines,
-}: {
-	flavour: "strawberry" | "pistachio" | "lavender";
-	/** The arrow's turn, as a CSS transform. */
-	arrow: string;
-	arrowFirst?: boolean;
-	className?: string;
-	/** The note's words, from src/data/notes.ts. */
-	lines: readonly string[];
-}) {
+}: NoteProps) {
 	const loaded = useLoaded(font);
 	const mark = (
 		<Doodle

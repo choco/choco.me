@@ -93,8 +93,12 @@ export type Scatterable =
 	| (Placed & { kind: DoodleKind; flavour: Flavour })
 	| (Placed & { kind: "sprinkle"; flavour: Flavour; turn: number });
 
+export interface DoodlesProps {
+	items: Scatterable[];
+}
+
 /** The design system's line doodles and sprinkles, scattered behind a section. */
-export function Doodles({ items }: { items: Scatterable[] }) {
+export function Doodles({ items }: DoodlesProps) {
 	return (
 		<Scatter>
 			{items.map((item) =>

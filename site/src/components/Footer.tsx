@@ -44,10 +44,14 @@ const SINKERS: (Placed & { flavour: Flavour; turn: number; delay: number })[] =
 		{ x: "96%", y: "22%", flavour: "lemon", turn: -35, delay: -11 },
 	];
 
+export interface FooterProps {
+	className?: string;
+}
+
 /** The hot cocoa at the bottom of every page: the next praline still cooling, an invitation to
  *  sponsor with marshmallows saving a seat, and the copyright, the appearance switch and the
  *  sign-off. */
-export function Footer({ className }: { className?: string }) {
+export function Footer({ className }: FooterProps) {
 	return (
 		<footer className={cx(styles.footer, className)}>
 			<div className={styles.surface}>

@@ -6,18 +6,17 @@ const VIEW_BOX = "-12 30 164 176";
 // The bar's squares, three across and two down, each lit along its top and left edges.
 const SQUARES = [48, 74].flatMap((y) => [28, 57.3, 86.7].map((x) => [x, y]));
 
+export interface MascotProps {
+	className?: string;
+	/** Standing straight instead of leaning to the right, as it does on the box. */
+	upright?: boolean;
+}
+
 /** The chocolate bar in its salmon wrapper, leaning to its right unless it's upright: it blinks,
  *  waves, and its eyes follow the pointer. The waving arm and the eyes are each an <svg> of their own, over
  *  the bar's and with its viewBox: WebKit moves an <svg> on its compositor, but an element inside
  *  one on its main thread, restyling the whole page with it every frame. */
-export function Mascot({
-	className,
-	upright = false,
-}: {
-	className?: string;
-	/** Standing straight instead of leaning to the right, as it does on the box. */
-	upright?: boolean;
-}) {
+export function Mascot({ className, upright = false }: MascotProps) {
 	const bar = useRef<HTMLDivElement>(null);
 	const eyes = useRef<SVGSVGElement>(null);
 	useEffect(() => {

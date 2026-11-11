@@ -52,8 +52,12 @@ export function Writing() {
 	);
 }
 
+export interface ListProps {
+	posts: Post[];
+}
+
 /** The writing as rows: each post's flavour, date, title and reading time. */
-export function List({ posts }: { posts: Post[] }) {
+export function List({ posts }: ListProps) {
 	return (
 		<ul className={styles.list}>
 			{posts.map((post) => (
