@@ -4,6 +4,7 @@ import { type Placed, Scatter, Spot } from "./Doodles";
 import { GitHubIcon, MOON, MoonIcon } from "./icons";
 import styles from "./Nightcap.module.css";
 import { Scene } from "./Scene";
+import { Section } from "./Section";
 
 const MARKS: Record<"moon" | "star" | "sparkle", ReactNode> = {
 	moon: <path d={MOON} />,
@@ -38,75 +39,71 @@ const STARS: (Placed & { kind: keyof typeof MARKS; gold?: boolean })[] = [
  *  choco.me's scalloped edges, following the page's light or dark. */
 export function Nightcap() {
 	return (
-		<section
+		<Section
 			id="nightcap"
 			className="nightcap-scope"
 			aria-labelledby="nightcap-title"
 		>
-			<div className={styles.scallopTop} aria-hidden="true" />
-			<div className={styles.band}>
-				<Scatter>
-					{STARS.map((star) => (
-						<Spot
-							key={`${star.x}-${star.y}`}
-							at={star}
-							className={styles.starSpot}
+			<Scatter>
+				{STARS.map((star) => (
+					<Spot
+						key={`${star.x}-${star.y}`}
+						at={star}
+						className={styles.starSpot}
+					>
+						<svg
+							aria-hidden="true"
+							className={cx(styles.star, star.gold && styles.gold)}
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							strokeWidth="1.5"
+							strokeLinecap="round"
+							strokeLinejoin="round"
 						>
-							<svg
-								aria-hidden="true"
-								className={cx(styles.star, star.gold && styles.gold)}
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								strokeWidth="1.5"
-								strokeLinecap="round"
-								strokeLinejoin="round"
-							>
-								{MARKS[star.kind]}
-							</svg>
-						</Spot>
-					))}
-				</Scatter>
-				<div className={`column ${styles.inner}`}>
-					<div className={styles.text}>
-						<p className={`label ${styles.label}`}>
-							FOR MAC · FREE AND OPEN SOURCE
-						</p>
-						<h2 id="nightcap-title" className="display-l text-ink">
-							Night Shift, made yours.
-						</h2>
-						<p className={`lead ${styles.lead}`}>
-							Nightcap switches Night Shift off while the apps and websites you
-							choose are in front, and gives it back when you leave them.
-						</p>
-						<div className={styles.actions}>
-							<a
-								className={cx(styles.button, styles.primary)}
-								href="https://nightcap.choco.me"
-								data-clear
-							>
-								<MoonIcon />
-								Get Nightcap
-							</a>
-							<a
-								className={cx(styles.button, styles.secondary)}
-								href="https://github.com/choco/Nightcap"
-								data-clear
-							>
-								<GitHubIcon />
-								View on GitHub
-							</a>
-						</div>
-						<span className="small text-ink-muted">
-							macOS 15 or later, Apple silicon
-						</span>
+							{MARKS[star.kind]}
+						</svg>
+					</Spot>
+				))}
+			</Scatter>
+			<div className={`column ${styles.inner}`}>
+				<div className={styles.text}>
+					<p className={`label ${styles.label}`}>
+						FOR MAC · FREE AND OPEN SOURCE
+					</p>
+					<h2 id="nightcap-title" className="display-l text-ink">
+						Night Shift, made yours.
+					</h2>
+					<p className={`lead ${styles.lead}`}>
+						Nightcap switches Night Shift off while the apps and websites you
+						choose are in front, and gives it back when you leave them.
+					</p>
+					<div className={styles.actions}>
+						<a
+							className={cx(styles.button, styles.primary)}
+							href="https://nightcap.choco.me"
+							data-clear
+						>
+							<MoonIcon />
+							Get Nightcap
+						</a>
+						<a
+							className={cx(styles.button, styles.secondary)}
+							href="https://github.com/choco/Nightcap"
+							data-clear
+						>
+							<GitHubIcon />
+							View on GitHub
+						</a>
 					</div>
-					<div className={styles.sceneColumn}>
-						<Scene />
-					</div>
+					<span className="small text-ink-muted">
+						macOS 15 or later, Apple silicon
+					</span>
+				</div>
+				<div className={styles.sceneColumn}>
+					<Scene />
 				</div>
 			</div>
-			<div className={styles.scallopBottom} aria-hidden="true" />
-		</section>
+		</Section>
 	);
 }

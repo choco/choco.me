@@ -5,6 +5,7 @@ import { Doodles, type Scatterable } from "./Doodles";
 import styles from "./Hero.module.css";
 import { Mascot } from "./Mascot";
 import { Note } from "./Note";
+import { RecipeCard } from "./RecipeCard";
 import { Socials } from "./Socials";
 
 const DOODLES: Scatterable[] = [
@@ -77,7 +78,13 @@ export function Hero() {
 							className={styles.tryNote}
 							lines={NOTES.tryOne}
 						/>
-						<a className={styles.tucked} href="#writing" data-clear>
+						<RecipeCard
+							href="#writing"
+							flavour="lemon"
+							band={24}
+							className={styles.tucked}
+							data-clear
+						>
 							<span className={styles.tuckedBody}>
 								<span className={styles.tuckedTitle}>Writing</span>
 								<span className={styles.tuckedMeta}>
@@ -86,8 +93,7 @@ export function Hero() {
 										: `${POSTS.length} ${POSTS.length === 1 ? "recipe" : "recipes"} inside`}
 								</span>
 							</span>
-							<span className={styles.tuckedTop} aria-hidden="true" />
-						</a>
+						</RecipeCard>
 						<Box />
 						<Mascot className={styles.mascot} />
 						<Note

@@ -9,11 +9,11 @@ While there is nothing to read, the section shows the empty notebook instead (`N
 - One line under the rows: "I'll share it on Bluesky and Mastodon when it's ready.", both links to Enrico's profiles.
 - "All writing" hides, and the recipe card tucked under the box (`Box`) reads "first one soon" instead of how many recipes are inside.
 
-A recipe card (`cm-recipe`) is a `surface` card with a 2px `line` edge and a scalloped band in a flavour across its top (`cm-recipe__top`), then the month and reading time (`cm-recipe__meta`), the title (`cm-recipe__title`) and one sentence (`cm-recipe__text`). It lifts and tilts on hover. The band is 1px shorter than its gradient tile, so a tilted card shows no seam. The same card, small and tilted, tucks under the box's corner on the home page ("Writing / 3 recipes inside").
+A recipe card (`RecipeCard`) is a `surface` card with a 2px `line` edge and a scalloped band in a flavour across its top, then the month and reading time, the title and one sentence. It lifts and tilts on hover. The band is 1px shorter than its gradient tile, so a tilted card shows no seam. The same card, small and tilted, tucks under the box's corner on the home page ("Writing / 3 recipes inside").
 
-An article's paragraphs sit in `cm-prose`: 18px Onest with 1.7 line height, at most 600px wide, in `ink-body`. At night they drop to weight 380 with 0.01em tracking and 1.75 line height, and an illustration sits on `surface`, never on a white panel. Headlines take `display-l`, brought down to 40px on phones. Handwritten notes may point into the article from its margin. "More from the kitchen" at the end is a row of recipe cards.
+An article's paragraphs are 18px Onest with 1.7 line height, at most 600px wide, in `ink-body`. At night they drop to weight 380 with 0.01em tracking and 1.75 line height, and an illustration sits on `surface`, never on a white panel. Headlines take `display-l`, brought down to 40px on phones. Handwritten notes may point into the article from its margin. "More from the kitchen" at the end is a row of recipe cards.
 
-`List` takes the posts (title, month, reading time, flavour); `Notebook` stands in while there are none. The site doesn't set a recipe card or an article yet, so their classes, `cm-recipe` and `cm-prose`, are drawn in the preview by hand.
+`List` takes the posts (title, month, reading time, flavour); `Notebook` stands in while there are none. `RecipeCard` takes its flavour and its band's height, and holds what it's given; the site doesn't set a card's words or an article yet, so the preview sets the card's words by hand.
 
 - Do: one flavour per post, kept with it everywhere it appears; the empty notebook until the first article ships.
 - Don't: a placeholder article, "coming soon" in a headline, more than one empty-state drawing.

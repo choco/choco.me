@@ -25,6 +25,7 @@ const CARDS = [
 	"HotCocoa",
 	"Mascot",
 	"Note",
+	"Section",
 	"Socials",
 ];
 

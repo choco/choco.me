@@ -1,0 +1,25 @@
+.card {
+	overflow: hidden;
+	border-radius: var(--radius-md);
+	background: var(--surface);
+}
+.card::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	box-shadow: inset 0 0 0 2px var(--line);
+	pointer-events: none;
+}
+/* One pixel shorter than its scallops' tile, so a tilted card shows no seam. */
+.band {
+	display: block;
+	height: calc(var(--band) - 1px);
+	background:
+		radial-gradient(
+			circle at 12px var(--band),
+			var(--surface) 12.5px,
+			var(--flavour) 13px
+		)
+		0 0 / 24px var(--band) repeat-x;
+}

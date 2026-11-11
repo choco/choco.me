@@ -1,0 +1,18 @@
+/* The band's edges: scallops of the product's ground against choco.me's page. */
+.scallopTop {
+	height: 18px;
+	background:
+		radial-gradient(circle at 18px 18px, var(--ground) 17.5px, transparent 18px)
+		0 0 / 36px 18px repeat-x;
+}
+.scallopBottom {
+	height: 18px;
+	background:
+		radial-gradient(circle at 18px 0, var(--ground) 17.5px, transparent 18px) 0
+		0 / 36px 18px repeat-x;
+}
+.band {
+	position: relative;
+	background: var(--ground);
+	color: var(--ink);
+}

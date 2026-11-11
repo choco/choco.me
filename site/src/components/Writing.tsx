@@ -3,6 +3,7 @@ import { POSTS, type Post } from "../data/posts";
 import { cx } from "../lib/cx";
 import { type Flavour, flavour } from "../lib/flavour";
 import { Doodles, type Scatterable } from "./Doodles";
+import { RecipeCard } from "./RecipeCard";
 import styles from "./Writing.module.css";
 
 const DOODLES: Scatterable[] = [
@@ -97,15 +98,14 @@ const Blank = ({
 	tint: Flavour;
 	hand?: string;
 }) => (
-	<span className={cx(styles.blank, className)} style={flavour(tint)}>
-		<span className={styles.top} />
+	<RecipeCard flavour={tint} className={cx(styles.blank, className)}>
 		{hand && <span className={styles.cardHand}>{hand}</span>}
 		<span className={styles.lines}>
 			<i />
 			<i />
 			<i />
 		</span>
-	</span>
+	</RecipeCard>
 );
 
 /** The empty notebook: the first recipe being written, and blank recipe cards waiting on it. */

@@ -1,6 +1,6 @@
 A product's section: a full-bleed band in the product's own ground, edged top and bottom with paper-cup scallops, holding that product's design inside.
 
-Put the product's whole section inside `cm-section`, edged with plain scallops (no outline, no trim), with the product's design system scoped to it: generate a stylesheet from the product's `tokens.json` that sets its light theme on the section's class and its dark theme under `[data-theme="dark"]`, load the product's fonts and component styles, and build the content with the product's components and voice. Its `--scallop` is the product's ground; the scallops and the band follow it, so they change with the theme too.
+Put the product's whole section inside `Section`, edged with plain scallops (no outline, no trim), with the product's design system scoped to it: give it the product's scope class (`nightcap-scope`), whose stylesheet the site generates from the product's `tokens.json` with its light theme by default and its dark theme wherever the page is dark, and build the content with the product's components and voice. The scallops and the band are the product's `ground`, so they change with the theme too.
 
 choco.me adds nothing inside the band. Outside it, one `Note` may point in ("the last one, unwrapped").
 
