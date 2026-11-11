@@ -402,6 +402,7 @@ export function design(): Plugin {
 							name: "theme-color",
 							content: literal(tokens, "ground", theme),
 							media: `(prefers-color-scheme: ${theme})`,
+							"data-scheme": theme,
 						},
 						injectTo: "head" as const,
 					})),

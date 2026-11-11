@@ -5,6 +5,23 @@ import styles from "./ThemeSwitch.module.css";
 
 type Choice = "system" | "light" | "dark";
 
+/** Points the browser's chrome at a choice. Each page has a theme-color for each appearance
+ *  (plugins/design.ts): a light or dark choice turns on that one and off the other, and the
+ *  system's hands both back to their media queries. */
+function tintChrome(choice: Choice) {
+	for (const meta of document.querySelectorAll<HTMLMetaElement>(
+		'meta[name="theme-color"]',
+	)) {
+		const scheme = meta.dataset.scheme;
+		meta.media =
+			choice === "system"
+				? `(prefers-color-scheme: ${scheme})`
+				: choice === scheme
+					? "all"
+					: "not all";
+	}
+}
+
 const CHOICES: { choice: Choice; label: string; icon: ReactNode }[] = [
 	{
 		choice: "system",
@@ -36,13 +53,17 @@ export function ThemeSwitch() {
 	const [choice, setChoice] = useState<Choice>("system");
 	useEffect(() => {
 		const saved = document.documentElement.dataset.theme;
-		if (saved === "light" || saved === "dark") setChoice(saved);
+		if (saved === "light" || saved === "dark") {
+			setChoice(saved);
+			tintChrome(saved);
+		}
 	}, []);
 
 	const choose = (next: Choice) => {
 		setChoice(next);
 		if (next === "system") delete document.documentElement.dataset.theme;
 		else document.documentElement.dataset.theme = next;
+		tintChrome(next);
 		// Storage can be refused (blocked site data); the choice still holds for this visit.
 		try {
 			if (next === "system") localStorage.removeItem(THEME_KEY);
