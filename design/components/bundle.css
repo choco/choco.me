@@ -117,13 +117,10 @@
 .cm-box__cup > .cm-praline { border-radius: calc(var(--radius-md) - 5px); }
 /* The cup whose praline is still there glows: a gold ring and a soft halo that pulses, and warm
    light behind the praline. `cm-box__cup--gold` is the quieter alternative, a gold paper cup. */
-.cm-box__cup--filled { --liner: #f3cf7e; --glow: rgba(240, 180, 60, 0.6); }
-[data-theme="dark"] .cm-box__cup--filled { --liner: #9a7a3a; --glow: rgba(246, 213, 138, 0.45); }
 .cm-box__cup--filled > .cm-pick { background: radial-gradient(circle at 50% 55%, rgba(246, 213, 138, 0.95) 34%, rgba(246, 213, 138, 0) 74%), var(--box); }
 .cm-box__cup--filled::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 3px var(--liner), 0 0 26px 8px var(--glow); pointer-events: none; animation: cm-glow 3.6s ease-in-out infinite; }
 @keyframes cm-glow { 50% { opacity: 0.45; } }
-.cm-box__cup--gold { --liner: #f3cf7e; --liner-soft: #fbeac0; background: repeating-conic-gradient(from 0deg, var(--liner) 0deg 5deg, var(--liner-soft) 5deg 10deg); }
-[data-theme="dark"] .cm-box__cup--gold { --liner: #9a7a3a; --liner-soft: #5e4a24; }
+.cm-box__cup--gold { background: repeating-conic-gradient(from 0deg, var(--liner) 0deg 5deg, var(--liner-soft) 5deg 10deg); }
 .cm-box__cup--gold > .cm-pick { background: var(--liner-soft); }
 .cm-box__cup--gold::after { content: none; }
 .cm-box__crumbs { display: grid; place-items: center; border-radius: calc(var(--radius-md) - 5px); background: var(--box); color: var(--ink-muted); font: 500 18px/1.25 var(--font-note); text-align: center; }
@@ -254,8 +251,7 @@
 
 /* Writing: the list of things written, its empty state, recipe cards, and an article's prose. */
 .cm-wlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-.cm-wlist a, .cm-wrow { display: grid; grid-template-columns: 16px 96px 1fr auto; align-items: center; gap: 18px; padding: 18px 4px; min-height: 26px; border-bottom: 2px dashed var(--line); text-decoration: none; color: var(--ink); }
-[data-theme="dark"] .cm-wlist a, [data-theme="dark"] .cm-wrow { border-bottom-color: #5c4038; }
+.cm-wlist a, .cm-wrow { display: grid; grid-template-columns: 16px 96px 1fr auto; align-items: center; gap: 18px; padding: 18px 4px; min-height: 26px; border-bottom: 2px dashed var(--row-line); text-decoration: none; color: var(--ink); }
 .cm-wlist__dot { width: 7px; height: 20px; border-radius: var(--radius-pill); background: var(--flavour, var(--lemon)); transform: rotate(30deg); transition: transform var(--dur-pop) var(--ease-pop); }
 .cm-wlist a:hover .cm-wlist__dot { transform: rotate(210deg); }
 .cm-wlist__date { font: 500 14px/1.3 var(--font-text); color: var(--ink-muted); }

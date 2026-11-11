@@ -3,15 +3,8 @@
 @import "./tokens.css";
 @import "./nightcap.css";
 
-/* The site's own values beside the design system's: the side gutter, the filled cup's gold and
-   glow, the writing's dashed rules; and, in Nightcap's scope, its button hover and the macOS
-   scene, as Nightcap's site draws them. */
-:root {
-	--gut: clamp(16px, 4vw, 48px);
-	--liner: #f3cf7e;
-	--glow: rgba(240, 180, 60, 0.6);
-	--row-line: var(--line);
-}
+/* The site's own values in Nightcap's scope: its button hover and the macOS scene, as Nightcap's
+   site draws them. */
 .nc-scope {
 	--nav-hover: rgba(11, 19, 48, 0.07);
 	--scene-bar: rgba(246, 246, 248, 0.74);
@@ -25,11 +18,6 @@
 		linear-gradient(165deg, #b9c9ef 0%, #dfe6f6 60%, #eef1f8 100%);
 }
 @media (prefers-color-scheme: dark) {
-	:root:not([data-theme="light"]) {
-		--liner: #9a7a3a;
-		--glow: rgba(246, 213, 138, 0.45);
-		--row-line: #5c4038;
-	}
 	:root:not([data-theme="light"]) .nc-scope {
 		--nav-hover: rgba(238, 241, 250, 0.09);
 		--scene-bar: rgba(28, 30, 44, 0.66);
@@ -42,11 +30,6 @@
 			),
 			linear-gradient(165deg, #22356b 0%, #131e42 55%, #0b1330 100%);
 	}
-}
-:root[data-theme="dark"] {
-	--liner: #9a7a3a;
-	--glow: rgba(246, 213, 138, 0.45);
-	--row-line: #5c4038;
 }
 :root[data-theme="dark"] .nc-scope {
 	--nav-hover: rgba(238, 241, 250, 0.09);
@@ -96,43 +79,16 @@
 @layer components {
 	/* The page's column, centred between the side gutters. */
 	.column {
-		max-width: calc(var(--column) + 2 * var(--gut));
+		max-width: calc(var(--column) + 2 * var(--gutter));
 		margin-inline: auto;
-		padding-inline: var(--gut);
+		padding-inline: var(--gutter);
 	}
 
-	/* The design system's type styles. Gluten never goes below 40px on phones. */
-	.display-xl {
-		font: 900 96px / 0.95 var(--family-display);
-		letter-spacing: -0.01em;
-		text-wrap: balance;
-	}
+	/* The type styles are the design system's (tokens.css, nightcap.css). Headlines balance their
+	   lines, and Gluten never goes below 40px on phones. */
+	.display-xl,
 	.display-l {
-		font: 850 60px / 1 var(--family-display);
 		text-wrap: balance;
-	}
-	.lead {
-		font: 400 22px / 1.5 var(--family-text);
-	}
-	.body {
-		font: 400 17px / 1.6 var(--family-text);
-	}
-	.small {
-		font: 400 14px / 1.5 var(--family-text);
-	}
-	.label {
-		font: 650 12px / 1.3 var(--family-text);
-		letter-spacing: 0.1em;
-	}
-	.nc-scope .display-l {
-		font: 400 64px / 1 var(--family-display);
-		letter-spacing: -0.005em;
-	}
-	.nc-scope .lead {
-		font-size: 20px;
-	}
-	.nc-scope .small {
-		line-height: 1.45;
 	}
 	@media (max-width: 640px) {
 		.display-xl {

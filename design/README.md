@@ -46,7 +46,7 @@ Write the way Enrico would answer a friend who asked "so, what do you do?".
 
 ## Space and shape
 
-- Set content in the `column` (864px, Nightcap's), with side gutters of `space-4` on phones and `space-12` on wide screens. Section backgrounds run full-bleed around it.
+- Set content in the `column` (864px, Nightcap's), with side gutters, `gutter`, from `space-4` on phones to `space-12` on wide screens. Section backgrounds run full-bleed around it.
 - Spend white space generously. Sections sit `space-32` apart on wide screens and `space-20` on phones, and a headline gets `space-12` before what it introduces.
 - Use `radius-sm` for chips and small tiles, `radius-md` for cups, `radius-lg` for the box, and `radius-pill` for buttons, social icons and sprinkles.
 - Things that sit in the box cast `shadow-sit`; nothing else casts a shadow, apart from what a product section brings with it.

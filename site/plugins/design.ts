@@ -48,6 +48,13 @@ interface Font {
 	style?: string;
 	file: string;
 }
+interface TypeStyle {
+	name: string;
+	fontSize: string;
+	lineHeight: number;
+	fontWeight: number;
+	letterSpacing?: string;
+}
 interface Tokens {
 	color: { tokens: Token<Value>[] };
 	spacing?: { tokens: Token[] };
@@ -59,6 +66,7 @@ interface Tokens {
 	type: {
 		families: Record<string, string>;
 		fonts: Font[];
+		groups: { family: string; styles: TypeStyle[] }[];
 	};
 }
 
@@ -131,6 +139,19 @@ function themeRules(
 		`:root[data-theme="dark"]${within}{${dark};color-scheme:dark}`,
 	];
 }
+
+/** The type styles as classes within `scope`, in the components layer so a component's own module
+ *  sets over them. Each sets its tracking, normal if it has none, so a product's style replaces
+ *  choco.me's of the same name whole. */
+const typeClasses = (tokens: Tokens, scope: "" | ".nc-scope ") =>
+	`@layer components{${tokens.type.groups
+		.flatMap(({ family, styles }) =>
+			styles.map(
+				(style) =>
+					`${scope}.${style.name}{font:${style.fontWeight} ${style.fontSize}/${style.lineHeight} var(--family-${family});letter-spacing:${style.letterSpacing ?? "normal"}}`,
+			),
+		)
+		.join("")}}`;
 
 const declare = (tokens: Token[]) =>
 	tokens.map(({ name, value }) => `--${name}:${value}`);
@@ -249,6 +270,7 @@ function chocoCss(tokens: Tokens, { faces, stacks }: Families): string {
 			.map((family) => `--font-${family}:var(--family-${family})`)
 			.join(";")}}`,
 		`@theme static{--spacing:4px;--radius-*:initial;--shadow-*:initial;${declare(tokens.radius?.tokens ?? []).join(";")}}`,
+		typeClasses(tokens, ""),
 		"",
 	].join("\n");
 }
@@ -271,11 +293,13 @@ function nightcapCss(tokens: Tokens, { faces, stacks }: Families): string {
 		...faces,
 		...themeRules(file, tokens, ".nc-scope", [
 			...declare(tokens.radius?.tokens ?? []),
-			`--family-display:${stacks.display}`,
-			`--family-text:${stacks.text}`,
+			...Object.entries(stacks).map(
+				([family, stack]) => `--family-${family}:${stack}`,
+			),
 			"font-family:var(--family-text)",
 			"color:var(--ink)",
 		]),
+		typeClasses(tokens, ".nc-scope "),
 		"",
 	].join("\n");
 }

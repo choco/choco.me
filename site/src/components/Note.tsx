@@ -79,7 +79,7 @@ export function Note({
 	);
 	return (
 		<span
-			className={cx(styles.note, className)}
+			className={cx("note", styles.note, className)}
 			style={vars({ "--note": `var(--${flavour}-text)` })}
 			data-loaded={loaded || undefined}
 		>

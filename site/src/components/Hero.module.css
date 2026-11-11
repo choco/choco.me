@@ -162,7 +162,7 @@
 .unwrapped {
 	position: absolute;
 	top: -58px;
-	left: var(--gut);
+	left: var(--gutter);
 }
 
 /* Side by side, narrower than this, the hello would crowd the box and the card and bar peeking
