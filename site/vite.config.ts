@@ -17,10 +17,7 @@ function renderInDev(): Plugin {
 			async handler(html, { server, path }) {
 				if (!server) throw new Error("rendering a page needs the dev server");
 				const { render } = await server.ssrLoadModule("/src/render.tsx");
-				const markup = await render(
-					path === "/404.html" ? "not-found" : "home",
-				);
-				return html.replace("<!--app-->", () => markup);
+				return render(path.slice(1), html);
 			},
 		},
 	};
