@@ -119,7 +119,8 @@ export function Footer() {
 					</div>
 					<div className={styles.meta}>
 						<span className="small text-lavender">
-							© 2026 Enrico Ghirardi<span className={styles.metaDot}> · </span>
+							{`© ${BUILD_YEAR} Enrico Ghirardi`}
+							<span className={styles.metaDot}> · </span>
 							<span className={styles.made}>
 								made with{" "}
 								<Doodle

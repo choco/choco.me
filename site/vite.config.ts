@@ -27,6 +27,7 @@ export default defineConfig(({ command }) => ({
 	// Absolute, since Pages serves 404.html at whatever path was missing.
 	base: "/",
 	plugins: [design(), notes(), tailwindcss(), react(), renderInDev()],
+	define: { BUILD_YEAR: JSON.stringify(new Date().getFullYear()) },
 	css: {
 		// Readable, and the same in the client and server builds, whose markup must match.
 		modules: {
