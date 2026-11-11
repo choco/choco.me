@@ -1,4 +1,13 @@
 <!-- @dsCard group="Sections" height=280 subtitle="The frame, in a stand-in navy" -->
+<style>
+/* The frame, drawn here by hand: on the site it's part of the Nightcap section. */
+/* A product's section: full-bleed, in the product's own ground, with paper-cup scallops. */
+.cm-section { --scallop: var(--ground); }
+.cm-section__scallop { height: 18px; }
+.cm-section__scallop--top { background: radial-gradient(circle at 18px 18px, var(--scallop) 17.5px, transparent 18px) 0 0 / 36px 18px repeat-x; }
+.cm-section__scallop--bottom { background: radial-gradient(circle at 18px 0, var(--scallop) 17.5px, transparent 18px) 0 0 / 36px 18px repeat-x; }
+.cm-section__band { background: var(--scallop); }
+</style>
 <div style="background:var(--ground);padding-block:var(--space-6)">
   <section class="cm-section" style="--scallop:#0b1330">
     <div class="cm-section__scallop cm-section__scallop--top"></div>

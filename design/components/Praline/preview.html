@@ -1,4 +1,83 @@
 <!-- @dsCard group="The box" height=300 subtitle="Wrapped, peeled, the dark one" -->
+<style>
+/* The praline, drawn here by hand: the site doesn't set one yet. */
+/* A praline: the foil on top, the chocolate under it, and the flap the foil folds into when it
+   peels. The peel folds the bottom-right corner along a 45° line, so the flap is that corner
+   mirrored across the line: tiles must stay square. */
+.cm-praline {
+  --flavour: var(--strawberry);
+  --peel: 100%;
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  max-width: 100%;
+  border-radius: var(--radius-md);
+  color: var(--on-flavour);
+  text-decoration: none;
+  isolation: isolate;
+  box-shadow: var(--shadow-sit);
+  transition: transform var(--dur-pop) var(--ease-pop), box-shadow var(--dur-pop) var(--ease-soft);
+}
+.cm-praline:hover, .cm-praline:focus-visible, .cm-praline.is-peeled { --peel: 60%; }
+.cm-praline:hover, .cm-praline:focus-visible { transform: translateY(-6px) rotate(-2deg); box-shadow: var(--shadow-lift); }
+.cm-praline:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.cm-praline__inside {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: var(--space-3);
+  border-radius: inherit;
+  background: var(--cocoa);
+  color: var(--milk);
+}
+.cm-praline__inside svg { width: 28px; height: 28px; }
+.cm-praline__foil {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border-radius: inherit;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 26%, rgba(255, 255, 255, 0.32) 50%, rgba(255, 255, 255, 0) 70%),
+    var(--flavour);
+  clip-path: polygon(0 0, 100% 0, 100% var(--peel), var(--peel) 100%, 0 100%);
+  transition: clip-path var(--dur-peel) var(--ease-soft);
+}
+.cm-praline__flap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  filter: drop-shadow(-3px -3px 4px rgba(61, 37, 32, 0.22));
+}
+.cm-praline__flap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(315deg, color-mix(in oklab, var(--flavour) 45%, #ffffff), var(--flavour));
+  clip-path: polygon(100% var(--peel), var(--peel) 100%, var(--peel) var(--peel));
+  transition: clip-path var(--dur-peel) var(--ease-soft);
+}
+.cm-praline__mark { flex: none; width: 32px; height: 32px; margin-bottom: var(--space-2); }
+.cm-praline__mark img { width: 100%; height: 100%; display: block; border-radius: 22.45%; }
+.cm-praline__name { font: 650 19px/1.3 var(--font-text); }
+.cm-praline__line { font: 400 14px/1.45 var(--font-text); max-width: 85%; }
+.cm-praline--dark { --flavour: var(--cocoa); color: var(--milk); }
+.cm-praline--dark .cm-praline__foil {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 26%, rgba(255, 255, 255, 0.08) 50%, rgba(255, 255, 255, 0) 70%),
+    var(--cocoa);
+}
+.cm-praline--dark .cm-praline__inside { background: var(--filling, var(--lavender)); color: var(--on-flavour); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cm-praline, .cm-praline__foil, .cm-praline__flap::before { transition: none; }
+}
+</style>
 <div style="display:grid;grid-template-columns:repeat(3,200px);gap:var(--space-8);padding:var(--space-6);background:var(--ground);justify-content:start">
   <a class="cm-praline" href="#github" style="--flavour:var(--strawberry)">
     <span class="cm-praline__inside"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 27c2.6-1.6 4.2-5 5.4-8.6 1.4-4.2 4.6-6.6 7.6-5.4 2.6 1 2.4 4.6-.4 5-3.2.4-3.6-3.8-.6-7.2 2.4-2.8 6.4-4.4 11-4.6M23.2 3.2l4.8 3-3.2 4.6"/></svg></span>

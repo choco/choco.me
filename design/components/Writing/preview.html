@@ -1,26 +1,44 @@
-<!-- @dsCard group="Sections" height=700 subtitle="From the kitchen: the empty notebook, then a list and a recipe card" -->
-<style>.fl-lemon{--flavour:var(--lemon)}.fl-blueberry{--flavour:var(--blueberry)}.fl-lavender{--flavour:var(--lavender)}</style>
-<section style="background:var(--ground);padding:var(--space-12) var(--space-12) var(--space-8);font-family:var(--font-text)">
-  <div style="max-width:var(--column);margin-inline:auto">
-    <p style="margin:0 0 12px;font:650 12px/1.3 var(--font-text);letter-spacing:0.1em;color:var(--lavender-text)">FROM THE KITCHEN</p>
-    <h2 style="margin:0 0 40px;font:850 60px/1 var(--font-display);color:var(--ink)">Things I'll write down</h2>
-    <div class="cm-wempty">
-      <div class="cm-wrow"><span class="cm-wlist__dot fl-lemon" aria-hidden="true"></span><span class="cm-wempty__soon">soon</span><span class="cm-wempty__hand"><span>testing the first recipe…</span><svg class="cm-wempty__pencil" viewBox="-2 -2 136 32" aria-hidden="true"><g stroke="var(--line-art)" stroke-width="3" stroke-linejoin="round"><path d="M116 4h7a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6h-7z" fill="var(--strawberry)"></path><path d="M105 4h11v20h-11z" fill="var(--lavender)"></path><path d="M31 4h74v20H31z" fill="var(--lemon)"></path><path d="M31 4 3 14l28 10z" fill="#ffe6cf"></path></g><path d="M11 11.1 3 14l8 2.9z" fill="var(--cocoa)"></path></svg></span></div>
-      <div class="cm-wrow cm-wrow--blank" aria-hidden="true"><span class="cm-wlist__dot fl-blueberry"></span></div>
-      <div class="cm-wrow cm-wrow--blank" aria-hidden="true"><span class="cm-wlist__dot fl-lavender"></span></div>
-      <div class="cm-wempty__stack" aria-hidden="true">
-        <span class="cm-blank cm-blank--3 fl-lavender"><span class="cm-recipe__top"></span><span class="cm-blank__lines"><i></i><i></i><i></i></span></span>
-        <span class="cm-blank cm-blank--2 fl-blueberry"><span class="cm-recipe__top"></span><span class="cm-blank__lines"><i></i><i></i><i></i></span></span>
-        <span class="cm-blank cm-blank--1 fl-lemon"><span class="cm-recipe__top"></span><span class="cm-blank__hand">Recipe no. 1</span><span class="cm-blank__lines"><i></i><i></i><i></i></span></span>
-      </div>
-      <p class="cm-wempty__follow">I'll share it on <a href="https://bsky.app/profile/chocobuono.bsky.social">Bluesky</a> and <a href="https://mastodon.social/@chocobuono" rel="me">Mastodon</a> when it's ready.</p>
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 260px;gap:var(--space-8);align-items:start;margin-top:72px">
-      <ul class="cm-wlist">
-        <li><a href="#article"><span class="cm-wlist__dot fl-lemon" aria-hidden="true"></span><span class="cm-wlist__date">Oct 2026</span><span class="cm-wlist__title">How Nightcap knows which website you're on</span><span class="cm-wlist__read">8 min</span></a></li>
-        <li><a href="#article"><span class="cm-wlist__dot fl-blueberry" aria-hidden="true"></span><span class="cm-wlist__date">Sep 2026</span><span class="cm-wlist__title">A Rust core inside a Swift app</span><span class="cm-wlist__read">12 min</span></a></li>
-      </ul>
-      <a class="cm-recipe fl-lavender" href="#article"><span class="cm-recipe__top" aria-hidden="true"></span><span class="cm-recipe__body"><span class="cm-recipe__meta">Aug 2026 · 5 min read</span><span class="cm-recipe__title">Drawing a chocolate bar, then drawing it again</span><span class="cm-recipe__text">How the mascot got its band back.</span></span></a>
-    </div>
-  </div>
-</section>
+<!-- @dsCard group="Sections" height=700 width=960 subtitle="From the kitchen: the empty notebook, then a list and a recipe card" -->
+<style>
+/* The recipe card, drawn here by hand: the site doesn't set one yet. */
+.cm-recipe { position: relative; display: flex; flex-direction: column; border-radius: var(--radius-md); background: var(--surface); text-decoration: none; color: var(--ink); overflow: hidden; transition: transform var(--dur-pop) var(--ease-pop); }
+.cm-recipe::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 2px var(--line); pointer-events: none; }
+.cm-recipe:hover { transform: translateY(-4px) rotate(-1deg); }
+.cm-recipe:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+/* The band is 1px shorter than its tile, so a tilted card shows no seam. */
+.cm-recipe__top { height: 29px; background: radial-gradient(circle at 12px 30px, var(--surface) 12.5px, var(--flavour, var(--lemon)) 13px) 0 0 / 24px 30px repeat-x; }
+.cm-recipe__body { display: flex; flex-direction: column; gap: 10px; padding: 16px 22px 24px; }
+.cm-recipe__meta { font: 600 12px/1.3 var(--font-text); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-muted); }
+.cm-recipe__title { font: 650 20px/1.3 var(--font-text); text-wrap: balance; }
+.cm-recipe__text { font: 400 15px/1.5 var(--font-text); color: var(--ink-muted); }
+@media (prefers-reduced-motion: reduce) {
+  .cm-recipe { transition: none; }
+}
+</style>
+<div id="card" style="background:var(--ground);padding:var(--space-12) var(--space-12) var(--space-8)"></div>
+<script>
+const h = React.createElement;
+const { List, Notebook } = Choco;
+const posts = [
+  { slug: "which-website", title: "How Nightcap knows which website you're on", date: "Oct 2026", minutes: 8, flavour: "lemon" },
+  { slug: "rust-in-swift", title: "A Rust core inside a Swift app", date: "Sep 2026", minutes: 12, flavour: "blueberry" },
+];
+ReactDOM.createRoot(document.getElementById("card")).render(
+  h("div", { style: { maxWidth: "var(--column)", marginInline: "auto" } },
+    h("p", { className: "label", style: { marginBottom: 12, color: "var(--lavender-text)" } }, "FROM THE KITCHEN"),
+    h("h2", { className: "display-l", style: { marginBottom: 40 } }, "Things I'll write down"),
+    h(Notebook),
+    h("div", { style: { display: "grid", gridTemplateColumns: "1fr 260px", gap: "var(--space-8)", alignItems: "start", marginTop: 72 } },
+      h(List, { posts }),
+      h("a", { className: "cm-recipe", href: "#article", style: { "--flavour": "var(--lavender)" } },
+        h("span", { className: "cm-recipe__top", "aria-hidden": "true" }),
+        h("span", { className: "cm-recipe__body" },
+          h("span", { className: "cm-recipe__meta" }, "Aug 2026 · 5 min read"),
+          h("span", { className: "cm-recipe__title" }, "Drawing a chocolate bar, then drawing it again"),
+          h("span", { className: "cm-recipe__text" }, "How the mascot got its band back."),
+        ),
+      ),
+    ),
+  ),
+);
+</script>

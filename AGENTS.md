@@ -25,6 +25,6 @@ The site is React and TypeScript, built with Vite and pnpm and prerendered at bu
 
 ## Design
 
-Design work starts from `design/README.md`, the design system's brand book, with its tokens, fonts, licences and component previews beside it. A design change lands there first, then in the site. A product's section uses that product's own design system, vendored under `site/vendor/<product>/`.
+Design work starts from `design/README.md`, the design system's brand book, with its tokens, fonts, licences and component previews beside it. A change to the brand book or the tokens lands there first, then in the site. The components are the site's: `pnpm --dir site bundle` builds them, with the site's stylesheet and React, into `design/components/` for the design system's previews to mount, so run it after changing a component the design system shows, and commit what it writes. A component the design system shows leaves its placement to its parent, which passes a `className`, so a preview can place it too. A product's section uses that product's own design system, vendored under `site/vendor/<product>/`.
 
 Write the repository's docs to stay true: what something is, where it lives, how to work on it. Leave out what changes with the page's content, such as the products featured right now or tool versions the config already states.
