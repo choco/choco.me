@@ -5,6 +5,8 @@ import styles from "./Marshmallows.module.css";
 
 const VIEW_BOX = "-44 -70 156 124";
 const SEAT = "translate(70 12) rotate(12) scale(0.82)";
+// Where the pink one's face sits on it.
+const FACE = "rotate(-16) translate(0 3)";
 
 const BUBBLES = [
 	{ cx: 10, cy: -30, r: 4 },
@@ -44,7 +46,8 @@ const Eyes = () => (
 
 /** A pink marshmallow asleep in the hot cocoa, bubbles rising, beside a dashed empty seat. While a
  *  link beside it is hovered or focused, the pink one wakes up and a vanilla one drops into the
- *  seat with a grin. Each bubble and the seat is an <svg> of its own, with the drawing's viewBox:
+ *  seat with a grin. Each bubble, each face, the seat and the vanilla one is an <svg> of its own,
+ *  with the drawing's viewBox:
  *  WebKit moves an <svg> on its compositor, but an element inside one on its main thread,
  *  restyling the whole page with it every frame. */
 export function Marshmallows({ className }: { className: string }) {
@@ -82,42 +85,45 @@ export function Marshmallows({ className }: { className: string }) {
 						stroke="var(--line-art)"
 						strokeLinejoin="round"
 					/>
-					<g transform="translate(0 3)">
-						<path
-							d={BLUSH}
-							fill="none"
-							stroke="#f08aa3"
-							strokeWidth="1.5"
-							strokeLinecap="round"
-						/>
-						<g className={styles.asleep}>
-							<path
-								d="M-13 16.5q3 2.8 6 0M7 16.5q3 2.8 6 0"
-								fill="none"
-								stroke="var(--cocoa)"
-								strokeWidth="2"
-								strokeLinecap="round"
-							/>
-							<circle
-								cx="0"
-								cy="23"
-								r="1.7"
-								fill="none"
-								stroke="var(--cocoa)"
-								strokeWidth="1.6"
-							/>
-						</g>
-						<g className={styles.awake}>
-							<Eyes />
-							<path
-								d="M-3.6 21.4q3.6 3.6 7.2 0"
-								fill="none"
-								stroke="var(--cocoa)"
-								strokeWidth="1.8"
-								strokeLinecap="round"
-							/>
-						</g>
-					</g>
+					<path
+						d={BLUSH}
+						transform="translate(0 3)"
+						fill="none"
+						stroke="#f08aa3"
+						strokeWidth="1.5"
+						strokeLinecap="round"
+					/>
+				</g>
+			</svg>
+			<svg className={styles.asleep} viewBox={VIEW_BOX} aria-hidden="true">
+				<g transform={FACE}>
+					<path
+						d="M-13 16.5q3 2.8 6 0M7 16.5q3 2.8 6 0"
+						fill="none"
+						stroke="var(--cocoa)"
+						strokeWidth="2"
+						strokeLinecap="round"
+					/>
+					<circle
+						cx="0"
+						cy="23"
+						r="1.7"
+						fill="none"
+						stroke="var(--cocoa)"
+						strokeWidth="1.6"
+					/>
+				</g>
+			</svg>
+			<svg className={styles.awake} viewBox={VIEW_BOX} aria-hidden="true">
+				<g transform={FACE}>
+					<Eyes />
+					<path
+						d="M-3.6 21.4q3.6 3.6 7.2 0"
+						fill="none"
+						stroke="var(--cocoa)"
+						strokeWidth="1.8"
+						strokeLinecap="round"
+					/>
 				</g>
 			</svg>
 			<svg className={styles.seat} viewBox={VIEW_BOX} aria-hidden="true">
@@ -131,39 +137,37 @@ export function Marshmallows({ className }: { className: string }) {
 					/>
 				</g>
 			</svg>
-			<svg viewBox={VIEW_BOX} aria-hidden="true">
+			<svg className={styles.friend} viewBox={VIEW_BOX} aria-hidden="true">
 				<g transform={SEAT}>
-					<g className={styles.friend}>
-						<Body
-							side="#fff0d6"
-							top="#fffaf0"
-							stroke="var(--line-art)"
+					<Body
+						side="#fff0d6"
+						top="#fffaf0"
+						stroke="var(--line-art)"
+						strokeLinejoin="round"
+					/>
+					<g transform="translate(0 3)">
+						<path
+							d={BLUSH}
+							fill="none"
+							stroke="#f3a08c"
+							strokeWidth="1.5"
+							strokeLinecap="round"
+						/>
+						<Eyes />
+						<path
+							d="M-4.2 20.6h8.4q0 5.2-4.2 5.2t-4.2-5.2z"
+							fill="#e0607e"
+							stroke="var(--cocoa)"
+							strokeWidth="1.6"
 							strokeLinejoin="round"
 						/>
-						<g transform="translate(0 3)">
-							<path
-								d={BLUSH}
-								fill="none"
-								stroke="#f3a08c"
-								strokeWidth="1.5"
-								strokeLinecap="round"
-							/>
-							<Eyes />
-							<path
-								d="M-4.2 20.6h8.4q0 5.2-4.2 5.2t-4.2-5.2z"
-								fill="#e0607e"
-								stroke="var(--cocoa)"
-								strokeWidth="1.6"
-								strokeLinejoin="round"
-							/>
-							<path
-								d="M-2.4 24.4q2.4-1.6 4.8 0"
-								fill="none"
-								stroke="#ffb3c4"
-								strokeWidth="1.4"
-								strokeLinecap="round"
-							/>
-						</g>
+						<path
+							d="M-2.4 24.4q2.4-1.6 4.8 0"
+							fill="none"
+							stroke="#ffb3c4"
+							strokeWidth="1.4"
+							strokeLinecap="round"
+						/>
 					</g>
 				</g>
 			</svg>

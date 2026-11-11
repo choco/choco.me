@@ -74,20 +74,32 @@
 		opacity: 0.45;
 	}
 }
+/* The praline's parts share one box and one viewBox, 100 units square: a point (x, y) of the
+   drawing is x% across the box and y% down it. */
+.parts {
+	position: relative;
+}
+.part {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+}
+/* The praline lifts and tilts about its middle, (47.17, 49). */
 .praline {
-	transform-box: fill-box;
-	transform-origin: center;
+	transform-origin: 47.17% 49%;
 	transition: transform var(--dur-pop) var(--ease-pop);
 }
+/* The flag wiggles from the foot of its toothpick, (70, 30). */
 .flag {
-	transform-box: fill-box;
-	transform-origin: 0% 100%;
+	transform-origin: 70% 30%;
 }
-/* The shadow stays on the cup's floor: as the praline lifts, it spreads and fades. */
+/* The shadow stays on the cup's floor, about its middle, (50, 84): as the praline lifts, it spreads
+   and fades. */
 .shadow {
 	opacity: 0.14;
-	transform-box: fill-box;
-	transform-origin: center;
+	transform-origin: 50% 84%;
 	transition:
 		transform var(--dur-pop) var(--ease-pop),
 		opacity var(--dur-pop) var(--ease-soft);
@@ -99,7 +111,7 @@
 }
 .pick:hover .praline,
 .pick:focus-visible .praline {
-	transform: translateY(-8px) rotate(-6deg);
+	transform: translateY(-8%) rotate(-6deg);
 }
 .pick:hover .flag,
 .pick:focus-visible .flag {

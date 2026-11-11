@@ -48,11 +48,15 @@
 		opacity: 0.55;
 	}
 }
+/* The vanilla one drops 70 units into the seat as it turns about its middle, (0, 17.75) on it. The
+   seat's transform carries both into the drawing: the drop is (11.93, -56.15), and the middle
+   (66.97, 26.24). */
 .friend {
 	opacity: 0;
-	transform: translateY(-70px) rotate(-24deg);
-	transform-box: fill-box;
-	transform-origin: center;
+	transform: translate(calc(11.93 / 156 * 100%), calc(-56.15 / 124 * 100%))
+		rotate(-24deg);
+	transform-origin: calc((66.97 + 44) / 156 * 100%)
+		calc((26.24 + 70) / 124 * 100%);
 	transition:
 		transform 900ms var(--ease-pop),
 		opacity 300ms var(--ease-soft);

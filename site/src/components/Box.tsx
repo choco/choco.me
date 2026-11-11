@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { cx } from "../lib/cx";
 import styles from "./Box.module.css";
 
 /** A cup holding what's left of a praline, drawn on a 100-unit grid. */
@@ -13,7 +14,10 @@ const Crumbs = ({ children }: { children: ReactNode }) => (
 );
 
 /** The box of pralines with one left: Nightcap, glowing in its cup and flying its flag, links to
- *  its section; the other cups hold what's left of the rest. */
+ *  its section; the other cups hold what's left of the rest. The praline, its shadow and its flag
+ *  each move in an <svg> of their own, stacked with one viewBox: WebKit moves an <svg> on its
+ *  compositor, but an element inside one on its main thread, restyling the whole page with it
+ *  every frame. */
 export function Box() {
 	return (
 		<div className={styles.box} data-clear>
@@ -23,8 +27,12 @@ export function Box() {
 					<span className="sr-only">
 						Nightcap, the last praline: jump to it
 					</span>
-					<svg className={styles.art} viewBox="0 0 100 100" aria-hidden="true">
-						<g className={styles.flag}>
+					<span className={cx(styles.art, styles.parts)}>
+						<svg
+							className={cx(styles.part, styles.flag)}
+							viewBox="0 0 100 100"
+							aria-hidden="true"
+						>
 							<path
 								d="M70 30 78.7 -22"
 								stroke="var(--line-art)"
@@ -56,16 +64,19 @@ export function Box() {
 									Nightcap
 								</text>
 							</g>
-						</g>
-						<ellipse
-							className={styles.shadow}
-							cx="50"
-							cy="84"
-							rx="30"
-							ry="5"
-							fill="var(--cocoa)"
-						/>
-						<g className={styles.praline}>
+						</svg>
+						<svg
+							className={cx(styles.part, styles.shadow)}
+							viewBox="0 0 100 100"
+							aria-hidden="true"
+						>
+							<ellipse cx="50" cy="84" rx="30" ry="5" fill="var(--cocoa)" />
+						</svg>
+						<svg
+							className={cx(styles.part, styles.praline)}
+							viewBox="0 0 100 100"
+							aria-hidden="true"
+						>
 							<path
 								d="M28 20c6-2 10 2 16 0s10 1 16 0 10 1 13 4c4 5 1 9 3 14s-1 10 1 15-2 9-1 14c-2 6-8 7-12 10s-10-1-16 1-10-1-16 0-9-2-13-7-1-9-3-14 1-10-1-15 1-9 3-13 6-6 11-7z"
 								fill="var(--night)"
@@ -94,8 +105,8 @@ export function Box() {
 							/>
 							<circle cx="70" cy="34" r="1.8" fill="var(--moon)" />
 							<circle cx="33" cy="70" r="1.5" fill="var(--moon)" />
-						</g>
-					</svg>
+						</svg>
+					</span>
 				</a>
 			</div>
 			<Crumbs>
