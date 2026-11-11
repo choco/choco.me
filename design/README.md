@@ -21,7 +21,7 @@ Write the way Enrico would answer a friend who asked "so, what do you do?".
 - No emoji: the doodles do that job. At most one exclamation mark on a page.
 - Let the drawings and the notes carry the jokes ("the rest? wasn't me", "The next praline is still cooling."), and keep the words around them direct: "If you enjoy my apps and articles, any support is much appreciated." The line about Enrico has no joke about the box; the box tells its own.
 - Inside a product's section, write in that product's own voice. Nightcap's is dry and specific: "Nightcap switches Night Shift off while the apps and websites you choose are in front, and gives it back when you leave them."
-- The page signs off the way choco.me always has, quietly: "see you, space cowboy...", as a tiny `note-s` at the very bottom, for those who know Cowboy Bebop.
+- The page signs off the way choco.me always has, quietly: "see you, space cowboy...", as a tiny line of Shantell Sans at the very bottom, 15px, smaller than `note-s`, for those who know Cowboy Bebop.
 
 ## Colour
 
@@ -35,7 +35,7 @@ Write the way Enrico would answer a friend who asked "so, what do you do?".
 - `chocolate` with `on-chocolate` is the primary action on `ground`, once per view.
 - The dark theme is dark chocolate. The flavours stay as they are and glow against it, and each `-text` token becomes its flavour. The box's illustrations, the mascot and the hot cocoa look the same in both themes, as objects do, except the whipped cream, which is `cream`: an off-white at night so nothing on the page glares.
 - Set long running text, such as an article, in `ink-body`: the same as `ink` by day, a step softer at night. At night nothing sits on a white panel: an illustration that needs a sheet uses `surface`.
-- Every focusable thing gets a 2px `focus` ring, 2px out. On the hot cocoa the ring is `blueberry`, which reads on cocoa in both themes.
+- Every focusable thing gets a 2px `focus` ring, 2px out, or 3px out around the social links, the praline in the box and the recipe cards. On the hot cocoa the ring is `blueberry`, which reads on cocoa in both themes.
 
 ## Type
 

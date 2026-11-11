@@ -63,7 +63,7 @@ function List({ posts }: { posts: Post[] }) {
 							aria-hidden="true"
 						/>
 						<span className={styles.date}>{post.date}</span>
-						<span className={styles.title}>{post.title}</span>
+						<span className="title">{post.title}</span>
 						<span className={styles.read}>{post.minutes} min</span>
 					</a>
 				</li>
