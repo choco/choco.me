@@ -5,6 +5,7 @@ import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 import { design } from "./plugins/design.ts";
 import { notes } from "./plugins/notes.ts";
+import { LINKS } from "./src/data/links.ts";
 
 // The dev server serves each page rendered into its HTML's outlet, as the build's prerender.ts
 // writes it, so hydration meets the same markup in both.
@@ -23,10 +24,28 @@ function renderInDev(): Plugin {
 	};
 }
 
+// The home page links back to the Mastodon profile, which is how Mastodon verifies the profile's
+// link to choco.me.
+function relMe(): Plugin {
+	return {
+		name: "choco:rel-me",
+		transformIndexHtml: (_html, { path }) =>
+			path === "/index.html"
+				? [
+						{
+							tag: "link",
+							attrs: { rel: "me", href: LINKS.mastodon },
+							injectTo: "head",
+						},
+					]
+				: [],
+	};
+}
+
 export default defineConfig(({ command }) => ({
 	// Absolute, since Pages serves 404.html at whatever path was missing.
 	base: "/",
-	plugins: [design(), notes(), tailwindcss(), react(), renderInDev()],
+	plugins: [design(), notes(), tailwindcss(), react(), relMe(), renderInDev()],
 	define: { BUILD_YEAR: JSON.stringify(new Date().getFullYear()) },
 	css: {
 		// Readable, and the same in the client and server builds, whose markup must match.
