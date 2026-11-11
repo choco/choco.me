@@ -20,9 +20,6 @@
 	background: rgba(255, 250, 247, 0.14);
 	color: var(--milk);
 }
-.switch button:focus-visible {
-	outline-color: var(--blueberry);
-}
 .switch svg {
 	width: 17px;
 	height: 17px;

@@ -11,7 +11,9 @@
 	left: calc(50% - 250px);
 }
 
+/* On cocoa, a focus ring is blueberry in both themes: the day's ring is too dark to see on it. */
 .cocoa {
+	--focus: var(--blueberry);
 	position: relative;
 	overflow: hidden;
 	background: var(--cocoa);

@@ -35,7 +35,7 @@ Write the way Enrico would answer a friend who asked "so, what do you do?".
 - `chocolate` with `on-chocolate` is the primary action on `ground`, once per view.
 - The dark theme is dark chocolate. The flavours stay as they are and glow against it, and each `-text` token becomes its flavour. The box's illustrations, the mascot and the hot cocoa look the same in both themes, as objects do, except the whipped cream, which is `cream`: an off-white at night so nothing on the page glares.
 - Set long running text, such as an article, in `ink-body`: the same as `ink` by day, a step softer at night. At night nothing sits on a white panel: an illustration that needs a sheet uses `surface`.
-- Every focusable thing gets a 2px `focus` ring, 2px out.
+- Every focusable thing gets a 2px `focus` ring, 2px out. On the hot cocoa the ring is `blueberry`, which reads on cocoa in both themes.
 
 ## Type
 
