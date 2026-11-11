@@ -1,11 +1,10 @@
 name: checks
 
-# master's pushes run these checks through pages.yml, which deploys what they build.
+# master's pushes run these checks through pages.yml, which deploys what they build. A pull
+# request's checks are its branch's, from the push.
 on:
   push:
     branches-ignore: [master]
-    paths-ignore: ["**.md"]
-  pull_request:
     paths-ignore: ["**.md"]
   workflow_call:
     inputs:
@@ -16,6 +15,11 @@ on:
 
 permissions:
   contents: read
+
+# A newer push to a branch makes its running checks moot.
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   site:
