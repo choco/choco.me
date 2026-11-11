@@ -1,0 +1,8 @@
+/* The page's lower half, which the viewport's middle line is in while the page is scrolled nearer
+   its end than its top. */
+.lowerHalf {
+	position: absolute;
+	inset: 50% 0 0;
+	visibility: hidden;
+	pointer-events: none;
+}

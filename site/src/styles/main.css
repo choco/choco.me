@@ -46,7 +46,7 @@
 
 @layer base {
 	/* Scrolled past either end, the browser shows the root's background: the ground, or the footer's
-	   cocoa while the page is nearer its end than its top (see Footer). WebKit shows the body's
+	   cocoa while the page is nearer its end than its top (see Page). WebKit shows the body's
 	   background there instead whenever it has one, so the page's ground is #root's. */
 	html {
 		background: var(--ground);
