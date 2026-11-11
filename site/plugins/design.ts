@@ -68,7 +68,8 @@ export type Axes = Record<string, number | { min: number; max: number }>;
  *  build copies the face, and the rest of its design space isn't shipped: a weight or axis value
  *  set outside these renders at the nearest one kept. */
 export const KEPT: Record<string, Axes> = {
-	Gluten: { slnt: 0 },
+	Gluten: { slnt: 0, wght: { min: 850, max: 900 } },
+	Onest: { wght: { min: 400, max: 700 } },
 	"Shantell Sans": { wght: 500, INFM: 100, SPAC: 0, BNCE: 0 },
 };
 
