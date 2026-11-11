@@ -67,7 +67,7 @@ Write the way Enrico would answer a friend who asked "so, what do you do?".
 
 ## Illustration
 
-- Draw everything in one soft hand: outlines in `line-art`, a warm mid-brown, with round caps and joins (about 2.2 to 3.1px for the mascot, the box's contents and the marshmallows at their drawn size), and flat pastel fills. Small darks stay `cocoa`: eyes, mouths, the mascot's chocolate (whose edge is a darker brown, #4a2c24, so it doesn't melt into its outline). Gradients are only for sheen and glow. Doodles are the exception: single-line art in a flavour's `-text` colour.
+- Draw everything in one soft hand: outlines in `line-art`, a warm mid-brown, with round caps and joins (about 2.2 to 3.1px for the mascot, the box's contents and the marshmallows at their drawn size), and flat pastel fills. Small darks stay `cocoa`: eyes, mouths, the mascot's chocolate (whose edge is `bar-edge`, a darker brown, so it doesn't melt into its outline). Gradients are only for sheen and glow. Doodles are the exception: single-line art in a flavour's `-text` colour.
 - The mascot is a chocolate bar (`Mascot`). It is the page's one character, and it stands beside the box, never in it.
 - The box's contents are drawn things, not tiles: the product's wrapped praline with a flag, and what is left of the others (`Box`).
 - The footer's marshmallows are props, drawn kawaii-soft: a tall, slightly bulging cylinder with a paler top, dot eyes with a catchlight, a small smile or an open grin with a tongue, and "///" blush; asleep, closed arcs and a small "o". They sit in the cocoa, never on the cream.

@@ -18,6 +18,7 @@ const BOUNCE = 70;
 // How far the first and last letters' boxes reach past their ink.
 const MARGIN = 0.3;
 const ID = "virtual:note-letters";
+const FAMILY = "Shantell Sans";
 
 // A thousandth of an em is under half the tightest gap between two letters' ink.
 const em = (units: number, upem: number) =>
@@ -69,8 +70,11 @@ function letters(
 	}));
 }
 
-async function read(): Promise<Record<string, Letter[]>> {
-	const { file, axes } = face("Shantell Sans");
+// The letters, and the face they were read from as a CSS font shorthand.
+async function read(): Promise<string> {
+	const { file, axes } = face(FAMILY);
+	if (typeof axes.wght !== "number")
+		throw new Error(`a note's letters need ${FAMILY} cut to one weight`);
 	// The face as the site ships it, but keeping the bounce axis, to read how far each glyph moves.
 	const sfnt = await subsetFont(readFileSync(file), null, {
 		targetFormat: "sfnt",
@@ -81,15 +85,17 @@ async function read(): Promise<Record<string, Letter[]>> {
 	const font = new Font(shantell);
 	const lifted = new Font(shantell);
 	lifted.setVariations([new Variation("BNCE", BOUNCE)]);
-	return Object.fromEntries(
+	const lines = Object.fromEntries(
 		Object.values(NOTES)
 			.flat()
 			.map((line) => [line, letters(font, lifted, shantell.upem, line)]),
 	);
+	return `export default ${JSON.stringify(lines)};\nexport const font = ${JSON.stringify(`${axes.wght} 1em "${FAMILY}"`)};`;
 }
 
 /** `virtual:note-letters`: each line of the notes in src/data/notes.ts, as its letters, shaped by
- *  HarfBuzz from Shantell Sans as the browser shapes them, so a note can bounce letter by letter. */
+ *  HarfBuzz from Shantell Sans as the browser shapes them, so a note can bounce letter by letter;
+ *  and the face they fit, which a note waits for. */
 export function notes(): Plugin {
 	let module: Promise<string> | undefined;
 	return {
@@ -97,9 +103,7 @@ export function notes(): Plugin {
 		resolveId: (source) => (source === ID ? `\0${ID}` : undefined),
 		load(id) {
 			if (id !== `\0${ID}`) return;
-			module ??= read().then(
-				(letters) => `export default ${JSON.stringify(letters)};`,
-			);
+			module ??= read();
 			return module;
 		},
 	};

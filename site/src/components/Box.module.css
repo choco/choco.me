@@ -48,8 +48,8 @@
 	background:
 		radial-gradient(
 			circle at 50% 55%,
-			rgba(246, 213, 138, 0.95) 34%,
-			rgba(246, 213, 138, 0) 74%
+			color-mix(in srgb, var(--moon) 95%, transparent) 34%,
+			transparent 74%
 		),
 		var(--box);
 }

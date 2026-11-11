@@ -112,7 +112,7 @@ export function Mascot() {
 							height="70"
 							rx="10"
 							fill="var(--bar)"
-							stroke="#4a2c24"
+							stroke="var(--bar-edge)"
 							strokeWidth="2.8"
 						/>
 						{SQUARES.map(([x, y]) => (

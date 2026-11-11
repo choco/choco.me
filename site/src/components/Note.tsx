@@ -1,4 +1,4 @@
-import letters from "virtual:note-letters";
+import letters, { font } from "virtual:note-letters";
 import { Fragment, useEffect, useState } from "react";
 import { cx } from "../lib/cx";
 import { vars } from "../lib/vars";
@@ -69,7 +69,7 @@ export function Note({
 	/** The note's words, from src/data/notes.ts. */
 	lines: readonly string[];
 }) {
-	const loaded = useLoaded('500 1em "Shantell Sans"');
+	const loaded = useLoaded(font);
 	const mark = (
 		<Doodle
 			kind="arrow"
