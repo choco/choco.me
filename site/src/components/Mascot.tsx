@@ -1,15 +1,23 @@
 import { useEffect, useRef } from "react";
+import { cx } from "../lib/cx";
 import styles from "./Mascot.module.css";
 
 const VIEW_BOX = "-12 30 164 176";
 // The bar's squares, three across and two down, each lit along its top and left edges.
 const SQUARES = [48, 74].flatMap((y) => [28, 57.3, 86.7].map((x) => [x, y]));
 
-/** The chocolate bar in its salmon wrapper, leaning on the box's corner: it blinks, waves, and
- *  its eyes follow the pointer. The waving arm and the eyes are each an <svg> of their own, over
+/** The chocolate bar in its salmon wrapper, leaning to its right unless it's upright: it blinks,
+ *  waves, and its eyes follow the pointer. The waving arm and the eyes are each an <svg> of their own, over
  *  the bar's and with its viewBox: WebKit moves an <svg> on its compositor, but an element inside
  *  one on its main thread, restyling the whole page with it every frame. */
-export function Mascot() {
+export function Mascot({
+	className,
+	upright = false,
+}: {
+	className?: string;
+	/** Standing straight instead of leaning to the right, as it does on the box. */
+	upright?: boolean;
+}) {
 	const bar = useRef<HTMLDivElement>(null);
 	const eyes = useRef<SVGSVGElement>(null);
 	useEffect(() => {
@@ -46,7 +54,7 @@ export function Mascot() {
 	return (
 		<div
 			ref={bar}
-			className={styles.mascot}
+			className={cx(styles.mascot, className)}
 			data-clear
 			role="img"
 			aria-label="A chocolate bar with a bite out of it, in a pastel wrapper with a band, waving"
@@ -61,7 +69,7 @@ export function Mascot() {
 					opacity="0.8"
 				/>
 			</svg>
-			<div className={styles.tilt}>
+			<div className={cx(styles.bar, !upright && styles.leaning)}>
 				<svg className={styles.wave} viewBox={VIEW_BOX} aria-hidden="true">
 					<path
 						d="M120 138c10-4 15-13 14-24"

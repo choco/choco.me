@@ -1,0 +1,44 @@
+.socials {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px;
+}
+.social {
+	display: grid;
+	place-items: center;
+	width: 48px;
+	height: 48px;
+	border-radius: 50%;
+	background: var(--flavour);
+	color: var(--cocoa);
+	transition: transform var(--dur-pop) var(--ease-pop);
+}
+.social svg {
+	width: 21px;
+	height: 21px;
+}
+.social .linkedin {
+	width: 19px;
+	height: 19px;
+}
+.social:hover {
+	transform: translateY(-3px) rotate(-8deg) scale(1.06);
+}
+.social:focus-visible {
+	outline-offset: 3px;
+}
+
+@media (max-width: 360px) {
+	.socials {
+		gap: 10px;
+	}
+	.social {
+		width: 46px;
+		height: 46px;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.social {
+		transition: none;
+	}
+}

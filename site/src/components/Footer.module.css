@@ -1,6 +1,5 @@
 .footer {
 	position: relative;
-	margin-top: 120px;
 }
 .surface {
 	position: relative;
@@ -131,9 +130,6 @@
 
 /* On phones the footer is one centred column; the marshmallows are the break before the meta row. */
 @media (max-width: 640px) {
-	.footer {
-		margin-top: 24px;
-	}
 	.note {
 		top: 10px;
 		left: 16px;

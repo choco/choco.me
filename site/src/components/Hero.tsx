@@ -1,20 +1,11 @@
-import type { ReactNode } from "react";
-import { LINKS } from "../data/links";
 import { NOTES } from "../data/notes";
 import { POSTS } from "../data/posts";
-import { type Flavour, flavour } from "../lib/flavour";
 import { Box } from "./Box";
 import { Doodles, type Scatterable } from "./Doodles";
 import styles from "./Hero.module.css";
-import {
-	BlueskyIcon,
-	GitHubIcon,
-	LinkedInIcon,
-	MailIcon,
-	MastodonIcon,
-} from "./icons";
 import { Mascot } from "./Mascot";
 import { Note } from "./Note";
+import { Socials } from "./Socials";
 
 const DOODLES: Scatterable[] = [
 	{ kind: "heart", flavour: "strawberry", x: "4%", y: "12%" },
@@ -54,46 +45,6 @@ const DOODLES: Scatterable[] = [
 	{ kind: "sprinkle", flavour: "blueberry", turn: -40, x: "95%", y: "84%" },
 ];
 
-const SOCIALS: {
-	label: string;
-	href: string;
-	flavour: Flavour;
-	icon: ReactNode;
-	me?: boolean;
-}[] = [
-	{
-		label: "Email hello@choco.me",
-		href: LINKS.email,
-		flavour: "apricot",
-		icon: <MailIcon />,
-	},
-	{
-		label: "Bluesky",
-		href: LINKS.bluesky,
-		flavour: "blueberry",
-		icon: <BlueskyIcon />,
-	},
-	{
-		label: "Mastodon",
-		href: LINKS.mastodon,
-		flavour: "lavender",
-		icon: <MastodonIcon />,
-		me: true,
-	},
-	{
-		label: "GitHub",
-		href: LINKS.github,
-		flavour: "pistachio",
-		icon: <GitHubIcon />,
-	},
-	{
-		label: "LinkedIn",
-		href: LINKS.linkedin,
-		flavour: "lemon",
-		icon: <LinkedInIcon className={styles.linkedin} />,
-	},
-];
-
 /** The hello: Enrico's introduction and links, beside the box of pralines with one left, the
  *  chocolate bar who ate the rest, and the recipe card that leads to the writing. */
 export function Hero() {
@@ -115,20 +66,7 @@ export function Hero() {
 							breaking into things. I cook, and I never say no to pizza or
 							chocolate.
 						</p>
-						<nav className={styles.socials} aria-label="Elsewhere" data-clear>
-							{SOCIALS.map((social) => (
-								<a
-									key={social.label}
-									className={styles.social}
-									style={flavour(social.flavour)}
-									href={social.href}
-									rel={social.me ? "me" : undefined}
-									aria-label={social.label}
-								>
-									{social.icon}
-								</a>
-							))}
-						</nav>
+						<Socials />
 					</div>
 
 					<div className={styles.boxColumn}>
@@ -151,7 +89,7 @@ export function Hero() {
 							<span className={styles.tuckedTop} aria-hidden="true" />
 						</a>
 						<Box />
-						<Mascot />
+						<Mascot className={styles.mascot} />
 						<Note
 							flavour="strawberry"
 							arrow="rotate(30deg)"

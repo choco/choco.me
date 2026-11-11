@@ -51,7 +51,8 @@ export function Writing() {
 	);
 }
 
-function List({ posts }: { posts: Post[] }) {
+/** The writing as rows: each post's flavour, date, title and reading time. */
+export function List({ posts }: { posts: Post[] }) {
 	return (
 		<ul className={styles.list}>
 			{posts.map((post) => (
@@ -107,7 +108,8 @@ const Blank = ({
 	</span>
 );
 
-function Notebook() {
+/** The empty notebook: the first recipe being written, and blank recipe cards waiting on it. */
+export function Notebook() {
 	return (
 		<div className={styles.notebook}>
 			<div className={styles.row}>

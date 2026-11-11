@@ -27,6 +27,11 @@
 	background: var(--chocolate);
 	color: var(--on-chocolate);
 }
+.secondary {
+	border-color: var(--line-strong);
+	background: var(--surface);
+	color: var(--ink);
+}
 .flavour {
 	background: var(--flavour, var(--lemon));
 	color: var(--on-flavour);

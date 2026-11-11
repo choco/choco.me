@@ -40,36 +40,6 @@
 	text-wrap: pretty;
 }
 
-.socials {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 14px;
-}
-.social {
-	display: grid;
-	place-items: center;
-	width: 48px;
-	height: 48px;
-	border-radius: 50%;
-	background: var(--flavour);
-	color: var(--cocoa);
-	transition: transform var(--dur-pop) var(--ease-pop);
-}
-.social svg {
-	width: 21px;
-	height: 21px;
-}
-.social .linkedin {
-	width: 19px;
-	height: 19px;
-}
-.social:hover {
-	transform: translateY(-3px) rotate(-8deg) scale(1.06);
-}
-.social:focus-visible {
-	outline-offset: 3px;
-}
-
 .boxColumn {
 	position: relative;
 	flex: 1 1 420px;
@@ -89,6 +59,14 @@
 	position: absolute;
 	right: 118px;
 	bottom: -80px;
+}
+
+/* The chocolate bar leaning on the box's corner. */
+.boxColumn .mascot {
+	position: absolute;
+	right: -34px;
+	bottom: -56px;
+	z-index: 1;
 }
 
 /* The recipe card tucked under the box, peeking out towards the writing. */
@@ -186,6 +164,11 @@
 	.hero {
 		padding-block: 56px 144px;
 	}
+	.boxColumn .mascot {
+		right: -8px;
+		bottom: -48px;
+		width: 100px;
+	}
 	.tucked {
 		left: -8px;
 		bottom: -88px;
@@ -198,17 +181,7 @@
 		display: none;
 	}
 }
-@media (max-width: 360px) {
-	.socials {
-		gap: 10px;
-	}
-	.social {
-		width: 46px;
-		height: 46px;
-	}
-}
 @media (prefers-reduced-motion: reduce) {
-	.social,
 	.tucked {
 		transition: none;
 	}

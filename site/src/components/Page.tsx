@@ -39,7 +39,7 @@ export function Page({
 	return (
 		<div ref={page} className="relative min-h-screen overflow-x-clip">
 			<main className={className}>{children}</main>
-			<Footer />
+			<Footer className={styles.footer} />
 			<div ref={lowerHalf} className={styles.lowerHalf} aria-hidden="true" />
 		</div>
 	);

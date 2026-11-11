@@ -1,4 +1,5 @@
 import { NOTES } from "../data/notes";
+import { cx } from "../lib/cx";
 import type { Flavour } from "../lib/flavour";
 import { Button } from "./Button";
 import { CocoaArt } from "./CocoaArt";
@@ -46,9 +47,9 @@ const SINKERS: (Placed & { flavour: Flavour; turn: number; delay: number })[] =
 /** The hot cocoa at the bottom of every page: the next praline still cooling, an invitation to
  *  sponsor with marshmallows saving a seat, and the copyright, the appearance switch and the
  *  sign-off. */
-export function Footer() {
+export function Footer({ className }: { className?: string }) {
 	return (
-		<footer className={styles.footer}>
+		<footer className={cx(styles.footer, className)}>
 			<div className={styles.surface}>
 				<CocoaArt />
 				<Note
