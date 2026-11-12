@@ -36,9 +36,10 @@
 .inner > * {
 	min-width: 0;
 }
+/* Wide enough for the two buttons side by side, wherever the scene sits beside it on a laptop. */
 .text {
 	display: flex;
-	flex: 1 1 360px;
+	flex: 1 1 400px;
 	flex-direction: column;
 	gap: 20px;
 }
@@ -54,13 +55,13 @@
 	flex: 1 1 340px;
 }
 
-/* Nightcap's buttons, a matched pair: the same size, each with its mark; the primary springs and
-   shines, the secondary springs and fills. */
+/* Nightcap's buttons, as its design system draws them, a matched pair at the large size, each with
+   its mark: both spring, and the primary shines. */
 .actions {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: 12px;
+	gap: 8px;
 	margin-top: 8px;
 }
 .button {
@@ -68,28 +69,24 @@
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	gap: 9px;
+	gap: 8px;
 	height: 52px;
-	padding: 0 22px;
+	padding: 0 32px;
 	overflow: hidden;
 	border: 1px solid transparent;
 	border-radius: var(--radius-pill);
-	font: 600 16px / 1 var(--family-text);
+	font: 600 17px / 1 var(--family-text);
 	text-decoration: none;
 	cursor: pointer;
-	transition:
-		transform var(--dur-pop) var(--ease-pop),
-		background-color var(--dur-quick) ease,
-		border-color var(--dur-quick) ease;
+	transition: transform 420ms cubic-bezier(0.2, 1.6, 0.4, 1);
 }
 .button svg {
 	flex: none;
 	width: 18px;
 	height: 18px;
-	transition: transform var(--dur-pop) var(--ease-pop);
 }
 .button:hover {
-	transform: translateY(-2px) scale(1.04);
+	transform: scale(1.045);
 }
 .button:active {
 	transform: scale(0.97);
@@ -98,9 +95,6 @@
 	border-color: var(--moon-text);
 	background: var(--moon);
 	color: var(--on-moon);
-}
-.primary:hover svg {
-	transform: rotate(-18deg);
 }
 .primary::after {
 	content: "";
@@ -130,21 +124,11 @@
 	background: transparent;
 	color: var(--ink);
 }
-.secondary:hover {
-	border-color: var(--ink);
-	background: var(--hover);
-}
-.secondary:hover svg {
-	transform: rotate(-12deg) scale(1.1);
-}
 
 @media (max-width: 640px) {
 	.actions {
 		flex-direction: column;
 		align-items: stretch;
-	}
-	.button {
-		font-size: 17px;
 	}
 }
 @media (prefers-reduced-motion: reduce) {
@@ -154,8 +138,7 @@
 	.primary::after {
 		display: none;
 	}
-	.button,
-	.button svg {
+	.button {
 		transition: none;
 	}
 }
