@@ -132,7 +132,7 @@
 }
 .secondary:hover {
 	border-color: var(--ink);
-	background: var(--nav-hover);
+	background: var(--hover);
 }
 .secondary:hover svg {
 	transform: rotate(-12deg) scale(1.1);
