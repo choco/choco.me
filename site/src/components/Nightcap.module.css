@@ -54,6 +54,13 @@
 .sceneColumn {
 	flex: 1 1 340px;
 }
+/* From Nightcap's own breakpoint, the text and the scene share a row, narrowing together while
+   it's short of room for both; below it, the scene goes under the text. */
+@media (min-width: 768px) {
+	.inner {
+		flex-wrap: nowrap;
+	}
+}
 
 /* Nightcap's buttons, as its design system draws them, a matched pair at the large size, each with
    its mark: both spring, and the primary shines. */

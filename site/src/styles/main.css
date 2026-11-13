@@ -69,9 +69,13 @@
 		.display-xl {
 			font-size: 58px;
 		}
-		.display-l,
-		.nightcap-scope .display-l {
+		.display-l {
 			font-size: 40px;
 		}
+	}
+	/* Nightcap's title comes down from 64px with the screen, to 40px on phones, as Nightcap's site
+	   sets it. */
+	.nightcap-scope .display-l {
+		font-size: clamp(40px, 7vw, 64px);
 	}
 }
