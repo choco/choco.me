@@ -1,4 +1,6 @@
-.note {
+/* Without specificity, so the class a parent passes places and hides the note whichever stylesheet
+   loads first. */
+:where(.note) {
 	display: inline-flex;
 	align-items: flex-end;
 	gap: var(--space-2);
