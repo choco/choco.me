@@ -242,8 +242,8 @@ async function families(tokens: Tokens, dir: string, fonts: Font[]) {
 
 type Families = Awaited<ReturnType<typeof families>>;
 
-/** choco.me's tokens as CSS: the fonts and their stand-ins, the page's appearance, the tokens as
- *  variables, each colour following it; then Tailwind's colours from them. */
+/** choco.me's tokens as CSS: the fonts and their stand-ins, the page's appearance, and the tokens as
+ *  variables, each colour following it. */
 function chocoCss(tokens: Tokens, { faces, stacks }: Families): string {
 	const file = "design/tokens.json";
 	const plain = [
@@ -262,8 +262,6 @@ function chocoCss(tokens: Tokens, { faces, stacks }: Families): string {
 			...declare(plain),
 			...familyVariables(tokens, stacks),
 		]),
-		// Inline, so a utility reads the variable, which the theme (or a product's scope) switches.
-		`@theme inline{--color-*:initial;${tokens.color.tokens.map(({ name }) => `--color-${name}:var(--${name})`).join(";")}}`,
 		typeClasses(tokens, ""),
 		"",
 	].join("\n");

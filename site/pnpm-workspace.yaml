@@ -17,9 +17,6 @@ patchedDependencies:
   # Deletes the .vite/manifest.json the client build writes for the render, which Astro leaves in
   # the site since it removes only the manifests it asked for.
   "@astrojs/solid-js@8.0.0": patches/@astrojs__solid-js@8.0.0.patch
-  # Reloads the browser for an edit to a module only the server renders, though Tailwind lists
-  # every file it scans in the client's module graph.
-  "@solidjs/vite-plugin@3.0.1": patches/@solidjs__vite-plugin@3.0.1.patch
   # Brings subset-font's types, which stop at 2.3, up to the 2.9 the site runs: keepAllGlyphs,
   # with no text, and the other options added since.
   "@types/subset-font@2.3.0": patches/@types__subset-font@2.3.0.patch

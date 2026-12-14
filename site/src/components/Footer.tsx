@@ -96,7 +96,7 @@ export function Footer(props: FooterProps) {
 						<Marshmallows class={styles.marshmallows} />
 					</div>
 					<div class={styles.meta}>
-						<span class="small text-lavender">
+						<span class={["small", styles.copyright]}>
 							{`© ${new Date().getFullYear()} Enrico Ghirardi`}
 							<span class={styles.metaDot}> · </span>
 							<span class={styles.made}>

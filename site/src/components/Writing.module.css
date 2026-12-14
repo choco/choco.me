@@ -265,3 +265,6 @@
 		animation: none;
 	}
 }
+.label {
+	color: var(--lavender-text);
+}

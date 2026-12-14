@@ -30,8 +30,8 @@ export function NotFound() {
 		<Page class={styles.main}>
 			<Doodles items={DOODLES} />
 			<div class={["column", styles.inner]}>
-				<p class="label text-strawberry-text">404 · NOT IN THE BOX</p>
-				<h1 class="display-xl text-ink">This cup is empty</h1>
+				<p class={["label", styles.label]}>404 · NOT IN THE BOX</p>
+				<h1 class={["display-xl", styles.title]}>This cup is empty</h1>
 				<p class={["lead", styles.text]}>
 					There's nothing at this address, or someone ate it. The rest of the
 					box is still there.

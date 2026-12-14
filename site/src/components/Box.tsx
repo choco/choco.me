@@ -23,7 +23,9 @@ export function Box() {
 			<div class={styles.glow} />
 			<div class={[styles.cup, styles.filled]}>
 				<a class={[styles.pick, "nightcap-scope"]} href="#nightcap">
-					<span class="sr-only">Nightcap, the last praline: jump to it</span>
+					<span class={styles.label}>
+						Nightcap, the last praline: jump to it
+					</span>
 					<span class={[styles.art, styles.parts]}>
 						<svg
 							class={[styles.part, styles.flag]}

@@ -40,7 +40,7 @@ export function Writing() {
 			<Doodles items={DOODLES} />
 			<div class={["column", styles.inner]}>
 				<div class={styles.head}>
-					<p class="label text-lavender-text">FROM THE KITCHEN</p>
+					<p class={["label", styles.label]}>FROM THE KITCHEN</p>
 					<h2 id="writing-title" class="display-l">
 						{empty ? "Things I'll write down" : "Things I wrote down"}
 					</h2>

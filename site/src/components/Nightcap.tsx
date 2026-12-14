@@ -64,7 +64,7 @@ export function Nightcap() {
 			<div class={["column", styles.inner]}>
 				<div class={styles.text}>
 					<p class={["label", styles.label]}>FOR MAC · FREE AND OPEN SOURCE</p>
-					<h2 id="nightcap-title" class="display-l text-ink">
+					<h2 id="nightcap-title" class={["display-l", styles.title]}>
 						Night Shift, made yours.
 					</h2>
 					<p class={["lead", styles.lead]}>
@@ -89,7 +89,7 @@ export function Nightcap() {
 							View on GitHub
 						</a>
 					</div>
-					<span class="small text-ink-muted">
+					<span class={["small", styles.requirements]}>
 						macOS 15 or later, Apple silicon
 					</span>
 				</div>

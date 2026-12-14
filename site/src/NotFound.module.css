@@ -24,3 +24,9 @@
 		padding-block: 72px 48px;
 	}
 }
+.label {
+	color: var(--strawberry-text);
+}
+.title {
+	color: var(--ink);
+}

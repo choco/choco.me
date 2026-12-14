@@ -174,3 +174,6 @@
 		animation: none;
 	}
 }
+.copyright {
+	color: var(--lavender);
+}

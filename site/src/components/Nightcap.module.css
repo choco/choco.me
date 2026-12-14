@@ -149,3 +149,9 @@
 		transition: none;
 	}
 }
+.title {
+	color: var(--ink);
+}
+.requirements {
+	color: var(--ink-muted);
+}

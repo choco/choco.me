@@ -162,3 +162,9 @@
 		transition: none;
 	}
 }
+.label {
+	color: var(--strawberry-text);
+}
+.title {
+	color: var(--ink);
+}

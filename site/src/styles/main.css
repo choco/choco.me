@@ -1,8 +1,7 @@
-/* Utilities come only from the components under src/; the tokens' reader holds no markup. */
-@import "tailwindcss" source("../");
+@layer base, components;
+@import "modern-normalize/modern-normalize.css" layer(base);
 @import "./tokens.css";
 @import "./nightcap.css";
-@source not "../lib/tokens.ts";
 
 /* Nightcap's macOS wallpaper in its scope, as Nightcap's site draws it. */
 .nightcap-scope {
@@ -21,6 +20,62 @@
 }
 
 @layer base {
+	/* The defaults the components are written against, on top of modern-normalize: no spacing of
+	   its own, borders that only need a width, type and colour that a heading, link or button takes
+	   from around it, lists without markers, and drawings that sit as blocks. */
+	*,
+	::before,
+	::after,
+	::backdrop {
+		margin: 0;
+		padding: 0;
+		border: 0 solid;
+	}
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		font-size: inherit;
+		font-weight: inherit;
+	}
+	a {
+		color: inherit;
+		text-decoration: inherit;
+	}
+	ol,
+	ul,
+	menu {
+		list-style: none;
+	}
+	img,
+	svg,
+	video,
+	canvas,
+	audio,
+	iframe,
+	embed,
+	object {
+		display: block;
+		vertical-align: middle;
+	}
+	img,
+	video {
+		max-width: 100%;
+		height: auto;
+	}
+	button {
+		appearance: button;
+		font: inherit;
+		font-feature-settings: inherit;
+		font-variation-settings: inherit;
+		letter-spacing: inherit;
+		color: inherit;
+		border-radius: 0;
+		background-color: transparent;
+	}
+
 	/* Scrolled past either end, the browser shows the root's background: the ground, or the footer's
 	   cocoa while the page is nearer its end than its top (see Page). WebKit shows the body's
 	   background there instead whenever it has one, so the page's ground is Page's. */
@@ -28,6 +83,7 @@
 		background: var(--ground);
 		scroll-behavior: smooth;
 		line-height: normal;
+		-webkit-tap-highlight-color: transparent;
 	}
 	html[data-near-end] {
 		background: var(--cocoa);

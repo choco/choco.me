@@ -55,10 +55,10 @@ export function Hero() {
 				<Doodles items={DOODLES} />
 				<div class={["column", styles.inner]}>
 					<div class={styles.text}>
-						<p class="label text-strawberry-text">
+						<p class={["label", styles.label]}>
 							MADE IN ITALY · LIVING IN ZURICH
 						</p>
-						<h1 class="display-xl text-ink">
+						<h1 class={["display-xl", styles.title]}>
 							<span class={styles.hi}>Hi, I'm</span>{" "}
 							<span class={styles.name}>Enrico</span>
 						</h1>

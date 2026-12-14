@@ -6,7 +6,6 @@
 import { readFile, rm, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import solid from "@solidjs/vite-plugin";
-import tailwindcss from "@tailwindcss/vite";
 import { build as rolldown } from "rolldown";
 import { dts } from "rolldown-plugin-dts";
 import { build } from "vite";
@@ -35,7 +34,7 @@ await build({
 	configFile: false,
 	publicDir: false,
 	logLevel: "warn",
-	plugins: [solid(), designTokens(), notes(), tailwindcss()],
+	plugins: [solid(), designTokens(), notes()],
 	define: { "process.env.NODE_ENV": JSON.stringify("production") },
 	build: {
 		// The site's, as Astro builds it, so the bundle's CSS and JavaScript are the site's.
