@@ -9,7 +9,7 @@ declare module "@solidjs/web" {
 }
 
 /** Points the browser's chrome at a choice. Each page has a theme-color for each appearance
- *  (plugins/design.ts): a light or dark choice turns on that one and off the other, and the
+ *  (src/layouts/Base.astro): a light or dark choice turns on that one and off the other, and the
  *  system's hands both back to their media queries. */
 function tintChrome(choice: Choice) {
 	for (const meta of document.querySelectorAll<HTMLMetaElement>(
@@ -47,11 +47,9 @@ export class ThemeSwitch extends HTMLElement {
 		if (choice === "system") delete document.documentElement.dataset.theme;
 		else document.documentElement.dataset.theme = choice;
 		this.#show(choice);
-		// Storage can be refused (blocked site data); the choice still holds for this visit.
-		try {
-			if (choice === "system") localStorage.removeItem(THEME_KEY);
-			else localStorage.setItem(THEME_KEY, choice);
-		} catch {}
+		// Last, so storage refused (blocked site data) still leaves the choice for this visit.
+		if (choice === "system") localStorage.removeItem(THEME_KEY);
+		else localStorage.setItem(THEME_KEY, choice);
 	};
 
 	#show(choice: Choice) {

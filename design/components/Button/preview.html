@@ -2,9 +2,9 @@
 <div id="card" style="display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center;padding:var(--space-6);background:var(--ground)"></div>
 <script>
 const { h, render, Button, Doodle } = Choco;
-render(() => [
+render(h(() => [
   h(Button, { variant: "primary", href: "#nightcap" }, "Visit Nightcap"),
   h(Button, { variant: "secondary", href: "#github" }, "See it on GitHub"),
   h(Button, { variant: "flavour", href: "#hello", style: { "--flavour": "var(--pistachio)" } }, h(Doodle, { kind: "heart" }), "Say hello"),
-], document.getElementById("card"));
+]), document.getElementById("card"));
 </script>

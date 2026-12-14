@@ -1,6 +1,12 @@
-import letters from "virtual:note-letters";
+import notes from "../data/note-letters.json";
 import { Doodle } from "./icons";
 import styles from "./Note.module.css";
+
+/** Each line's letters, in em: each box's edges along the line, and how far it moves at the top of
+ *  the bounce (plugins/notes.ts). */
+const letters: Partial<
+	Record<string, { x0: number; x1: number; dy: number }[]>
+> = notes.lines;
 
 /** One line of a note, and over it the same line letter by letter, which bounces once the note is
  *  loaded. Each letter is a box the width of that letter holding a copy of the whole line, drawn by
@@ -55,6 +61,7 @@ export function Note(props: NoteProps) {
 		<choco-note
 			class={["note", styles.note, props.class]}
 			style={{ "--note": `var(--${props.flavour}-text)` }}
+			data-font={notes.font}
 		>
 			{props.arrowFirst && mark()}
 			{/* Translated, the real line would no longer match the letters drawn over it. */}

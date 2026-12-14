@@ -2,11 +2,11 @@
 <div id="card" style="display:flex;gap:var(--space-12);align-items:flex-end;justify-content:center;padding:var(--space-6);background:var(--ground)"></div>
 <script>
 const { h, render, Mascot, Note, NOTES } = Choco;
-render(() => [
+render(h(() => [
   h("div", { style: { "align-self": "center", "margin-right": "calc(-1 * var(--space-8))" } },
     h(Note, { flavour: "strawberry", arrow: "rotate(30deg)", lines: NOTES.wasntMe }),
   ),
   h(Mascot),
   h(Mascot, { upright: true }),
-], document.getElementById("card"));
+]), document.getElementById("card"));
 </script>

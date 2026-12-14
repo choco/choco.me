@@ -1,7 +1,8 @@
-/* Utilities come only from the components under src/. */
+/* Utilities come only from the components under src/; the tokens' reader holds no markup. */
 @import "tailwindcss" source("../");
 @import "./tokens.css";
 @import "./nightcap.css";
+@source not "../lib/tokens.ts";
 
 /* Nightcap's macOS wallpaper in its scope, as Nightcap's site draws it. */
 .nightcap-scope {

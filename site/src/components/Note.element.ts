@@ -1,5 +1,3 @@
-import { font } from "virtual:note-letters";
-
 declare module "@solidjs/web" {
 	namespace JSX {
 		interface IntrinsicElements {
@@ -8,9 +6,8 @@ declare module "@solidjs/web" {
 	}
 }
 
-/** `<choco-note>` (`Note`): marks itself `data-loaded` once Shantell Sans has loaded, which sets
- *  its letters bouncing over the plain line (Note.module.css), since their edges fit that face
- *  alone. */
+/** `<choco-note>` (`Note`): marks itself `data-loaded` once its `data-font`, the face its letters
+ *  fit, has loaded, which sets them bouncing over the plain line (Note.module.css). */
 export class Note extends HTMLElement {
 	connectedCallback() {
 		// document.fonts knows the face only once the stylesheet has loaded, which the page's
@@ -24,6 +21,8 @@ export class Note extends HTMLElement {
 	}
 
 	#load = () => {
+		const font = this.dataset.font;
+		if (!font) throw new Error("<choco-note> has no data-font");
 		document.fonts.load(font).then((faces) => {
 			if (faces.length === 0) throw new Error(`no face for ${font}`);
 			this.dataset.loaded = "";

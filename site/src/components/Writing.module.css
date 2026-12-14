@@ -67,6 +67,7 @@
 .handLine {
 	color: var(--lavender-text);
 	font-family: var(--family-note);
+	font-variation-settings: var(--variations-note);
 	font-weight: 500;
 }
 .soon {
@@ -174,6 +175,7 @@
 	top: 44px;
 	color: var(--lavender-text);
 	font: 500 24px / 1 var(--family-note);
+	font-variation-settings: var(--variations-note);
 }
 .front {
 	transform: rotate(-3deg);

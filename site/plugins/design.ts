@@ -1,11 +1,9 @@
-import { createHash } from "node:crypto";
 import {
 	copyFileSync,
 	existsSync,
 	mkdirSync,
 	readdirSync,
 	readFileSync,
-	rmSync,
 	writeFileSync,
 } from "node:fs";
 import { dirname } from "node:path";
@@ -18,8 +16,15 @@ import roboto from "@capsizecss/metrics/roboto";
 import { fromBuffer } from "@capsizecss/unpack";
 import type { AstroIntegration } from "astro";
 import subsetFont from "subset-font";
-import type { Plugin } from "vite";
-import { THEME_KEY } from "../src/lib/theme.ts";
+import { type Plugin, searchForWorkspaceRoot } from "vite";
+import {
+	type Font,
+	lead,
+	type Token,
+	type Tokens,
+	upright,
+	type Value,
+} from "../src/lib/tokens.ts";
 
 const choco = {
 	design: fileURLToPath(new URL("../../design/", import.meta.url)),
@@ -44,67 +49,45 @@ const products = readdirSync(vendor, { withFileTypes: true })
 	}));
 type Product = (typeof products)[number];
 
-type Value = string | { light: string; dark: string };
-interface Token<V = string> {
-	name: string;
-	value: V;
-}
-interface Font {
-	family: string;
-	weight: string;
-	style?: string;
-	file: string;
-}
-interface TypeStyle {
-	name: string;
-	fontSize: string;
-	lineHeight: number;
-	fontWeight: number;
-	letterSpacing?: string;
-}
-interface Tokens {
-	color: { tokens: Token<Value>[] };
-	spacing?: { tokens: Token[] };
-	radius?: { tokens: Token[] };
-	shadow?: { tokens: Token<Value>[] };
-	layout?: { tokens: Token[] };
-	easing?: { tokens: Token[] };
-	duration?: { tokens: Token[] };
-	type: {
-		families: Record<string, string>;
-		fonts: Font[];
-		groups: { family: string; styles: TypeStyle[] }[];
-	};
-}
-
-type Axes = Record<string, number | { min: number; max: number }>;
-
-/** What the site sets of each variable face. Each axis here is pinned, or cut to a range, when the
- *  build copies the face, and the rest of its design space isn't shipped: a weight or axis value
- *  set outside these renders at the nearest one kept. */
-const KEPT: Record<string, Axes> = {
-	Gluten: { slnt: 0, wght: { min: 850, max: 900 } },
-	Onest: { wght: { min: 400, max: 700 } },
-	"Shantell Sans": { wght: 500, INFM: 100, SPAC: 0, BNCE: 0 },
-};
-
 // The weight each variable face's stand-ins are sized at: the text a late face would move most, the
-// hello in Gluten and paragraphs in the rest. A face cut to one weight is sized at that.
+// hello in Gluten, the notes in Shantell Sans and paragraphs in the rest.
 const MATCHED_AT: Record<string, number> = {
 	Gluten: 900,
 	Onest: 400,
+	"Shantell Sans": 500,
 	Figtree: 400,
 };
 
 const read = (file: string): Tokens => JSON.parse(readFileSync(file, "utf8"));
 
-/** The design system's font file for a family, and the axes the site keeps of it. */
-export function face(family: string): { file: string; axes: Axes } {
+/** The face a design system type style draws with: its family's font file, and the axes the style
+ *  sets it at, its weight among them. */
+export function styleFace(name: string): {
+	family: string;
+	file: string;
+	axes: Record<string, number>;
+} {
 	const tokens = read(choco.tokens);
-	const font = tokens.type.fonts.find((font) => font.family === family);
-	if (!font) throw new Error(`design/tokens.json has no ${family}`);
-	return { file: choco.design + font.file, axes: KEPT[family] ?? {} };
+	const group = tokens.type.groups.find((group) =>
+		group.styles.some((style) => style.name === name),
+	);
+	const style = group?.styles.find((style) => style.name === name);
+	if (!group || !style) throw new Error(`design/tokens.json has no ${name}`);
+	const stack = tokens.type.families[group.family];
+	const font = stack && upright(tokens.type.fonts, lead(stack));
+	if (!font) throw new Error(`design/tokens.json has no ${group.family} face`);
+	return {
+		family: font.family,
+		file: choco.design + font.file,
+		axes: { ...tokens.type.variations?.[group.family], wght: style.fontWeight },
+	};
 }
+
+// A family's axis values as font-variation-settings.
+const settings = (tokens: Tokens, family: string) =>
+	Object.entries(tokens.type.variations?.[family] ?? {})
+		.map(([tag, value]) => `"${tag}" ${value}`)
+		.join(", ") || "normal";
 
 // A value that names another token, such as "{cocoa}", is that token's variable.
 const css = (value: string) =>
@@ -122,88 +105,101 @@ function themed(
 	return css(value);
 }
 
-/** A theme's three rules for `scope`: its tokens' light values with `declarations`, and their dark
- *  values for the dark system appearance unless the page was set to light, and for an explicit
- *  dark choice. */
+/** The page's appearance: the system's, or the one chosen (`data-theme`), which every colour token
+ *  follows through light-dark(). */
+const colorScheme = [
+	":root{color-scheme:light dark}",
+	':root[data-theme="light"]{color-scheme:light}',
+	':root[data-theme="dark"]{color-scheme:dark}',
+];
+
+/** A theme's rules for `scope`: each colour once, with `declarations`, as light-dark() of its two
+ *  values where they differ; and each shadow, which light-dark() can't hold, light there and dark
+ *  for the dark system appearance unless the page was set to light, and for an explicit dark
+ *  choice. */
 function themeRules(
 	file: string,
 	tokens: Tokens,
 	scope: string,
 	declarations: string[],
 ): string[] {
-	const all = [...tokens.color.tokens, ...(tokens.shadow?.tokens ?? [])];
-	const light = all.map(
+	const colours = tokens.color.tokens.map(
+		(token) =>
+			`--${token.name}:${
+				typeof token.value === "string"
+					? css(token.value)
+					: `light-dark(${themed(file, token, "light")}, ${themed(file, token, "dark")})`
+			}`,
+	);
+	const shadows = tokens.shadow?.tokens ?? [];
+	const light = shadows.map(
 		(token) => `--${token.name}:${themed(file, token, "light")}`,
 	);
-	const dark = all
+	const dark = shadows
 		.filter((token) => typeof token.value === "object")
 		.map((token) => `--${token.name}:${themed(file, token, "dark")}`)
 		.join(";");
 	const within = scope === ":root" ? "" : ` ${scope}`;
 	return [
-		`${scope}{${[...light, ...declarations, "color-scheme:light"].join(";")}}`,
-		`@media (prefers-color-scheme: dark){:root:not([data-theme="light"])${within}{${dark};color-scheme:dark}}`,
-		`:root[data-theme="dark"]${within}{${dark};color-scheme:dark}`,
+		`${scope}{${[...colours, ...light, ...declarations].join(";")}}`,
+		...(dark
+			? [
+					`@media (prefers-color-scheme: dark){:root:not([data-theme="light"])${within}{${dark}}}`,
+					`:root[data-theme="dark"]${within}{${dark}}`,
+				]
+			: []),
 	];
 }
 
 /** The type styles as classes within `scope`, in the components layer so a component's own module
- *  sets over them. Each sets its tracking, normal if it has none, so a product's style replaces
- *  choco.me's of the same name whole. */
+ *  sets over them. Each sets its tracking and its family's axes, normal if it has none, so a
+ *  product's style replaces choco.me's of the same name whole. */
 const typeClasses = (tokens: Tokens, scope: string) =>
 	`@layer components{${tokens.type.groups
 		.flatMap(({ family, styles }) =>
 			styles.map(
 				(style) =>
-					`${scope}.${style.name}{font:${style.fontWeight} ${style.fontSize}/${style.lineHeight} var(--family-${family});letter-spacing:${style.letterSpacing ?? "normal"}}`,
+					`${scope}.${style.name}{font:${style.fontWeight} ${style.fontSize}/${style.lineHeight} var(--family-${family});font-variation-settings:var(--variations-${family});letter-spacing:${style.letterSpacing ?? "normal"}}`,
 			),
 		)
 		.join("")}}`;
 
+/** Each family's stack as --family-<name>, and its axis values as --variations-<name>, which the
+ *  `font` shorthand resets: a rule setting a family with it sets them after it. A product's scope
+ *  swaps both for its own. */
+const familyVariables = (tokens: Tokens, stacks: Record<string, string>) =>
+	Object.entries(stacks).flatMap(([family, stack]) => [
+		`--family-${family}:${stack}`,
+		`--variations-${family}:${settings(tokens, family)}`,
+	]);
+
 const declare = (tokens: Token[]) =>
 	tokens.map(({ name, value }) => `--${name}:${value}`);
-
-// A colour's literal value in a theme, for markup outside the stylesheet.
-function literal(
-	tokens: Tokens,
-	name: string,
-	theme: "light" | "dark",
-): string {
-	const token = tokens.color.tokens.find((token) => token.name === name);
-	if (!token) throw new Error(`design/tokens.json has no ${name}`);
-	const value =
-		typeof token.value === "string" ? token.value : token.value[theme];
-	const reference = /^\{(.+)\}$/.exec(value);
-	return reference ? literal(tokens, reference[1], theme) : value;
-}
-
-// A face cut to a weight or a weight range offers that, whatever its file could.
-function weight(font: Font): string {
-	const wght = KEPT[font.family]?.wght;
-	if (wght === undefined) return font.weight;
-	return typeof wght === "number" ? `${wght}` : `${wght.min} ${wght.max}`;
-}
 
 const fontFaces = (fonts: Font[], dir: string) =>
 	fonts.map(
 		(font) =>
-			`@font-face{font-family:"${font.family}";src:url("${dir}${font.file}") format("woff2");font-weight:${weight(font)};font-style:${font.style ?? "normal"};font-display:swap}`,
+			`@font-face{font-family:"${font.family}";src:url("${dir}${font.file}") format("woff2");font-weight:${font.weight};font-style:${font.style ?? "normal"};font-display:swap}`,
 	);
 
-/** Stand-ins for a face while it loads: local fonts sized and spaced to the face's metrics, so the
- *  swap to it moves nothing. Their @font-face rules, and the face's stack with them after it. */
-async function standIns(font: Font, file: string, stack: string) {
+/** Stand-ins for a face while it loads: local fonts sized and spaced to the face's metrics, at the
+ *  axes its family is set at, so the swap to it moves nothing. Their @font-face rules, and the
+ *  face's stack with them after it. */
+async function standIns(
+	font: Font,
+	file: string,
+	stack: string,
+	axes: Record<string, number>,
+) {
 	let source: Buffer = readFileSync(file);
 	if (font.weight.includes(" ")) {
-		const kept = KEPT[font.family] ?? {};
-		const wght =
-			typeof kept.wght === "number" ? kept.wght : MATCHED_AT[font.family];
+		const wght = MATCHED_AT[font.family];
 		if (wght === undefined)
 			throw new Error(`no weight to size ${font.family}'s stand-ins at`);
 		source = await subsetFont(source, null, {
 			targetFormat: "sfnt",
 			keepAllGlyphs: true,
-			variationAxes: { ...kept, wght },
+			variationAxes: { ...axes, wght },
 		});
 	}
 	const metrics = await fromBuffer(source);
@@ -221,12 +217,6 @@ async function standIns(font: Font, file: string, stack: string) {
 	return { faces: fontFaces, stack: [first, ...named, ...rest].join(", ") };
 }
 
-// The face a stack leads with.
-const lead = (stack: string) => stack.split(", ")[0].replaceAll('"', "");
-
-const upright = (fonts: Font[], family: string) =>
-	fonts.find((font) => font.family === family && font.style !== "italic");
-
 /** Each family's stack with its face's stand-ins, and their @font-face rules. A family whose face
  *  isn't among the `fonts` shipped from `dir` keeps its stack. */
 async function families(tokens: Tokens, dir: string, fonts: Font[]) {
@@ -238,7 +228,12 @@ async function families(tokens: Tokens, dir: string, fonts: Font[]) {
 			stacks[key] = stack;
 			continue;
 		}
-		const fitted = await standIns(font, dir + font.file, stack);
+		const fitted = await standIns(
+			font,
+			dir + font.file,
+			stack,
+			tokens.type.variations?.[key] ?? {},
+		);
 		faces.push(fitted.faces);
 		stacks[key] = fitted.stack;
 	}
@@ -247,9 +242,8 @@ async function families(tokens: Tokens, dir: string, fonts: Font[]) {
 
 type Families = Awaited<ReturnType<typeof families>>;
 
-/** choco.me's tokens as CSS: the fonts and their stand-ins, the themed tokens as variables, light
- *  on :root and dark for the dark system appearance unless the page was set to light, and for an
- *  explicit dark choice; the rest as plain variables; then Tailwind's colours from them. */
+/** choco.me's tokens as CSS: the fonts and their stand-ins, the page's appearance, the tokens as
+ *  variables, each colour following it; then Tailwind's colours from them. */
 function chocoCss(tokens: Tokens, { faces, stacks }: Families): string {
 	const file = "design/tokens.json";
 	const plain = [
@@ -261,13 +255,13 @@ function chocoCss(tokens: Tokens, { faces, stacks }: Families): string {
 	];
 	return [
 		`/* Generated from ${file} by site/plugins/design.ts. */`,
-		...fontFaces(tokens.type.fonts, "./"),
+		...fontFaces(tokens.type.fonts, "../../../design/"),
 		...faces,
-		...themeRules(file, tokens, ":root", declare(plain)),
-		// The families as --family-* variables, which a product's scope can swap for its own faces.
-		`:root{${Object.entries(stacks)
-			.map(([family, stack]) => `--family-${family}:${stack}`)
-			.join(";")}}`,
+		...colorScheme,
+		...themeRules(file, tokens, ":root", [
+			...declare(plain),
+			...familyVariables(tokens, stacks),
+		]),
 		// Inline, so a utility reads the variable, which the theme (or a product's scope) switches.
 		`@theme inline{--color-*:initial;${tokens.color.tokens.map(({ name }) => `--color-${name}:var(--${name})`).join(";")}}`,
 		typeClasses(tokens, ""),
@@ -279,8 +273,7 @@ function chocoCss(tokens: Tokens, { faces, stacks }: Families): string {
 const vendored = (product: Product, tokens: Tokens) =>
 	tokens.type.fonts.filter((font) => existsSync(product.dir + font.file));
 
-/** A product's tokens, scoped to its section's class: its light theme by default and its dark
- *  wherever choco.me is dark, so the section follows the page. */
+/** A product's tokens, scoped to its section's class, following the page's appearance. */
 function productCss(
 	product: Product,
 	tokens: Tokens,
@@ -294,9 +287,7 @@ function productCss(
 		...faces,
 		...themeRules(file, tokens, product.scope, [
 			...declare(tokens.radius?.tokens ?? []),
-			...Object.entries(stacks).map(
-				([family, stack]) => `--family-${family}:${stack}`,
-			),
+			...familyVariables(tokens, stacks),
 			"font-family:var(--family-text)",
 			"color:var(--ink)",
 		]),
@@ -305,7 +296,7 @@ function productCss(
 	].join("\n");
 }
 
-function write(output: string, content: string | Uint8Array) {
+export function write(output: string, content: string | Uint8Array) {
 	const data = typeof content === "string" ? Buffer.from(content) : content;
 	// Unchanged content leaves the file alone, so the dev server doesn't reload for nothing.
 	if (!existsSync(output) || !readFileSync(output).equals(data)) {
@@ -314,49 +305,8 @@ function write(output: string, content: string | Uint8Array) {
 	}
 }
 
-/** The design system's fonts beside the tokens, each variable face cut to what the site keeps. A
- *  cut is redone only when its face or its options change, since compressing a face takes most of
- *  a second: each cut's key, beside it, is a hash of both. */
-async function writeFonts(tokens: Tokens) {
-	for (const family of Object.keys(KEPT))
-		if (!tokens.type.fonts.some((font) => font.family === family))
-			throw new Error(`design/tokens.json has no ${family} to cut`);
-	for (const font of tokens.type.fonts) {
-		const source = readFileSync(choco.design + font.file);
-		const output = choco.styles + font.file;
-		const axes = KEPT[font.family];
-		if (!axes) {
-			write(output, source);
-			// A face copied whole drops its key, which would otherwise vouch for a cut it overwrote.
-			rmSync(`${output}.key`, { force: true });
-			continue;
-		}
-		const options = {
-			targetFormat: "woff2",
-			keepAllGlyphs: true,
-			variationAxes: axes,
-			// The licence's description and address, which the OFL asks a copy to carry.
-			preserveNameIds: [13, 14],
-		} satisfies Parameters<typeof subsetFont>[2];
-		const key = createHash("sha256")
-			.update(source)
-			.update(JSON.stringify(options))
-			.digest("hex");
-		const keyFile = `${output}.key`;
-		if (
-			existsSync(output) &&
-			existsSync(keyFile) &&
-			readFileSync(keyFile, "utf8") === key
-		)
-			continue;
-		write(output, await subsetFont(source, null, options));
-		write(keyFile, key);
-	}
-}
-
 async function writeTokens() {
 	const tokens = read(choco.tokens);
-	await writeFonts(tokens);
 	write(
 		choco.output,
 		chocoCss(tokens, await families(tokens, choco.design, tokens.type.fonts)),
@@ -378,43 +328,26 @@ async function writeTokens() {
 
 const sources = [choco.tokens, ...products.map((product) => product.tokens)];
 
-const HEAD = "virtual:design-head";
-
-/** `virtual:design-head`, what each page's head takes from the tokens: the script that applies the
- *  saved appearance, the ground's colour in each theme for the browser's chrome, and the first
- *  screen's faces (the headline's and the text's), for the page to preload. */
-function head(): string {
-	const tokens = read(choco.tokens);
-	const first = ["display", "text"].map((key) => {
-		const font = upright(tokens.type.fonts, lead(tokens.type.families[key]));
-		if (!font) throw new Error(`design/tokens.json has no ${key} face`);
-		return choco.styles + font.file;
-	});
-	const themeScript = `try{const theme=localStorage.getItem(${JSON.stringify(THEME_KEY)});if(theme==="light"||theme==="dark")document.documentElement.dataset.theme=theme}catch{}`;
-	const grounds = (["light", "dark"] as const).map((theme) => ({
-		theme,
-		color: literal(tokens, "ground", theme),
-	}));
-	return [
-		...first.map(
-			(file, i) => `import face${i} from ${JSON.stringify(`${file}?url`)};`,
-		),
-		`export const themeScript = ${JSON.stringify(themeScript)};`,
-		`export const grounds = ${JSON.stringify(grounds)};`,
-		`export const firstFaces = [${first.map((_, i) => `face${i}`).join(", ")}];`,
-	].join("\n");
-}
-
 /** What the site and the design system's bundle take from the rest of the repo:
- *  src/styles/tokens.css from the design system's tokens, with its fonts cut to what the site keeps
- *  in src/styles/fonts/, and src/styles/<product>.css from each vendored product's, each with
- *  stand-ins sized to its faces, all written before Vite reads anything and again when their
- *  sources change while serving; and `virtual:design-head`, for each page's head. */
+ *  src/styles/tokens.css from the design system's tokens, setting its faces from design/fonts/, and
+ *  src/styles/<product>.css from each vendored product's, each with stand-ins sized to its faces,
+ *  all written before Vite reads anything and again when their sources change while serving. */
 export function designTokens(): Plugin {
 	return {
 		name: "choco:design",
-		async config() {
+		async config(config) {
 			await writeTokens();
+			// tokens.css sets the design system's faces from design/fonts/, outside the site.
+			return {
+				server: {
+					fs: {
+						allow: [
+							searchForWorkspaceRoot(config.root ?? process.cwd()),
+							`${choco.design}fonts/`,
+						],
+					},
+				},
+			};
 		},
 		configureServer(server) {
 			server.watcher.add(sources);
@@ -422,8 +355,6 @@ export function designTokens(): Plugin {
 				if (sources.includes(path)) writeTokens();
 			});
 		},
-		resolveId: (source) => (source === HEAD ? `\0${HEAD}` : undefined),
-		load: (id) => (id === `\0${HEAD}` ? head() : undefined),
 	};
 }
 

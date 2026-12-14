@@ -5,6 +5,6 @@ node_modules/
 # Written by site/plugins/design.ts: the tokens as CSS, and the fonts as the site keeps them.
 /site/src/styles/tokens.css
 /site/src/styles/nightcap.css
-/site/src/styles/fonts/
+/site/src/data/note-letters.json
 # Written by Astro: the types of what it generates.
 /site/.astro/

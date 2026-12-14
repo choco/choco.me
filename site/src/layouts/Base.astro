@@ -1,5 +1,6 @@
 ---
-import { firstFaces, grounds, themeScript } from "virtual:design-head";
+import { firstFaces, grounds } from "../lib/head";
+import { THEME_KEY } from "../lib/theme";
 import "../styles/main.css";
 
 interface Props {
@@ -13,8 +14,12 @@ const { title } = Astro.props;
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
-		{/* Before the stylesheets, which a script after them would wait for. */}
-		<script is:inline set:html={themeScript} />
+		{/* The saved appearance, before the stylesheets, which a script after them would wait for. */}
+		<script is:inline define:vars={{ key: THEME_KEY }}>
+			const theme = localStorage.getItem(key);
+			if (theme === "light" || theme === "dark")
+				document.documentElement.dataset.theme = theme;
+		</script>
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>{title}</title>
 		<slot name="head" />

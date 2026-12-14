@@ -17,7 +17,7 @@ const items = [
   { kind: "sprinkle", flavour: "apricot", turn: -62, x: "94%", y: "16%" },
 ];
 render(
-  () => h(Cleared, { style: { position: "relative", height: "220px" } }, h(Doodles, { items })),
+  h(Cleared, { style: { position: "relative", height: "220px" } }, h(Doodles, { items })),
   document.getElementById("card"),
 );
 </script>

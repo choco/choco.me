@@ -4,7 +4,7 @@
 // The host's own type classes would set choco.me's faces over Nightcap's, so the lines set theirs.
 const { h, render } = Choco;
 render(
-  () => h(Choco.Section, { class: "nightcap-scope" },
+  h(Choco.Section, { class: "nightcap-scope" },
     h("div", { style: { padding: "48px var(--space-12)" } },
       h("p", { style: { font: "650 12px/1.3 var(--family-text)", "letter-spacing": "0.08em", color: "var(--moon-text)" } }, "THE PRODUCT'S OWN DESIGN GOES HERE"),
       h("p", { style: { "margin-top": "12px", "max-width": "26em", font: "400 16px/1.55 var(--family-text)", color: "var(--ink-muted)" } }, "Its tokens, type and components, scoped to the section and following the page's theme."),

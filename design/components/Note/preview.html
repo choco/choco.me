@@ -2,8 +2,8 @@
 <div id="card" style="display:flex;flex-wrap:wrap;gap:var(--space-12);align-items:center;padding:var(--space-8) var(--space-6);background:var(--ground)"></div>
 <script>
 const { h, render, Note, NOTES } = Choco;
-render(() => [
+render(h(() => [
   h(Note, { flavour: "lavender", arrow: "scaleX(-1) rotate(110deg)", arrowFirst: true, lines: NOTES.unwrapped }),
   h(Note, { flavour: "strawberry", arrow: "rotate(30deg)", lines: NOTES.wasntMe }),
-], document.getElementById("card"));
+]), document.getElementById("card"));
 </script>

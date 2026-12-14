@@ -1,0 +1,16 @@
+diff --git a/dist/esm/index.mjs b/dist/esm/index.mjs
+index a99b132dcc91141b87fe0aa7045aae9b9683d8d0..9250902e55dab7a6c32a885aca797410f32d1e66 100644
+--- a/dist/esm/index.mjs
++++ b/dist/esm/index.mjs
+@@ -4745,7 +4745,10 @@ function solidPlugin(options = {}) {
+ 				if (modules.length > 0) {
+ 					this.environment.hot.send({ type: "full-reload" });
+ 					const clientEnv = devServer?.environments.client;
+-					if (clientEnv && !clientEnv.moduleGraph.getModulesByFile(file)?.size) clientEnv.hot.send({ type: "full-reload" });
++					// A module the browser loads has an id; an id-less entry is only a file
++					// some module depends on (Tailwind lists every source file it scans).
++					const clientModules = clientEnv?.moduleGraph.getModulesByFile(file) ?? [];
++					if (clientEnv && ![...clientModules].some((module) => module.id != null)) clientEnv.hot.send({ type: "full-reload" });
+ 				}
+ 				return [];
+ 			}
