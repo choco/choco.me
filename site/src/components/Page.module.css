@@ -1,3 +1,13 @@
+/* The page's ground, on the page rather than the body: WebKit shows a body's background past either
+   end of the page instead of the root's (main.css). */
+.page {
+	position: relative;
+	min-height: 100vh;
+	overflow-x: clip;
+	background: var(--ground);
+	transition: background-color 300ms ease;
+}
+
 /* The hot cocoa, well clear of the page's content. */
 .footer {
 	margin-top: 120px;

@@ -6,3 +6,5 @@ node_modules/
 /site/src/styles/tokens.css
 /site/src/styles/nightcap.css
 /site/src/styles/fonts/
+# Written by Astro: the types of what it generates.
+/site/.astro/

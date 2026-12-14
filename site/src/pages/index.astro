@@ -1,0 +1,34 @@
+---
+import { App } from "../App";
+import { LINKS } from "../data/links";
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Enrico Ghirardi">
+	<Fragment slot="head">
+		<meta
+			name="description"
+			content="Enrico Ghirardi, a software engineer who loves UI design and illustration, and the maker of Nightcap for the Mac."
+		/>
+		<link rel="canonical" href="https://choco.me/" />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://choco.me/" />
+		<meta property="og:site_name" content="choco.me" />
+		<meta property="og:title" content="Enrico Ghirardi" />
+		<meta
+			property="og:description"
+			content="Software engineer who loves UI design and illustration, and breaking into things. Maker of Nightcap for the Mac."
+		/>
+		<meta property="og:image" content="https://choco.me/og.png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta
+			property="og:image:alt"
+			content="Hi, I'm Enrico: the hello beside a box of pralines with one left, and a chocolate bar who ate the rest"
+		/>
+		<meta name="twitter:card" content="summary_large_image" />
+		{/* How Mastodon verifies the profile's link to choco.me. */}
+		<link rel="me" href={LINKS.mastodon} />
+	</Fragment>
+	<App />
+</Base>

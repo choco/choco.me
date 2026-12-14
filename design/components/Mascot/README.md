@@ -6,7 +6,7 @@ The drawing is fixed; its colours come from `--wrap` and `--band` (`salmon` and 
 
 How it's drawn, for anyone redrawing it: a short, wide body; bevelled chocolate squares, three across and two down, with a bite taken out of the top-right corner; silver foil as wide as the wrapper, hugging the chocolate up its sides and torn open in a dip, with its top-left corner peeled outward to show the duller inside, meeting the wrapper's square top; a wrapper with rounded bottom corners and a band across it; thin arms with round hands, one raised; two dot eyes with two catchlights each, a small open smile and blush. It leans right, never left.
 
-`Mascot` draws itself and follows the pointer; the consumer places it, with a `className` (`assets/Characters/chocolate-bar.svg` is the same drawing in fixed colours).
+`Mascot` draws itself and follows the pointer; the consumer places it, with a `class` (`assets/Characters/chocolate-bar.svg` is the same drawing in fixed colours).
 
 - Do: one bar, beside the box, about 120 to 140px wide on wide screens.
 - Don't: a second character, the bar inside the box or the footer, the bar leaning left.

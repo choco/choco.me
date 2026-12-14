@@ -3,6 +3,7 @@
 .mascot {
 	--wrap: var(--salmon);
 	--band: var(--pistachio);
+	display: block;
 	position: relative;
 	width: 140px;
 	aspect-ratio: 164 / 176;

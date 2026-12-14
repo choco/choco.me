@@ -1,6 +1,5 @@
 import { LINKS } from "../data/links";
 import { POSTS, type Post } from "../data/posts";
-import { cx } from "../lib/cx";
 import { type Flavour, flavour } from "../lib/flavour";
 import { Doodles, type Scatterable } from "./Doodles";
 import { RecipeCard } from "./RecipeCard";
@@ -35,14 +34,14 @@ export function Writing() {
 	return (
 		<section
 			id="writing"
-			className={styles.section}
+			class={styles.section}
 			aria-labelledby="writing-title"
 		>
 			<Doodles items={DOODLES} />
-			<div className={`column ${styles.inner}`}>
-				<div className={styles.head}>
-					<p className="label text-lavender-text">FROM THE KITCHEN</p>
-					<h2 id="writing-title" className="display-l">
+			<div class={["column", styles.inner]}>
+				<div class={styles.head}>
+					<p class="label text-lavender-text">FROM THE KITCHEN</p>
+					<h2 id="writing-title" class="display-l">
 						{empty ? "Things I'll write down" : "Things I wrote down"}
 					</h2>
 				</div>
@@ -57,20 +56,20 @@ export interface ListProps {
 }
 
 /** The writing as rows: each post's flavour, date, title and reading time. */
-export function List({ posts }: ListProps) {
+export function List(props: ListProps) {
 	return (
-		<ul className={styles.list}>
-			{posts.map((post) => (
-				<li key={post.slug}>
+		<ul class={styles.list}>
+			{props.posts.map((post) => (
+				<li>
 					<a href={`/writing/${post.slug}/`}>
 						<span
-							className={styles.dot}
+							class={styles.dot}
 							style={flavour(post.flavour)}
 							aria-hidden="true"
 						/>
-						<span className={styles.date}>{post.date}</span>
-						<span className="title">{post.title}</span>
-						<span className={styles.read}>{post.minutes} min</span>
+						<span class={styles.date}>{post.date}</span>
+						<span class="title">{post.title}</span>
+						<span class={styles.read}>{post.minutes} min</span>
 					</a>
 				</li>
 			))}
@@ -78,9 +77,9 @@ export function List({ posts }: ListProps) {
 	);
 }
 
-const Pencil = ({ className }: { className: string }) => (
-	<svg className={className} viewBox="-2 -2 136 32" aria-hidden="true">
-		<g stroke="var(--line-art)" strokeWidth="3" strokeLinejoin="round">
+const Pencil = (props: { class: string }) => (
+	<svg class={props.class} viewBox="-2 -2 136 32" aria-hidden="true">
+		<g stroke="var(--line-art)" stroke-width="3" stroke-linejoin="round">
 			<path
 				d="M116 4h7a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6h-7z"
 				fill="var(--strawberry)"
@@ -93,18 +92,10 @@ const Pencil = ({ className }: { className: string }) => (
 	</svg>
 );
 
-const Blank = ({
-	className,
-	tint,
-	hand,
-}: {
-	className: string;
-	tint: Flavour;
-	hand?: string;
-}) => (
-	<RecipeCard flavour={tint} className={cx(styles.blank, className)}>
-		{hand && <span className={styles.cardHand}>{hand}</span>}
-		<span className={styles.lines}>
+const Blank = (props: { class: string; tint: Flavour; hand?: string }) => (
+	<RecipeCard flavour={props.tint} class={[styles.blank, props.class]}>
+		{props.hand && <span class={styles.cardHand}>{props.hand}</span>}
+		<span class={styles.lines}>
 			<i />
 			<i />
 			<i />
@@ -115,31 +106,27 @@ const Blank = ({
 /** The empty notebook: the first recipe being written, and blank recipe cards waiting on it. */
 export function Notebook() {
 	return (
-		<div className={styles.notebook}>
-			<div className={styles.row}>
-				<span
-					className={styles.dot}
-					style={flavour("lemon")}
-					aria-hidden="true"
-				/>
-				<span className={styles.soon}>soon</span>
-				<span className={styles.handLine}>
+		<div class={styles.notebook}>
+			<div class={styles.row}>
+				<span class={styles.dot} style={flavour("lemon")} aria-hidden="true" />
+				<span class={styles.soon}>soon</span>
+				<span class={styles.handLine}>
 					<span>testing the first recipe…</span>
-					<Pencil className={styles.pencil} />
+					<Pencil class={styles.pencil} />
 				</span>
 			</div>
-			<div className={cx(styles.row, styles.second)} aria-hidden="true">
-				<span className={styles.dot} style={flavour("blueberry")} />
+			<div class={[styles.row, styles.second]} aria-hidden="true">
+				<span class={styles.dot} style={flavour("blueberry")} />
 			</div>
-			<div className={cx(styles.row, styles.third)} aria-hidden="true">
-				<span className={styles.dot} style={flavour("lavender")} />
+			<div class={[styles.row, styles.third]} aria-hidden="true">
+				<span class={styles.dot} style={flavour("lavender")} />
 			</div>
-			<div className={styles.stack} aria-hidden="true" data-clear>
-				<Blank className={styles.back} tint="lavender" />
-				<Blank className={styles.middle} tint="blueberry" />
-				<Blank className={styles.front} tint="lemon" hand="Recipe no. 1" />
+			<div class={styles.stack} aria-hidden="true" data-clear>
+				<Blank class={styles.back} tint="lavender" />
+				<Blank class={styles.middle} tint="blueberry" />
+				<Blank class={styles.front} tint="lemon" hand="Recipe no. 1" />
 			</div>
-			<p className={styles.follow}>
+			<p class={styles.follow}>
 				I'll share it on <a href={LINKS.bluesky}>Bluesky</a> and{" "}
 				<a href={LINKS.mastodon} rel="me">
 					Mastodon

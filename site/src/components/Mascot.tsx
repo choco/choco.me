@@ -1,5 +1,3 @@
-import { useEffect, useRef } from "react";
-import { cx } from "../lib/cx";
 import styles from "./Mascot.module.css";
 
 const VIEW_BOX = "-12 30 164 176";
@@ -7,53 +5,20 @@ const VIEW_BOX = "-12 30 164 176";
 const SQUARES = [48, 74].flatMap((y) => [28, 57.3, 86.7].map((x) => [x, y]));
 
 export interface MascotProps {
-	className?: string;
+	class?: string;
 	/** Standing straight instead of leaning to the right, as it does on the box. */
 	upright?: boolean;
 }
 
 /** The chocolate bar in its salmon wrapper, leaning to its right unless it's upright: it blinks,
- *  waves, and its eyes follow the pointer. The waving arm and the eyes are each an <svg> of their own, over
- *  the bar's and with its viewBox: WebKit moves an <svg> on its compositor, but an element inside
- *  one on its main thread, restyling the whole page with it every frame. */
-export function Mascot({ className, upright = false }: MascotProps) {
-	const bar = useRef<HTMLDivElement>(null);
-	const eyes = useRef<SVGSVGElement>(null);
-	useEffect(() => {
-		if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-		let frame = 0;
-		const look = (event: PointerEvent) => {
-			cancelAnimationFrame(frame);
-			frame = requestAnimationFrame(() => {
-				if (!bar.current || !eyes.current)
-					throw new Error("the mascot has no eyes");
-				const box = bar.current.getBoundingClientRect();
-				const dx = event.clientX - (box.left + box.width / 2);
-				const dy = event.clientY - (box.top + box.height * 0.58);
-				const distance = Math.hypot(dx, dy) || 1;
-				// Up to 3.4 of the viewBox's units.
-				const reach = (Math.min(1, distance / 260) * 3.4 * box.width) / 164;
-				eyes.current.style.translate = `${((dx / distance) * reach).toFixed(1)}px ${((dy / distance) * reach).toFixed(1)}px`;
-			});
-		};
-		if (!bar.current) throw new Error("the mascot has no bar");
-		const onScreen = new IntersectionObserver(([entry]) => {
-			if (entry.isIntersecting)
-				window.addEventListener("pointermove", look, { passive: true });
-			else window.removeEventListener("pointermove", look);
-		});
-		onScreen.observe(bar.current);
-		return () => {
-			onScreen.disconnect();
-			cancelAnimationFrame(frame);
-			window.removeEventListener("pointermove", look);
-		};
-	}, []);
-
+ *  waves, and its eyes follow the pointer (`<choco-mascot>`). The waving arm and the eyes are each
+ *  an <svg> of their own, over the bar's and with its viewBox: WebKit moves an <svg> on its
+ *  compositor, but an element inside one on its main thread, restyling the whole page with it
+ *  every frame. */
+export function Mascot(props: MascotProps) {
 	return (
-		<div
-			ref={bar}
-			className={cx(styles.mascot, className)}
+		<choco-mascot
+			class={[styles.mascot, props.class]}
 			data-clear
 			role="img"
 			aria-label="A chocolate bar with a bite out of it, in a pastel wrapper with a band, waving"
@@ -68,14 +33,14 @@ export function Mascot({ className, upright = false }: MascotProps) {
 					opacity="0.8"
 				/>
 			</svg>
-			<div className={cx(styles.bar, !upright && styles.leaning)}>
-				<svg className={styles.wave} viewBox={VIEW_BOX} aria-hidden="true">
+			<div class={[styles.bar, { [styles.leaning]: !props.upright }]}>
+				<svg class={styles.wave} viewBox={VIEW_BOX} aria-hidden="true">
 					<path
 						d="M120 138c10-4 15-13 14-24"
 						fill="none"
 						stroke="var(--line-art)"
-						strokeWidth="3.1"
-						strokeLinecap="round"
+						stroke-width="3.1"
+						stroke-linecap="round"
 					/>
 					<circle
 						cx="134"
@@ -83,7 +48,7 @@ export function Mascot({ className, upright = false }: MascotProps) {
 						r="6"
 						fill="var(--wrap)"
 						stroke="var(--line-art)"
-						strokeWidth="2.8"
+						stroke-width="2.8"
 					/>
 				</svg>
 				<svg viewBox={VIEW_BOX} aria-hidden="true">
@@ -100,8 +65,8 @@ export function Mascot({ className, upright = false }: MascotProps) {
 						d="M20 140c-10 4-14 12-14 22"
 						fill="none"
 						stroke="var(--line-art)"
-						strokeWidth="3.1"
-						strokeLinecap="round"
+						stroke-width="3.1"
+						stroke-linecap="round"
 					/>
 					<circle
 						cx="6"
@@ -109,7 +74,7 @@ export function Mascot({ className, upright = false }: MascotProps) {
 						r="6"
 						fill="var(--wrap)"
 						stroke="var(--line-art)"
-						strokeWidth="2.8"
+						stroke-width="2.8"
 					/>
 					<g mask="url(#bite-hero)">
 						<rect
@@ -120,11 +85,10 @@ export function Mascot({ className, upright = false }: MascotProps) {
 							rx="10"
 							fill="var(--bar)"
 							stroke="var(--bar-edge)"
-							strokeWidth="2.8"
+							stroke-width="2.8"
 						/>
 						{SQUARES.map(([x, y]) => (
 							<rect
-								key={`${x}-${y}`}
 								x={x}
 								y={y}
 								width="25.3"
@@ -139,52 +103,52 @@ export function Mascot({ className, upright = false }: MascotProps) {
 							)}
 							fill="none"
 							stroke="#ffffff"
-							strokeOpacity="0.22"
-							strokeWidth="2"
-							strokeLinecap="round"
+							stroke-opacity="0.22"
+							stroke-width="2"
+							stroke-linecap="round"
 						/>
 					</g>
 					<path
 						d="M18 114L18 86L24 84L30 90L36 87L41 92L47 90L52 96L58 93L64 99L70 96L76 101L82 97L88 100L94 95L99 97L104 90L109 89L113 83L118 85L122 79V114Z"
 						fill="#f2efed"
 						stroke="var(--line-art)"
-						strokeWidth="2.5"
-						strokeLinejoin="round"
+						stroke-width="2.5"
+						stroke-linejoin="round"
 					/>
 					<path
 						d="M22.5 100v7"
 						fill="none"
 						stroke="#ffffff"
-						strokeWidth="3"
-						strokeLinecap="round"
+						stroke-width="3"
+						stroke-linecap="round"
 						opacity="0.9"
 					/>
 					<path
 						d="M41 93l2 12M64 100l-1 10M94 97l2 12M113 86l-1 18"
 						fill="none"
 						stroke="#d9cfca"
-						strokeWidth="2"
-						strokeLinecap="round"
+						stroke-width="2"
+						stroke-linecap="round"
 					/>
 					<path
 						d="M18 86L24 84L30 90L23 96.5L15 99L10 97.5L5.5 98.5L4 94.5L6.5 91.5L3.5 88L6.5 84L11.5 82.5Z"
 						fill="#e2d8d3"
 						stroke="var(--line-art)"
-						strokeWidth="2.2"
-						strokeLinejoin="round"
+						stroke-width="2.2"
+						stroke-linejoin="round"
 					/>
 					<path
 						d="M23.5 89.5L10 93"
 						stroke="#d9cfca"
-						strokeWidth="1.8"
-						strokeLinecap="round"
+						stroke-width="1.8"
+						stroke-linecap="round"
 					/>
 					<path
 						d="M18 112H122V174a20 20 0 0 1-20 20H38a20 20 0 0 1-20-20Z"
 						fill="var(--wrap)"
 						stroke="var(--line-art)"
-						strokeWidth="3.1"
-						strokeLinejoin="round"
+						stroke-width="3.1"
+						stroke-linejoin="round"
 					/>
 					<rect
 						x="18"
@@ -193,29 +157,29 @@ export function Mascot({ className, upright = false }: MascotProps) {
 						height="13"
 						fill="var(--band)"
 						stroke="var(--line-art)"
-						strokeWidth="2.2"
+						stroke-width="2.2"
 					/>
 					<path
 						d="M30 126v30"
 						stroke="#ffffff"
-						strokeWidth="6"
-						strokeLinecap="round"
+						stroke-width="6"
+						stroke-linecap="round"
 						opacity="0.45"
 					/>
-					<ellipse className={styles.blush} cx="40" cy="150" rx="9" ry="5" />
-					<ellipse className={styles.blush} cx="100" cy="150" rx="9" ry="5" />
+					<ellipse class={styles.blush} cx="40" cy="150" rx="9" ry="5" />
+					<ellipse class={styles.blush} cx="100" cy="150" rx="9" ry="5" />
 					<path
 						d="M64 147q6 7 12 0z"
 						fill="var(--cocoa)"
 						stroke="var(--line-art)"
-						strokeWidth="2.5"
-						strokeLinejoin="round"
+						stroke-width="2.5"
+						stroke-linejoin="round"
 					/>
 					<path d="M67 151q3 2.5 6 0" fill="var(--strawberry)" />
 				</svg>
 				<svg
-					ref={eyes}
-					className={styles.eyes}
+					class={styles.eyes}
+					data-eyes
 					viewBox={VIEW_BOX}
 					aria-hidden="true"
 				>
@@ -227,6 +191,6 @@ export function Mascot({ className, upright = false }: MascotProps) {
 					<circle cx="87.4" cy="138.6" r="1.2" fill="#ffffff" />
 				</svg>
 			</div>
-		</div>
+		</choco-mascot>
 	);
 }

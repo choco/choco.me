@@ -1,13 +1,12 @@
-import type { ReactNode } from "react";
-import { cx } from "../lib/cx";
+import type { JSX } from "@solidjs/web";
 import styles from "./Box.module.css";
 
 /** A cup holding what's left of a praline, drawn on a 100-unit grid. */
-const Crumbs = ({ children }: { children: ReactNode }) => (
-	<div className={styles.cup}>
-		<div className={styles.crumbs}>
-			<svg className={styles.art} viewBox="0 0 100 100" aria-hidden="true">
-				{children}
+const Crumbs = (props: { children: JSX.Element }) => (
+	<div class={styles.cup}>
+		<div class={styles.crumbs}>
+			<svg class={styles.art} viewBox="0 0 100 100" aria-hidden="true">
+				{props.children}
 			</svg>
 		</div>
 	</div>
@@ -20,38 +19,36 @@ const Crumbs = ({ children }: { children: ReactNode }) => (
  *  every frame. */
 export function Box() {
 	return (
-		<div className={styles.box} data-clear>
-			<div className={styles.glow} />
-			<div className={`${styles.cup} ${styles.filled}`}>
-				<a className={`${styles.pick} nightcap-scope`} href="#nightcap">
-					<span className="sr-only">
-						Nightcap, the last praline: jump to it
-					</span>
-					<span className={cx(styles.art, styles.parts)}>
+		<div class={styles.box} data-clear>
+			<div class={styles.glow} />
+			<div class={[styles.cup, styles.filled]}>
+				<a class={[styles.pick, "nightcap-scope"]} href="#nightcap">
+					<span class="sr-only">Nightcap, the last praline: jump to it</span>
+					<span class={[styles.art, styles.parts]}>
 						<svg
-							className={cx(styles.part, styles.flag)}
+							class={[styles.part, styles.flag]}
 							viewBox="0 0 100 100"
 							aria-hidden="true"
 						>
 							<path
 								d="M70 30 78.7 -22"
 								stroke="var(--line-art)"
-								strokeWidth="3.1"
-								strokeLinecap="round"
+								stroke-width="3.1"
+								stroke-linecap="round"
 							/>
 							<path
 								d="M70 30 78.7 -22"
 								stroke="var(--apricot)"
-								strokeWidth="1.8"
-								strokeLinecap="round"
+								stroke-width="1.8"
+								stroke-linecap="round"
 							/>
 							<g transform="translate(79.4 -20.4) rotate(9.46)">
 								<path
 									d="M0 0h68l-7 7 7 7H0z"
 									fill="var(--milk)"
 									stroke="var(--line-art)"
-									strokeWidth="1.7"
-									strokeLinejoin="round"
+									stroke-width="1.7"
+									stroke-linejoin="round"
 								/>
 								<text
 									x="5"
@@ -66,14 +63,14 @@ export function Box() {
 							</g>
 						</svg>
 						<svg
-							className={cx(styles.part, styles.shadow)}
+							class={[styles.part, styles.shadow]}
 							viewBox="0 0 100 100"
 							aria-hidden="true"
 						>
 							<ellipse cx="50" cy="84" rx="30" ry="5" fill="var(--cocoa)" />
 						</svg>
 						<svg
-							className={cx(styles.part, styles.praline)}
+							class={[styles.part, styles.praline]}
 							viewBox="0 0 100 100"
 							aria-hidden="true"
 						>
@@ -81,15 +78,15 @@ export function Box() {
 								d="M28 20c6-2 10 2 16 0s10 1 16 0 10 1 13 4c4 5 1 9 3 14s-1 10 1 15-2 9-1 14c-2 6-8 7-12 10s-10-1-16 1-10-1-16 0-9-2-13-7-1-9-3-14 1-10-1-15 1-9 3-13 6-6 11-7z"
 								fill="var(--night)"
 								stroke="var(--line-art)"
-								strokeWidth="2.2"
-								strokeLinejoin="round"
+								stroke-width="2.2"
+								stroke-linejoin="round"
 							/>
 							<path
 								d="M22 40c8 2 13-3 20 0M80 60c-8-2-12 4-19 1"
 								fill="none"
 								stroke="#34467a"
-								strokeWidth="2.2"
-								strokeLinecap="round"
+								stroke-width="2.2"
+								stroke-linecap="round"
 							/>
 							<path
 								d="M56 34a15 15 0 1 0 11 23 12 12 0 1 1-11-23z"
@@ -99,8 +96,8 @@ export function Box() {
 								d="M27 29q6-6 15-6"
 								fill="none"
 								stroke="#ffffff"
-								strokeWidth="3"
-								strokeLinecap="round"
+								stroke-width="3"
+								stroke-linecap="round"
 								opacity="0.5"
 							/>
 							<circle cx="70" cy="34" r="1.8" fill="var(--moon)" />
@@ -114,15 +111,15 @@ export function Box() {
 					d="M22 47 36 26 52 34 70 22 82 42 76 66 56 77 34 72Z"
 					fill="var(--lavender)"
 					stroke="var(--line-art)"
-					strokeWidth="1.9"
-					strokeLinejoin="round"
+					stroke-width="1.9"
+					stroke-linejoin="round"
 				/>
 				<path
 					d="M36 26 46 50 34 72M52 34 56 54 76 66M70 22 56 54 46 50 22 47"
 					fill="none"
 					stroke="var(--line-art)"
-					strokeWidth="1.2"
-					strokeLinejoin="round"
+					stroke-width="1.2"
+					stroke-linejoin="round"
 					opacity="0.4"
 				/>
 				<path d="M52 37 56 50 66 29Z" fill="#ffffff" opacity="0.55" />
@@ -158,24 +155,24 @@ export function Box() {
 					r="24"
 					fill="var(--cocoa)"
 					stroke="var(--line-art)"
-					strokeWidth="2.2"
+					stroke-width="2.2"
 				/>
 				<path
 					d="M30 52l14-16M34 64l22-26M44 72l20-22"
 					fill="none"
 					stroke="var(--strawberry)"
-					strokeWidth="2.6"
-					strokeLinecap="round"
-					clipPath="url(#dome-cup)"
+					stroke-width="2.6"
+					stroke-linecap="round"
+					clip-path="url(#dome-cup)"
 				/>
-				<g clipPath="url(#dome-cup)">
+				<g clip-path="url(#dome-cup)">
 					<circle
 						cx="70"
 						cy="36"
 						r="11"
 						fill="var(--box)"
 						stroke="var(--strawberry)"
-						strokeWidth="7"
+						stroke-width="7"
 					/>
 					<circle
 						cx="75"
@@ -183,15 +180,15 @@ export function Box() {
 						r="9"
 						fill="var(--box)"
 						stroke="var(--strawberry)"
-						strokeWidth="7"
+						stroke-width="7"
 					/>
 				</g>
 				<path
 					d="M32 62a18 18 0 0 0 10 8"
 					fill="none"
 					stroke="#ffffff"
-					strokeWidth="2.6"
-					strokeLinecap="round"
+					stroke-width="2.6"
+					stroke-linecap="round"
 					opacity="0.35"
 				/>
 				<g fill="var(--ink-muted)">
@@ -204,28 +201,28 @@ export function Box() {
 					d="M26 31 73 25 78 63 62 78 30 74Z"
 					fill="var(--apricot)"
 					stroke="var(--line-art)"
-					strokeWidth="1.9"
-					strokeLinejoin="round"
+					stroke-width="1.9"
+					stroke-linejoin="round"
 				/>
 				<path
 					d="M78 63 62 78 65 61Z"
 					fill="#ffffff"
-					fillOpacity="0.55"
+					fill-opacity="0.55"
 					stroke="var(--line-art)"
-					strokeWidth="1.6"
-					strokeLinejoin="round"
+					stroke-width="1.6"
+					stroke-linejoin="round"
 				/>
 				<path
 					d="M28 34 64 70"
 					stroke="var(--line-art)"
-					strokeWidth="1.2"
+					stroke-width="1.2"
 					opacity="0.3"
 				/>
 				<path
 					d="M34 36 50 34"
 					stroke="#ffffff"
-					strokeWidth="2.6"
-					strokeLinecap="round"
+					stroke-width="2.6"
+					stroke-linecap="round"
 					opacity="0.55"
 				/>
 			</Crumbs>
@@ -238,7 +235,7 @@ export function Box() {
 					rx="3"
 					fill="var(--strawberry)"
 					stroke="var(--line-art)"
-					strokeWidth="1.3"
+					stroke-width="1.3"
 					transform="rotate(38 37 43)"
 				/>
 				<rect
@@ -249,7 +246,7 @@ export function Box() {
 					rx="3"
 					fill="var(--lemon)"
 					stroke="var(--line-art)"
-					strokeWidth="1.3"
+					stroke-width="1.3"
 					transform="rotate(-24 59 57)"
 				/>
 				<rect
@@ -260,7 +257,7 @@ export function Box() {
 					rx="3"
 					fill="var(--blueberry)"
 					stroke="var(--line-art)"
-					strokeWidth="1.3"
+					stroke-width="1.3"
 					transform="rotate(78 45 69)"
 				/>
 				<circle cx="66" cy="34" r="1.8" fill="var(--ink-muted)" />

@@ -1,0 +1,47 @@
+---
+import { firstFaces, grounds, themeScript } from "virtual:design-head";
+import "../styles/main.css";
+
+interface Props {
+	title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		{/* Before the stylesheets, which a script after them would wait for. */}
+		<script is:inline set:html={themeScript} />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<slot name="head" />
+		<meta name="color-scheme" content="light dark" />
+		{
+			grounds.map(({ theme, color }) => (
+				<meta
+					name="theme-color"
+					content={color}
+					media={`(prefers-color-scheme: ${theme})`}
+					data-scheme={theme}
+				/>
+			))
+		}
+		<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		{/* So the headline doesn't wait for the stylesheet to ask for its face. */}
+		{
+			firstFaces.map((href) => (
+				<link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+			))
+		}
+	</head>
+	<body>
+		<slot />
+		<script>
+			import "../elements";
+		</script>
+	</body>
+</html>

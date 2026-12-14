@@ -27,16 +27,16 @@ const DOODLES: Scatterable[] = [
 /** The page for a path that isn't there: an empty cup, a way back to the box, and the hot cocoa. */
 export function NotFound() {
 	return (
-		<Page className={styles.main}>
+		<Page class={styles.main}>
 			<Doodles items={DOODLES} />
-			<div className={`column ${styles.inner}`}>
-				<p className="label text-strawberry-text">404 · NOT IN THE BOX</p>
-				<h1 className="display-xl text-ink">This cup is empty</h1>
-				<p className={`lead ${styles.text}`}>
+			<div class={["column", styles.inner]}>
+				<p class="label text-strawberry-text">404 · NOT IN THE BOX</p>
+				<h1 class="display-xl text-ink">This cup is empty</h1>
+				<p class={["lead", styles.text]}>
 					There's nothing at this address, or someone ate it. The rest of the
 					box is still there.
 				</p>
-				<Button variant="primary" className={styles.back} href="/" data-clear>
+				<Button variant="primary" class={styles.back} href="/" data-clear>
 					Back to the box
 				</Button>
 			</div>

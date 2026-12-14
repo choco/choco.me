@@ -1,2 +1,9 @@
 # Only versions published at least two weeks ago, transitive ones included.
 minimumReleaseAge: 20160
+# Astro's Solid 2 integration and what it needs from the same release, published 2026-12-01: they
+# pass the age above on 2026-12-15 at 18:53 UTC, and these entries go then.
+minimumReleaseAgeExclude:
+  - "@astrojs/solid-js@8.0.0"
+  - "@astrojs/solid-js-renderer@0.2.0"
+  - "@astrojs/internal-helpers@0.13.3"
+  - "@astrojs/runtime@0.1.3"

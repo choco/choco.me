@@ -1,50 +1,41 @@
-import type { CSSProperties, ReactNode } from "react";
-import { cx } from "../lib/cx";
+import type { JSX } from "@solidjs/web";
 import type { Flavour } from "../lib/flavour";
-import { vars } from "../lib/vars";
 import styles from "./RecipeCard.module.css";
 
 export interface RecipeCardProps {
 	href?: string;
 	flavour: Flavour;
 	band?: number;
-	className?: string;
-	style?: CSSProperties;
-	children: ReactNode;
+	class?: JSX.ClassValue;
+	style?: JSX.CSSProperties;
+	children: JSX.Element;
 	"data-clear"?: boolean;
 }
 
 /** A recipe card: white with a lined edge, and a band of scallops in its flavour across its top,
  *  `band` pixels tall a scallop. A link when it has an `href`. Its parent places it, positioned,
  *  and sizes it. */
-export function RecipeCard({
-	href,
-	flavour,
-	band = 30,
-	className,
-	style,
-	children,
-	"data-clear": clear,
-}: RecipeCardProps) {
-	const card = {
-		className: cx(styles.card, className),
+export function RecipeCard(props: RecipeCardProps) {
+	const card = () => ({
+		class: [styles.card, props.class],
 		style: {
-			...vars({ "--flavour": `var(--${flavour})`, "--band": `${band}px` }),
-			...style,
+			"--flavour": `var(--${props.flavour})`,
+			"--band": `${props.band ?? 30}px`,
+			...props.style,
 		},
-		"data-clear": clear,
-	};
-	const content = (
+		"data-clear": props["data-clear"],
+	});
+	const content = () => (
 		<>
-			<span className={styles.band} aria-hidden="true" />
-			{children}
+			<span class={styles.band} aria-hidden="true" />
+			{props.children}
 		</>
 	);
-	return href ? (
-		<a href={href} {...card}>
-			{content}
+	return props.href ? (
+		<a href={props.href} {...card()}>
+			{content()}
 		</a>
 	) : (
-		<span {...card}>{content}</span>
+		<span {...card()}>{content()}</span>
 	);
 }

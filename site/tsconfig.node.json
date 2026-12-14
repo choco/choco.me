@@ -5,5 +5,5 @@
 		"lib": ["es2023"],
 		"types": ["node"]
 	},
-	"include": ["vite.config.ts", "plugins", "prerender.ts", "bundle.ts"]
+	"include": ["astro.config.ts", "plugins", "bundle.ts"]
 }

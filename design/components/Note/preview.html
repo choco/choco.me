@@ -1,10 +1,9 @@
 <!-- @dsCard group="Notes and doodles" height=150 subtitle="Pointing left and right" -->
 <div id="card" style="display:flex;flex-wrap:wrap;gap:var(--space-12);align-items:center;padding:var(--space-8) var(--space-6);background:var(--ground)"></div>
 <script>
-const h = React.createElement;
-const { Note, NOTES } = Choco;
-ReactDOM.createRoot(document.getElementById("card")).render([
-  h(Note, { key: "left", flavour: "lavender", arrow: "scaleX(-1) rotate(110deg)", arrowFirst: true, lines: NOTES.unwrapped }),
-  h(Note, { key: "right", flavour: "strawberry", arrow: "rotate(30deg)", lines: NOTES.wasntMe }),
-]);
+const { h, render, Note, NOTES } = Choco;
+render(() => [
+  h(Note, { flavour: "lavender", arrow: "scaleX(-1) rotate(110deg)", arrowFirst: true, lines: NOTES.unwrapped }),
+  h(Note, { flavour: "strawberry", arrow: "rotate(30deg)", lines: NOTES.wasntMe }),
+], document.getElementById("card"));
 </script>

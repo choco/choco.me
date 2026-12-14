@@ -1,11 +1,10 @@
 <!-- @dsCard group="Actions" height=120 subtitle="Primary, secondary, flavour" -->
 <div id="card" style="display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center;padding:var(--space-6);background:var(--ground)"></div>
 <script>
-const h = React.createElement;
-const { Button, Doodle } = Choco;
-ReactDOM.createRoot(document.getElementById("card")).render([
-  h(Button, { key: "primary", variant: "primary", href: "#nightcap" }, "Visit Nightcap"),
-  h(Button, { key: "secondary", variant: "secondary", href: "#github" }, "See it on GitHub"),
-  h(Button, { key: "flavour", variant: "flavour", href: "#hello", style: { "--flavour": "var(--pistachio)" } }, h(Doodle, { kind: "heart" }), "Say hello"),
-]);
+const { h, render, Button, Doodle } = Choco;
+render(() => [
+  h(Button, { variant: "primary", href: "#nightcap" }, "Visit Nightcap"),
+  h(Button, { variant: "secondary", href: "#github" }, "See it on GitHub"),
+  h(Button, { variant: "flavour", href: "#hello", style: { "--flavour": "var(--pistachio)" } }, h(Doodle, { kind: "heart" }), "Say hello"),
+], document.getElementById("card"));
 </script>

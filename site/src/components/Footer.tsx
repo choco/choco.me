@@ -1,5 +1,4 @@
 import { NOTES } from "../data/notes";
-import { cx } from "../lib/cx";
 import type { Flavour } from "../lib/flavour";
 import { Button } from "./Button";
 import { CocoaArt } from "./CocoaArt";
@@ -45,52 +44,48 @@ const SINKERS: (Placed & { flavour: Flavour; turn: number; delay: number })[] =
 	];
 
 export interface FooterProps {
-	className?: string;
+	class?: string;
 }
 
 /** The hot cocoa at the bottom of every page: the next praline still cooling, an invitation to
  *  sponsor with marshmallows saving a seat, and the copyright, the appearance switch and the
  *  sign-off. */
-export function Footer({ className }: FooterProps) {
+export function Footer(props: FooterProps) {
 	return (
-		<footer className={cx(styles.footer, className)}>
-			<div className={styles.surface}>
+		<footer class={[styles.footer, props.class]}>
+			<div class={styles.surface}>
 				<CocoaArt />
 				<Note
 					flavour="strawberry"
 					arrow="rotate(95deg)"
-					className={styles.note}
+					class={styles.note}
 					lines={NOTES.careful}
 				/>
 			</div>
-			<div className={styles.cocoa}>
+			<div class={styles.cocoa}>
 				<Scatter>
 					{SINKERS.map((sinker) => (
-						<Spot
-							key={`${sinker.x}-${sinker.y}`}
-							at={sinker}
-							className={styles.sinkerSpot}
-						>
+						<Spot at={sinker} class={styles.sinkerSpot}>
 							<Sprinkle
 								flavour={sinker.flavour}
 								turn={sinker.turn}
-								className={styles.sinker}
-								style={{ animationDelay: `${sinker.delay}s` }}
+								class={styles.sinker}
+								style={{ "animation-delay": `${sinker.delay}s` }}
 							/>
 						</Spot>
 					))}
 				</Scatter>
-				<div className={`column ${styles.inner}`}>
-					<div className={styles.sponsor}>
-						<div className={styles.sponsorText}>
-							<p className={styles.sign}>The next praline is still cooling.</p>
-							<p className={`body ${styles.copy}`}>
+				<div class={["column", styles.inner]}>
+					<div class={styles.sponsor}>
+						<div class={styles.sponsorText}>
+							<p class={styles.sign}>The next praline is still cooling.</p>
+							<p class={["body", styles.copy]}>
 								If you enjoy my apps and articles, any support is much
 								appreciated.
 							</p>
 							<Button
 								variant="flavour"
-								className={styles.cta}
+								class={styles.cta}
 								href="https://github.com/sponsors/choco"
 								data-clear
 							>
@@ -98,34 +93,30 @@ export function Footer({ className }: FooterProps) {
 								Sponsor on GitHub
 							</Button>
 						</div>
-						<Marshmallows className={styles.marshmallows} />
+						<Marshmallows class={styles.marshmallows} />
 					</div>
-					<div className={styles.meta}>
-						<span className="small text-lavender">
-							{`© ${BUILD_YEAR} Enrico Ghirardi`}
-							<span className={styles.metaDot}> · </span>
-							<span className={styles.made}>
+					<div class={styles.meta}>
+						<span class="small text-lavender">
+							{`© ${new Date().getFullYear()} Enrico Ghirardi`}
+							<span class={styles.metaDot}> · </span>
+							<span class={styles.made}>
 								made with{" "}
 								<Doodle
 									kind="chocolate"
-									className={`${styles.madeIcon} ${styles.chocolate}`}
-									role="img"
-									aria-hidden={undefined}
-									aria-label="chocolate"
+									class={[styles.madeIcon, styles.chocolate]}
+									label="chocolate"
 								/>{" "}
 								and{" "}
 								<Doodle
 									kind="heart"
-									className={`${styles.madeIcon} ${styles.love}`}
-									role="img"
-									aria-hidden={undefined}
-									aria-label="love"
+									class={[styles.madeIcon, styles.love]}
+									label="love"
 								/>
 							</span>
 						</span>
 						<ThemeSwitch />
 					</div>
-					<p className={styles.cowboy}>see you, space cowboy...</p>
+					<p class={styles.cowboy}>see you, space cowboy...</p>
 				</div>
 			</div>
 		</footer>

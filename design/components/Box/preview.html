@@ -1,8 +1,9 @@
 <!-- @dsCard group="The box" height=480 subtitle="One praline left and glowing, the rest eaten" -->
 <div id="card" style="padding:56px var(--space-6) var(--space-6);background:var(--ground)"></div>
 <script>
-const h = React.createElement;
-ReactDOM.createRoot(document.getElementById("card")).render(
-  h("div", { style: { maxWidth: 480 } }, h(Choco.Box)),
+const { h, render } = Choco;
+render(
+  () => h("div", { style: { "max-width": "480px" } }, h(Choco.Box)),
+  document.getElementById("card"),
 );
 </script>

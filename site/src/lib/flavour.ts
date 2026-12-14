@@ -1,4 +1,4 @@
-import { vars } from "./vars";
+import type { JSX } from "@solidjs/web";
 
 export type Flavour =
 	| "strawberry"
@@ -9,5 +9,6 @@ export type Flavour =
 	| "lavender";
 
 /** An inline style setting `--flavour` to a flavour's colour. */
-export const flavour = (name: Flavour) =>
-	vars({ "--flavour": `var(--${name})` });
+export const flavour = (name: Flavour): JSX.CSSProperties => ({
+	"--flavour": `var(--${name})`,
+});

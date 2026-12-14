@@ -5,7 +5,7 @@ and the site built from it.
 
 - `design/`: the design system: tokens, components, assets, fonts and their licences. Start with
   its README; a change to the design starts there.
-- `site/`: the site, prerendered to static HTML. It takes its tokens from `design/tokens.json`; a
+- `site/`: the site, rendered to static HTML. It takes its tokens from `design/tokens.json`; a
   product's section takes that product's tokens and fonts from `site/vendor/<product>/`, copied
   from the product's own design system.
 - `.github/workflows/pages.yml`: builds `site/` and deploys it to GitHub Pages on every push to
@@ -17,7 +17,7 @@ Work inside `nix develop`, which provides the toolchain. Then, from `site/`:
 
 ```sh
 pnpm install
-pnpm dev        # serves the site, prerendered as the build does
+pnpm dev        # serves the site, rendered as the build does
 pnpm typecheck
 pnpm check      # lints and checks formatting; pnpm format applies the fixes
 pnpm build      # writes build/site, as Pages serves it

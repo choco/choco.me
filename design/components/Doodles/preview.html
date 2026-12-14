@@ -1,8 +1,7 @@
 <!-- @dsCard group="Notes and doodles" height=220 width=960 subtitle="A hero's scatter, at rest" -->
 <div id="card" style="background:var(--ground)"></div>
 <script>
-const h = React.createElement;
-const { Cleared, Doodles } = Choco;
+const { h, render, Cleared, Doodles } = Choco;
 const items = [
   { kind: "heart", flavour: "strawberry", x: "6%", y: "16%" },
   { kind: "swirl", flavour: "blueberry", x: "22%", y: "58%" },
@@ -17,7 +16,8 @@ const items = [
   { kind: "sprinkle", flavour: "blueberry", turn: 52, x: "80%", y: "44%" },
   { kind: "sprinkle", flavour: "apricot", turn: -62, x: "94%", y: "16%" },
 ];
-ReactDOM.createRoot(document.getElementById("card")).render(
-  h(Cleared, { style: { position: "relative", height: 220 } }, h(Doodles, { items })),
+render(
+  () => h(Cleared, { style: { position: "relative", height: "220px" } }, h(Doodles, { items })),
+  document.getElementById("card"),
 );
 </script>

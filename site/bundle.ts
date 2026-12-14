@@ -1,23 +1,21 @@
 // Builds the design system's components from the site's, into design/components/: bundle.js, the
-// components its previews mount, as `window.Choco` (src/bundle.tsx); bundle.css, the site's own
-// stylesheet with its faces inline, so a preview draws exactly as the site does; lib/, the
-// React they run on, the site's version; and index.d.ts, their types, for the design system to
-// show their props. The design system loads lib/ before bundle.js.
+// components its previews mount, with the custom elements that give them their behaviour, Solid
+// and its hyperscript `h`, as `window.Choco` (src/bundle.tsx); bundle.css, the site's own
+// stylesheet with its faces inline, so a preview draws exactly as the site does; and index.d.ts,
+// their types, for the design system to show their props.
 import { execFileSync } from "node:child_process";
-import { copyFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { readFile, rm, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
+import solid from "@solidjs/vite-plugin";
 import tailwindcss from "@tailwindcss/vite";
-import { build, type Plugin, type PluginOption } from "vite";
-import { design } from "./plugins/design.ts";
+import { build } from "vite";
+import config from "./astro.config.ts";
+import { designTokens } from "./plugins/design.ts";
 import { notes } from "./plugins/notes.ts";
-import config from "./vite.config.ts";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
 const out = new URL("../build/design/", import.meta.url);
-// Where React's two entries are written: inside node_modules, so they find React.
-const entries = new URL("node_modules/.tmp/bundle/", import.meta.url);
 const target = new URL("../design/components/", import.meta.url);
-const site = config({ command: "build", mode: "production" });
 
 // The names, in order, that the design system lists as components, each with a card of its own.
 const CARDS = [
@@ -31,63 +29,28 @@ const CARDS = [
 	"Socials",
 ];
 
-// React, wherever a script asks for it, is the one lib/react.js puts at `window.React`, so the
-// components and React DOM share it.
-const globalReact: Plugin = {
-	name: "choco:global-react",
-	enforce: "pre",
-	resolveId: (source) => (source === "react" ? "\0global-react" : undefined),
-	load: (id) =>
-		id === "\0global-react" ? "module.exports = window.React;" : undefined,
-};
-
-/** One classic script assigning `window.<name>`. */
-async function script(name: string, input: string, plugins: PluginOption[]) {
-	await build({
-		root,
-		configFile: false,
-		publicDir: false,
-		logLevel: "warn",
-		plugins,
-		css: site.css,
-		define: {
-			...site.define,
-			"process.env.NODE_ENV": JSON.stringify("production"),
-		},
-		// Classic, so JSX is `React.createElement`, which the script finds on `window.React`.
-		oxc: { jsx: { runtime: "classic" } },
-		build: {
-			outDir: fileURLToPath(out),
-			emptyOutDir: false,
-			assetsInlineLimit: () => true,
-			lib: {
-				entry: input,
-				name,
-				formats: ["iife"],
-				fileName: () => `${name}.js`,
-				cssFileName: "bundle",
-			},
-		},
-	});
-}
-
 await rm(out, { recursive: true, force: true });
-await mkdir(entries, { recursive: true });
-const react = new URL("react.js", entries);
-const reactDom = new URL("react-dom.js", entries);
-await writeFile(react, 'import React from "react";\nexport default React;\n');
-await writeFile(
-	reactDom,
-	'import ReactDOM from "react-dom";\nimport client from "react-dom/client";\nexport default { ...ReactDOM, ...client };\n',
-);
-await script("React", fileURLToPath(react), []);
-await script("ReactDOM", fileURLToPath(reactDom), [globalReact]);
-await script("Choco", "src/bundle.tsx", [
-	globalReact,
-	design(),
-	notes(),
-	tailwindcss(),
-]);
+await build({
+	root,
+	configFile: false,
+	publicDir: false,
+	logLevel: "warn",
+	plugins: [solid(), designTokens(), notes(), tailwindcss()],
+	css: config.vite?.css,
+	define: { "process.env.NODE_ENV": JSON.stringify("production") },
+	build: {
+		outDir: fileURLToPath(out),
+		emptyOutDir: false,
+		assetsInlineLimit: () => true,
+		lib: {
+			entry: "src/bundle.tsx",
+			name: "Choco",
+			formats: ["iife"],
+			fileName: () => "bundle.js",
+			cssFileName: "bundle",
+		},
+	},
+});
 
 /** The components' types in one file: TypeScript's declarations of each module the bundle's entry
  *  reaches, its dependencies first. It's a reader's documentation, not a module, so the modules'
@@ -125,9 +88,16 @@ async function types(): Promise<string> {
 			const [, kind, , names, from] = link;
 			if (!from.startsWith(".")) {
 				const wanted = outside.get(from) ?? new Set();
-				for (const name of names.split(","))
-					wanted.add(name.replace(/^\s*type /, "").trim());
+				const named = names
+					.split(",")
+					.map((name) => name.replace(/^\s*type /, "").trim());
+				for (const name of named) wanted.add(name);
 				outside.set(from, wanted);
+				// A dependency's export passed on is the bundle's too, under the name it's given.
+				if (kind === "export")
+					body.push(
+						`export { ${named.map((name) => name.split(" as ").at(-1)).join(", ")} };`,
+					);
 				continue;
 			}
 			await visit(
@@ -154,25 +124,18 @@ async function types(): Promise<string> {
 		.replace(/\n{3,}/g, "\n\n");
 }
 
-const files: [string, string][] = [
-	["React.js", "lib/react.js"],
-	["ReactDOM.js", "lib/react-dom.js"],
-	["Choco.js", "bundle.js"],
-	["bundle.css", "bundle.css"],
-];
-await mkdir(new URL("lib/", target), { recursive: true });
-for (const [built, path] of files) {
-	const text = await readFile(new URL(built, out), "utf8");
+for (const file of ["bundle.js", "bundle.css"]) {
+	const text = await readFile(new URL(file, out), "utf8");
 	// The design system inlines its scripts and stylesheet, which one of these would end early.
 	if (/<\/script|<!--|<\/style/i.test(text))
 		throw new Error(
-			`${built} has text that would end the element it's inlined in`,
+			`${file} has text that would end the element it's inlined in`,
 		);
-	if (path === "bundle.js")
-		await writeFile(
-			new URL(path, target),
-			`/* @ds-bundle: ${JSON.stringify({ format: 4, namespace: "Choco", components: CARDS.map((name) => ({ name })) })} */\n${text}`,
-		);
-	else await copyFile(new URL(built, out), new URL(path, target));
+	await writeFile(
+		new URL(file, target),
+		file === "bundle.js"
+			? `/* @ds-bundle: ${JSON.stringify({ format: 4, namespace: "Choco", components: CARDS.map((name) => ({ name })) })} */\n${text}`
+			: text,
+	);
 }
 await writeFile(new URL("index.d.ts", target), `${await types()}\n`);

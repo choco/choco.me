@@ -51,18 +51,18 @@ const DOODLES: Scatterable[] = [
 export function Hero() {
 	return (
 		<>
-			<section className={styles.hero}>
+			<section class={styles.hero}>
 				<Doodles items={DOODLES} />
-				<div className={`column ${styles.inner}`}>
-					<div className={styles.text}>
-						<p className="label text-strawberry-text">
+				<div class={["column", styles.inner]}>
+					<div class={styles.text}>
+						<p class="label text-strawberry-text">
 							MADE IN ITALY · LIVING IN ZURICH
 						</p>
-						<h1 className="display-xl text-ink">
-							<span className={styles.hi}>Hi, I'm</span>{" "}
-							<span className={styles.name}>Enrico</span>
+						<h1 class="display-xl text-ink">
+							<span class={styles.hi}>Hi, I'm</span>{" "}
+							<span class={styles.name}>Enrico</span>
 						</h1>
-						<p className={`lead ${styles.intro}`}>
+						<p class={["lead", styles.intro]}>
 							Software engineer who loves UI design and illustration, and
 							breaking into things. I cook, and I never say no to pizza or
 							chocolate.
@@ -70,24 +70,24 @@ export function Hero() {
 						<Socials />
 					</div>
 
-					<div className={styles.boxColumn}>
+					<div class={styles.boxColumn}>
 						<Note
 							flavour="pistachio"
 							arrow="rotate(188deg)"
 							arrowFirst
-							className={styles.tryNote}
+							class={styles.tryNote}
 							lines={NOTES.tryOne}
 						/>
 						<RecipeCard
 							href="#writing"
 							flavour="lemon"
 							band={24}
-							className={styles.tucked}
+							class={styles.tucked}
 							data-clear
 						>
-							<span className={styles.tuckedBody}>
-								<span className={styles.tuckedTitle}>Writing</span>
-								<span className={styles.tuckedMeta}>
+							<span class={styles.tuckedBody}>
+								<span class={styles.tuckedTitle}>Writing</span>
+								<span class={styles.tuckedMeta}>
 									{POSTS.length === 0
 										? "first one soon"
 										: `${POSTS.length} ${POSTS.length === 1 ? "recipe" : "recipes"} inside`}
@@ -95,22 +95,22 @@ export function Hero() {
 							</span>
 						</RecipeCard>
 						<Box />
-						<Mascot className={styles.mascot} />
+						<Mascot class={styles.mascot} />
 						<Note
 							flavour="strawberry"
 							arrow="rotate(30deg)"
-							className={styles.caption}
+							class={styles.caption}
 							lines={NOTES.wasntMe}
 						/>
 					</div>
 				</div>
 			</section>
-			<div className={`column ${styles.handoff}`}>
+			<div class={["column", styles.handoff]}>
 				<Note
 					flavour="lavender"
 					arrow="scaleX(-1) rotate(110deg)"
 					arrowFirst
-					className={styles.unwrapped}
+					class={styles.unwrapped}
 					lines={NOTES.unwrapped}
 				/>
 			</div>

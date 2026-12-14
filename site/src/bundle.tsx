@@ -1,10 +1,11 @@
 import "./styles/main.css";
-import { type CSSProperties, type ReactNode, useRef } from "react";
-import { useClearance } from "./components/Doodles";
+import "./elements";
 
+export { default as h } from "@solidjs/h";
+export { render } from "@solidjs/web";
 export { Box } from "./components/Box";
 export { Button } from "./components/Button";
-export { Doodles } from "./components/Doodles";
+export { Cleared, Doodles } from "./components/Doodles";
 export {
 	Footer as HotCocoa,
 	type FooterProps as HotCocoaProps,
@@ -17,21 +18,3 @@ export { Section } from "./components/Section";
 export { Socials } from "./components/Socials";
 export { List, Notebook } from "./components/Writing";
 export { NOTES } from "./data/notes";
-
-export interface ClearedProps {
-	className?: string;
-	style?: CSSProperties;
-	children: ReactNode;
-}
-
-/** A box whose scattered things go through the clearance check, as they do on a page, which
- *  keeps them hidden until it has run. */
-export function Cleared({ className, style, children }: ClearedProps) {
-	const box = useRef<HTMLDivElement>(null);
-	useClearance(box);
-	return (
-		<div ref={box} className={className} style={style}>
-			{children}
-		</div>
-	);
-}

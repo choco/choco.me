@@ -1,17 +1,16 @@
-import type { ReactNode } from "react";
-import { cx } from "../lib/cx";
+import type { JSX } from "@solidjs/web";
 import { type Placed, Scatter, Spot } from "./Doodles";
 import { GitHubIcon, MOON, MoonIcon } from "./icons";
 import styles from "./Nightcap.module.css";
 import { Scene } from "./Scene";
 import { Section } from "./Section";
 
-const MARKS: Record<"moon" | "star" | "sparkle", ReactNode> = {
-	moon: <path d={MOON} />,
-	star: (
+const MARKS: Record<"moon" | "star" | "sparkle", () => JSX.Element> = {
+	moon: () => <path d={MOON} />,
+	star: () => (
 		<path d="M12 3.5l2.2 5.3 5.6.5-4.3 3.7 1.3 5.5L12 15.6l-4.8 2.9 1.3-5.5L4.2 9.3l5.6-.5z" />
 	),
-	sparkle: <path d="M12 3v5M12 16v5M3 12h5M16 12h5" />,
+	sparkle: () => <path d="M12 3v5M12 16v5M3 12h5M16 12h5" />,
 };
 
 // Nightcap's own doodles in its band: moons, stars and sparkles, twinkling.
@@ -41,46 +40,40 @@ export function Nightcap() {
 	return (
 		<Section
 			id="nightcap"
-			className="nightcap-scope"
+			class="nightcap-scope"
 			aria-labelledby="nightcap-title"
 		>
 			<Scatter>
 				{STARS.map((star) => (
-					<Spot
-						key={`${star.x}-${star.y}`}
-						at={star}
-						className={styles.starSpot}
-					>
+					<Spot at={star} class={styles.starSpot}>
 						<svg
 							aria-hidden="true"
-							className={cx(styles.star, star.gold && styles.gold)}
+							class={[styles.star, { [styles.gold]: star.gold }]}
 							viewBox="0 0 24 24"
 							fill="none"
 							stroke="currentColor"
-							strokeWidth="1.5"
-							strokeLinecap="round"
-							strokeLinejoin="round"
+							stroke-width="1.5"
+							stroke-linecap="round"
+							stroke-linejoin="round"
 						>
-							{MARKS[star.kind]}
+							{MARKS[star.kind]()}
 						</svg>
 					</Spot>
 				))}
 			</Scatter>
-			<div className={`column ${styles.inner}`}>
-				<div className={styles.text}>
-					<p className={`label ${styles.label}`}>
-						FOR MAC · FREE AND OPEN SOURCE
-					</p>
-					<h2 id="nightcap-title" className="display-l text-ink">
+			<div class={["column", styles.inner]}>
+				<div class={styles.text}>
+					<p class={["label", styles.label]}>FOR MAC · FREE AND OPEN SOURCE</p>
+					<h2 id="nightcap-title" class="display-l text-ink">
 						Night Shift, made yours.
 					</h2>
-					<p className={`lead ${styles.lead}`}>
+					<p class={["lead", styles.lead]}>
 						Nightcap switches Night Shift off while the apps and websites you
 						choose are in front, and gives it back when you leave them.
 					</p>
-					<div className={styles.actions}>
+					<div class={styles.actions}>
 						<a
-							className={cx(styles.button, styles.primary)}
+							class={[styles.button, styles.primary]}
 							href="https://nightcap.choco.me"
 							data-clear
 						>
@@ -88,7 +81,7 @@ export function Nightcap() {
 							Get Nightcap
 						</a>
 						<a
-							className={cx(styles.button, styles.secondary)}
+							class={[styles.button, styles.secondary]}
 							href="https://github.com/choco/Nightcap"
 							data-clear
 						>
@@ -96,11 +89,11 @@ export function Nightcap() {
 							View on GitHub
 						</a>
 					</div>
-					<span className="small text-ink-muted">
+					<span class="small text-ink-muted">
 						macOS 15 or later, Apple silicon
 					</span>
 				</div>
-				<div className={styles.sceneColumn}>
+				<div class={styles.sceneColumn}>
 					<Scene />
 				</div>
 			</div>

@@ -22,7 +22,7 @@
 @layer base {
 	/* Scrolled past either end, the browser shows the root's background: the ground, or the footer's
 	   cocoa while the page is nearer its end than its top (see Page). WebKit shows the body's
-	   background there instead whenever it has one, so the page's ground is #root's. */
+	   background there instead whenever it has one, so the page's ground is Page's. */
 	html {
 		background: var(--ground);
 		scroll-behavior: smooth;
@@ -40,10 +40,6 @@
 		color: var(--ink);
 		font-family: var(--family-text);
 		transition: color 300ms ease;
-	}
-	#root {
-		background: var(--ground);
-		transition: background-color 300ms ease;
 	}
 	:focus-visible {
 		outline: 2px solid var(--focus);

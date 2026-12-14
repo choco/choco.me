@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import {
+	copyFileSync,
 	existsSync,
 	mkdirSync,
 	readdirSync,
@@ -15,8 +16,9 @@ import georgia from "@capsizecss/metrics/georgia";
 import notoSerif from "@capsizecss/metrics/notoSerif";
 import roboto from "@capsizecss/metrics/roboto";
 import { fromBuffer } from "@capsizecss/unpack";
+import type { AstroIntegration } from "astro";
 import subsetFont from "subset-font";
-import type { HtmlTagDescriptor, Plugin } from "vite";
+import type { Plugin } from "vite";
 import { THEME_KEY } from "../src/lib/theme.ts";
 
 const choco = {
@@ -376,13 +378,39 @@ async function writeTokens() {
 
 const sources = [choco.tokens, ...products.map((product) => product.tokens)];
 
-/** What the site takes from the rest of the repo: src/styles/tokens.css from the design system's
- *  tokens, with its fonts cut to what the site keeps in src/styles/fonts/, and
- *  src/styles/<product>.css from each vendored product's, each with stand-ins sized to its faces, all written
- *  before Vite reads anything and again when their sources change while serving; in each page's
- *  head, the saved appearance, the ground's colour for the browser's chrome and preloads for the
- *  first screen's fonts; and the licences, under licenses/ in the built site. */
-export function design(): Plugin {
+const HEAD = "virtual:design-head";
+
+/** `virtual:design-head`, what each page's head takes from the tokens: the script that applies the
+ *  saved appearance, the ground's colour in each theme for the browser's chrome, and the first
+ *  screen's faces (the headline's and the text's), for the page to preload. */
+function head(): string {
+	const tokens = read(choco.tokens);
+	const first = ["display", "text"].map((key) => {
+		const font = upright(tokens.type.fonts, lead(tokens.type.families[key]));
+		if (!font) throw new Error(`design/tokens.json has no ${key} face`);
+		return choco.styles + font.file;
+	});
+	const themeScript = `try{const theme=localStorage.getItem(${JSON.stringify(THEME_KEY)});if(theme==="light"||theme==="dark")document.documentElement.dataset.theme=theme}catch{}`;
+	const grounds = (["light", "dark"] as const).map((theme) => ({
+		theme,
+		color: literal(tokens, "ground", theme),
+	}));
+	return [
+		...first.map(
+			(file, i) => `import face${i} from ${JSON.stringify(`${file}?url`)};`,
+		),
+		`export const themeScript = ${JSON.stringify(themeScript)};`,
+		`export const grounds = ${JSON.stringify(grounds)};`,
+		`export const firstFaces = [${first.map((_, i) => `face${i}`).join(", ")}];`,
+	].join("\n");
+}
+
+/** What the site and the design system's bundle take from the rest of the repo:
+ *  src/styles/tokens.css from the design system's tokens, with its fonts cut to what the site keeps
+ *  in src/styles/fonts/, and src/styles/<product>.css from each vendored product's, each with
+ *  stand-ins sized to its faces, all written before Vite reads anything and again when their
+ *  sources change while serving; and `virtual:design-head`, for each page's head. */
+export function designTokens(): Plugin {
 	return {
 		name: "choco:design",
 		async config() {
@@ -394,71 +422,32 @@ export function design(): Plugin {
 				if (sources.includes(path)) writeTokens();
 			});
 		},
-		transformIndexHtml: {
-			order: "post",
-			handler(_html, { bundle }): HtmlTagDescriptor[] {
-				const tokens = read(choco.tokens);
-				const first = ["display", "text"].map((key) => {
-					const font = upright(
-						tokens.type.fonts,
-						lead(tokens.type.families[key]),
-					);
-					if (!font) throw new Error(`design/tokens.json has no ${key} face`);
-					return font.file.replace(/\.woff2$/, "-");
-				});
-				return [
-					// The saved appearance, applied before the first paint and ahead of the stylesheets,
-					// which a script after them would wait for.
-					{
-						tag: "script",
-						children: `try{const theme=localStorage.getItem(${JSON.stringify(THEME_KEY)});if(theme==="light"||theme==="dark")document.documentElement.dataset.theme=theme}catch{}`,
-						injectTo: "head-prepend",
-					},
-					...(["light", "dark"] as const).map((theme) => ({
-						tag: "meta",
-						attrs: {
-							name: "theme-color",
-							content: literal(tokens, "ground", theme),
-							media: `(prefers-color-scheme: ${theme})`,
-							"data-scheme": theme,
-						},
-						injectTo: "head" as const,
-					})),
-					// The faces the first screen sets (the headline's and the text's), preloaded so the
-					// headline doesn't wait for the stylesheet to ask for them. Only a build knows their
-					// hashed names.
-					...Object.keys(bundle ?? {})
-						.filter((name) => first.some((face) => name.startsWith(face)))
-						.map((name) => ({
-							tag: "link",
-							attrs: {
-								rel: "preload",
-								href: `/${name}`,
-								as: "font",
-								type: "font/woff2",
-								crossorigin: "",
-							},
-							injectTo: "head" as const,
-						})),
-				];
+		resolveId: (source) => (source === HEAD ? `\0${HEAD}` : undefined),
+		load: (id) => (id === `\0${HEAD}` ? head() : undefined),
+	};
+}
+
+/** The site's design: `designTokens()`, and the licences of the fonts it ships, under licenses/ in
+ *  the built site. */
+export function design(): AstroIntegration {
+	return {
+		name: "choco:design",
+		hooks: {
+			"astro:config:setup": ({ updateConfig }) => {
+				updateConfig({ vite: { plugins: [designTokens()] } });
 			},
-		},
-		generateBundle() {
-			if (this.environment.name !== "client") return;
-			for (const dir of [
-				choco.licences,
-				...products.map((product) => product.licences),
-			]) {
-				for (const licence of readdirSync(dir).filter((name) =>
-					name.endsWith(".txt"),
-				)) {
-					this.emitFile({
-						type: "asset",
-						fileName: `licenses/${licence}`,
-						source: readFileSync(dir + licence),
-					});
-				}
-			}
+			"astro:build:done": ({ dir }) => {
+				const licences = new URL("licenses/", dir);
+				mkdirSync(licences, { recursive: true });
+				for (const source of [
+					choco.licences,
+					...products.map((product) => product.licences),
+				])
+					for (const licence of readdirSync(source).filter((name) =>
+						name.endsWith(".txt"),
+					))
+						copyFileSync(source + licence, new URL(licence, licences));
+			},
 		},
 	};
 }

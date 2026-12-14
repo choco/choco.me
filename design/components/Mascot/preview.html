@@ -1,13 +1,12 @@
 <!-- @dsCard group="Characters" height=300 subtitle="Leaning right (the default) with its caption, and upright; its eyes follow the pointer" -->
 <div id="card" style="display:flex;gap:var(--space-12);align-items:flex-end;justify-content:center;padding:var(--space-6);background:var(--ground)"></div>
 <script>
-const h = React.createElement;
-const { Mascot, Note, NOTES } = Choco;
-ReactDOM.createRoot(document.getElementById("card")).render([
-  h("div", { key: "caption", style: { alignSelf: "center", marginRight: "calc(-1 * var(--space-8))" } },
+const { h, render, Mascot, Note, NOTES } = Choco;
+render(() => [
+  h("div", { style: { "align-self": "center", "margin-right": "calc(-1 * var(--space-8))" } },
     h(Note, { flavour: "strawberry", arrow: "rotate(30deg)", lines: NOTES.wasntMe }),
   ),
-  h(Mascot, { key: "leaning" }),
-  h(Mascot, { key: "upright", upright: true }),
-]);
+  h(Mascot),
+  h(Mascot, { upright: true }),
+], document.getElementById("card"));
 </script>
