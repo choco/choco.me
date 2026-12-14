@@ -350,21 +350,21 @@ export function designTokens(): Plugin {
 		configureServer(server) {
 			server.watcher.add(sources);
 			server.watcher.on("change", (path) => {
-				if (sources.includes(path)) writeTokens();
+				// A file caught half-saved is reported, and written from again on its next change.
+				if (sources.includes(path))
+					writeTokens().catch((error) =>
+						server.config.logger.error(`${path}: ${error.message}`),
+					);
 			});
 		},
 	};
 }
 
-/** The site's design: `designTokens()`, and the licences of the fonts it ships, under licenses/ in
- *  the built site. */
-export function design(): AstroIntegration {
+/** The licences of the fonts the site ships, under licenses/ in the built site. */
+export function licences(): AstroIntegration {
 	return {
-		name: "choco:design",
+		name: "choco:licences",
 		hooks: {
-			"astro:config:setup": ({ updateConfig }) => {
-				updateConfig({ vite: { plugins: [designTokens()] } });
-			},
 			"astro:build:done": ({ dir }) => {
 				const licences = new URL("licenses/", dir);
 				mkdirSync(licences, { recursive: true });

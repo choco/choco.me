@@ -1,12 +1,14 @@
 import solid from "@astrojs/solid-js";
 import { defineConfig } from "astro/config";
-import { design } from "./plugins/design.ts";
-import { notes } from "./plugins/notes.ts";
+import { licences } from "./plugins/design.ts";
+import { plugins } from "./plugins/index.ts";
 
 export default defineConfig({
 	site: "https://choco.me",
 	outDir: "../build/site",
-	integrations: [design(), solid()],
+	integrations: [licences(), solid()],
+	// The writing's code isn't highlighted: Shiki colours it with inline styles of its own, which
+	// the policy below would have to allow.
 	markdown: { syntaxHighlight: false },
 	security: {
 		// A page loads only its own files, frames and posts nothing, and no script writes HTML. Style
@@ -30,6 +32,6 @@ export default defineConfig({
 		},
 	},
 	vite: {
-		plugins: [notes()],
+		plugins: plugins(),
 	},
 });

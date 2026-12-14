@@ -9,8 +9,7 @@ import solid from "@solidjs/vite-plugin";
 import { build as rolldown } from "rolldown";
 import { dts } from "rolldown-plugin-dts";
 import { build } from "vite";
-import { designTokens } from "./plugins/design.ts";
-import { notes } from "./plugins/notes.ts";
+import { plugins } from "./plugins/index.ts";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
 const out = new URL("../build/design/", import.meta.url);
@@ -34,7 +33,7 @@ await build({
 	configFile: false,
 	publicDir: false,
 	logLevel: "warn",
-	plugins: [solid(), designTokens(), notes()],
+	plugins: [solid(), ...plugins()],
 	define: { "process.env.NODE_ENV": JSON.stringify("production") },
 	build: {
 		// The site's, as Astro builds it, so the bundle's CSS and JavaScript are the site's.

@@ -18,6 +18,7 @@ interface Letter {
 const BOUNCE = 70;
 // How far the first and last letters' boxes reach past their ink.
 const MARGIN = 0.3;
+const SOURCE = fileURLToPath(new URL("../src/data/notes.ts", import.meta.url));
 const OUTPUT = fileURLToPath(
 	new URL("../src/data/note-letters.json", import.meta.url),
 );
@@ -73,7 +74,7 @@ function letters(
 }
 
 // The letters, and the face they were read from as a CSS font shorthand.
-async function read(): Promise<{
+async function read(notes: Record<string, readonly string[]>): Promise<{
 	font: string;
 	lines: Record<string, Letter[]>;
 }> {
@@ -89,7 +90,7 @@ async function read(): Promise<{
 	const lifted = new Font(shantell);
 	lifted.setVariations([new Variation("BNCE", BOUNCE)]);
 	const lines = Object.fromEntries(
-		Object.values(NOTES)
+		Object.values(notes)
 			.flat()
 			.map((line) => [line, letters(font, lifted, shantell.upem, line)]),
 	);
@@ -98,12 +99,22 @@ async function read(): Promise<{
 
 /** src/data/note-letters.json: each line of the notes in src/data/notes.ts, as its letters,
  *  shaped by HarfBuzz from Shantell Sans as the browser shapes them, so a note can bounce letter by
- *  letter; and the face they fit, which a note waits for. Written before Vite reads anything. */
+ *  letter; and the face they fit, which a note waits for. Written before Vite reads anything, and
+ *  again when the notes change while serving. */
 export function notes(): Plugin {
+	const save = async (notes: Record<string, readonly string[]>) =>
+		write(OUTPUT, `${JSON.stringify(await read(notes), null, "\t")}\n`);
 	return {
 		name: "choco:notes",
-		async config() {
-			write(OUTPUT, `${JSON.stringify(await read(), null, "\t")}\n`);
+		config: () => save(NOTES),
+		// Before the page reloads for the change, so it renders with the new lines' letters.
+		async handleHotUpdate({ file, server }) {
+			if (file !== SOURCE) return;
+			try {
+				await save((await server.ssrLoadModule(SOURCE)).NOTES);
+			} catch (error) {
+				server.config.logger.error(`${file}: ${(error as Error).message}`);
+			}
 		},
 	};
 }
