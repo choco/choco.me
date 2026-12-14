@@ -1,11 +1,3 @@
-declare module "@solidjs/web" {
-	namespace JSX {
-		interface IntrinsicElements {
-			"choco-near-end": HTMLAttributes<HTMLElement>;
-		}
-	}
-}
-
 /** `<choco-near-end>`, the page's lower half: marks the root `data-near-end` while the viewport's
  *  middle line is in it, that is while the page is scrolled nearer its end than its top, so
  *  scrolling past the end shows the cocoa (main.css). A page too short to scroll stays unmarked. */
@@ -29,5 +21,3 @@ export class NearEnd extends HTMLElement {
 		this.#middle?.disconnect();
 	}
 }
-
-customElements.define("choco-near-end", NearEnd);

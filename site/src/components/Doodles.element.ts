@@ -1,11 +1,3 @@
-declare module "@solidjs/web" {
-	namespace JSX {
-		interface IntrinsicElements {
-			"choco-clearance": HTMLAttributes<HTMLElement>;
-		}
-	}
-}
-
 function obstacles(root: HTMLElement): DOMRect[] {
 	const boxes: DOMRect[] = [];
 	for (const element of root.querySelectorAll("[data-clear]"))
@@ -98,5 +90,3 @@ export class Clearance extends HTMLElement {
 			layer.dataset.ready = "";
 	}
 }
-
-customElements.define("choco-clearance", Clearance);

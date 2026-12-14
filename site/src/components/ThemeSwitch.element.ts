@@ -1,13 +1,5 @@
 import { type Choice, isChoice, THEME_KEY } from "../lib/theme";
 
-declare module "@solidjs/web" {
-	namespace JSX {
-		interface IntrinsicElements {
-			"choco-theme-switch": HTMLAttributes<HTMLElement>;
-		}
-	}
-}
-
 /** Points the browser's chrome at a choice. Each page has a theme-color for each appearance
  *  (src/layouts/Base.astro): a light or dark choice turns on that one and off the other, and the
  *  system's hands both back to their media queries. */
@@ -61,5 +53,3 @@ export class ThemeSwitch extends HTMLElement {
 		tintChrome(choice);
 	}
 }
-
-customElements.define("choco-theme-switch", ThemeSwitch);

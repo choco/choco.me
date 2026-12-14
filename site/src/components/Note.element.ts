@@ -1,11 +1,3 @@
-declare module "@solidjs/web" {
-	namespace JSX {
-		interface IntrinsicElements {
-			"choco-note": HTMLAttributes<HTMLElement>;
-		}
-	}
-}
-
 /** `<choco-note>` (`Note`): marks itself `data-loaded` once its `data-font`, the face its letters
  *  fit, has loaded, which sets them bouncing over the plain line (Note.module.css). */
 export class Note extends HTMLElement {
@@ -29,5 +21,3 @@ export class Note extends HTMLElement {
 		});
 	};
 }
-
-customElements.define("choco-note", Note);

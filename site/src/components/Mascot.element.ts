@@ -1,11 +1,3 @@
-declare module "@solidjs/web" {
-	namespace JSX {
-		interface IntrinsicElements {
-			"choco-mascot": HTMLAttributes<HTMLElement>;
-		}
-	}
-}
-
 /** `<choco-mascot>` (`Mascot`), the chocolate bar: its eyes, the `[data-eyes]` <svg> inside it,
  *  follow the pointer while it's on screen, unless the visitor asks for less motion. */
 export class Mascot extends HTMLElement {
@@ -43,5 +35,3 @@ export class Mascot extends HTMLElement {
 		});
 	};
 }
-
-customElements.define("choco-mascot", Mascot);
