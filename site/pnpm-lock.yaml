@@ -166,7 +166,6 @@ patchedDependencies:
   '@astrojs/solid-js-renderer@0.2.0': 75873a6f959f3500c8c64c68ef2f36ac8137fb2c7a1b42252f5b82e796db4528
   '@astrojs/solid-js@8.0.0': 811056b9b4bdf6918f4f37e18a9c0d6f0b8d52999a69f7b07dded33930195e77
   '@types/subset-font@2.3.0': 4f11e9c978b903104cf2bfa76777c35810576ed40874ae19f4554f676aa9e14d
-  astro@7.4.13: e0b07cd902ba0ae82946ca99b47a26374c2d3a1fa6e64ae929b2d18f78f63e91
 
 importers:
 
@@ -208,7 +207,7 @@ importers:
         version: 2.3.0(patch_hash=4f11e9c978b903104cf2bfa76777c35810576ed40874ae19f4554f676aa9e14d)
       astro:
         specifier: 7.4.13
-        version: 7.4.13(patch_hash=e0b07cd902ba0ae82946ca99b47a26374c2d3a1fa6e64ae929b2d18f78f63e91)(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.9.1)
+        version: 7.4.13(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.9.1)
       harfbuzzjs:
         specifier: 1.6.3
         version: 1.6.3
@@ -2802,7 +2801,7 @@ snapshots:
 
   aria-query@5.3.2: {}
 
-  astro@7.4.13(patch_hash=e0b07cd902ba0ae82946ca99b47a26374c2d3a1fa6e64ae929b2d18f78f63e91)(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.9.1):
+  astro@7.4.13(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.9.1):
     dependencies:
       '@astrojs/compiler-rs': 0.5.3
       '@astrojs/internal-helpers': 0.13.3
