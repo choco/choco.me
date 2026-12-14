@@ -23,3 +23,6 @@ patchedDependencies:
   # Brings subset-font's types, which stop at 2.3, up to the 2.9 the site runs: keepAllGlyphs,
   # with no text, and the other options added since.
   "@types/subset-font@2.3.0": patches/@types__subset-font@2.3.0.patch
+  # Builds the renderers' client entrypoints only when a page has an island, the only thing that
+  # loads one, so the site doesn't ship Solid's unused hydration runtime.
+  "astro@7.4.13": patches/astro@7.4.13.patch
