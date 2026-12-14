@@ -2,6 +2,7 @@
 import { App } from "../App";
 import { LINKS } from "../data/links";
 import Base from "../layouts/Base.astro";
+import { posts } from "../lib/posts";
 
 const url = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -32,5 +33,5 @@ const url = new URL(Astro.url.pathname, Astro.site);
 		{/* How Mastodon verifies the profile's link to choco.me. */}
 		<link rel="me" href={LINKS.mastodon} />
 	</Fragment>
-	<App />
+	<App posts={await posts()} />
 </Base>

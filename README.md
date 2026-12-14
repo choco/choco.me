@@ -23,8 +23,8 @@ pnpm check      # lints and checks formatting; pnpm format applies the fixes
 pnpm build      # writes build/site, as Pages serves it
 ```
 
-Writing goes in `site/src/data/posts.ts`; while it's empty, the home page shows the writing's
-empty state.
+Writing goes in `site/src/content/writing/`, a Markdown file a post; while there's none, the home
+page shows the writing's empty state.
 
 ## License
 

@@ -1,0 +1,120 @@
+.main {
+	position: relative;
+	padding-block: 128px 64px;
+}
+.head {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	margin-bottom: 40px;
+}
+.label {
+	color: var(--tint);
+	text-transform: uppercase;
+}
+.back {
+	margin-top: 48px;
+}
+
+/* The post's words, as the brand book sets an article: 18px paragraphs in ink-body, near 65
+   characters of Onest a line, in em so the stand-in drawn while Onest loads wraps at the same
+   width. */
+.body {
+	--weight: 400;
+	--leading: 1.7;
+	--tracking: normal;
+	max-width: 43.3em;
+	color: var(--ink-body);
+	font-size: 18px;
+	font-weight: var(--weight);
+	line-height: var(--leading);
+	letter-spacing: var(--tracking);
+	text-wrap: pretty;
+}
+/* At night, a step lighter and looser: light text on a dark ground reads heavier. */
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) .body {
+		--weight: 380;
+		--leading: 1.75;
+		--tracking: 0.01em;
+	}
+}
+:root[data-theme="dark"] .body {
+	--weight: 380;
+	--leading: 1.75;
+	--tracking: 0.01em;
+}
+
+.body > * + * {
+	margin-top: 1.2em;
+}
+.body h2,
+.body h3 {
+	margin-top: 2em;
+	color: var(--ink);
+	font-weight: 650;
+	line-height: 1.3;
+	letter-spacing: normal;
+	text-wrap: balance;
+}
+.body h2 {
+	font-size: 26px;
+}
+.body h3 {
+	font-size: 20px;
+}
+.body a {
+	text-decoration: underline;
+	text-decoration-color: var(--tint);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 3px;
+}
+.body ul,
+.body ol {
+	padding-left: 1.4em;
+}
+.body ul {
+	list-style: disc;
+}
+.body ol {
+	list-style: decimal;
+}
+.body li + li {
+	margin-top: 0.4em;
+}
+.body li::marker {
+	color: var(--tint);
+}
+.body blockquote {
+	padding-left: 1em;
+	border-left: 3px solid var(--tint);
+	color: var(--ink-muted);
+}
+.body hr {
+	border-top: 2px dashed var(--row-line);
+}
+.body code {
+	font-size: 0.9em;
+}
+.body :not(pre) > code {
+	padding: 0.1em 0.35em;
+	border-radius: var(--radius-sm);
+	background: var(--surface);
+}
+.body pre {
+	overflow-x: auto;
+	padding: var(--space-4);
+	border: 2px solid var(--line);
+	border-radius: var(--radius-md);
+	background: var(--surface);
+	line-height: 1.5;
+}
+.body img {
+	border-radius: var(--radius-md);
+}
+
+@media (max-width: 640px) {
+	.main {
+		padding-block: 72px 48px;
+	}
+}

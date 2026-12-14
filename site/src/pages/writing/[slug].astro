@@ -1,0 +1,30 @@
+---
+import { render } from "astro:content";
+import { Article } from "../../Article";
+import Base from "../../layouts/Base.astro";
+import { entries, post } from "../../lib/posts";
+
+export async function getStaticPaths() {
+	return (await entries()).map((entry) => ({
+		params: { slug: entry.id },
+		props: { entry },
+	}));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const url = new URL(Astro.url.pathname, Astro.site);
+---
+
+<Base title={`${entry.data.title} · Enrico Ghirardi`}>
+	<Fragment slot="head">
+		<meta name="description" content={entry.data.description} />
+		<link rel="canonical" href={url} />
+		<meta property="og:type" content="article" />
+		<meta property="og:url" content={url} />
+		<meta property="og:site_name" content="choco.me" />
+		<meta property="og:title" content={entry.data.title} />
+		<meta property="og:description" content={entry.data.description} />
+	</Fragment>
+	<Article post={post(entry)}><Content /></Article>
+</Base>

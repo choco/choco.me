@@ -1,5 +1,4 @@
 import { LINKS } from "../data/links";
-import { POSTS, type Post } from "../data/posts";
 import { type Flavour, flavour } from "../lib/flavour";
 import { Doodles, type Scatterable } from "./Doodles";
 import { RecipeCard } from "./RecipeCard";
@@ -27,10 +26,20 @@ const DOODLES: Scatterable[] = [
 	},
 ];
 
+export interface Post {
+	/** The post's page is /writing/<slug>/. */
+	slug: string;
+	title: string;
+	/** As shown, such as "Oct 2026". */
+	date: string;
+	minutes: number;
+	flavour: Flavour;
+}
+
 /** From the kitchen: the writing, newest first, or while there's none yet, a notebook page with
  *  the first recipe being written and blank recipe cards waiting on it. */
-export function Writing() {
-	const empty = POSTS.length === 0;
+export function Writing(props: { posts: Post[] }) {
+	const empty = props.posts.length === 0;
 	return (
 		<section
 			id="writing"
@@ -45,7 +54,7 @@ export function Writing() {
 						{empty ? "Things I'll write down" : "Things I wrote down"}
 					</h2>
 				</div>
-				{empty ? <Notebook /> : <List posts={POSTS} />}
+				{empty ? <Notebook /> : <List posts={props.posts} />}
 			</div>
 		</section>
 	);

@@ -1,5 +1,4 @@
 import { NOTES } from "../data/notes";
-import { POSTS } from "../data/posts";
 import { Box } from "./Box";
 import { Doodles, type Scatterable } from "./Doodles";
 import styles from "./Hero.module.css";
@@ -47,8 +46,8 @@ const DOODLES: Scatterable[] = [
 ];
 
 /** The hello: Enrico's introduction and links, beside the box of pralines with one left, the
- *  chocolate bar who ate the rest, and the recipe card that leads to the writing. */
-export function Hero() {
+ *  chocolate bar who ate the rest, and the recipe card that leads to the writing, `posts` of it. */
+export function Hero(props: { posts: number }) {
 	return (
 		<>
 			<section class={styles.hero}>
@@ -88,9 +87,9 @@ export function Hero() {
 							<span class={styles.tuckedBody}>
 								<span class={styles.tuckedTitle}>Writing</span>
 								<span class={styles.tuckedMeta}>
-									{POSTS.length === 0
+									{props.posts === 0
 										? "first one soon"
-										: `${POSTS.length} ${POSTS.length === 1 ? "recipe" : "recipes"} inside`}
+										: `${props.posts} ${props.posts === 1 ? "recipe" : "recipes"} inside`}
 								</span>
 							</span>
 						</RecipeCard>

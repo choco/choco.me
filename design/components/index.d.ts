@@ -1,39 +1,14 @@
 // The choco.me components' types, from the site's source (pnpm --dir site bundle).
-import h from "@solidjs/h";
 import { JSX, render } from "@solidjs/web";
+import h from "@solidjs/h";
+/** The custom elements that give the components their behaviour, by tag: each one's class is
+ *  beside the component that renders it. Every page defines them, and so does the design system's
+ *  bundle. */
+declare const ELEMENTS: Record<"choco-clearance" | "choco-mascot" | "choco-near-end" | "choco-note" | "choco-theme-switch", CustomElementConstructor>;
+type Tags = Record<keyof typeof ELEMENTS, JSX.HTMLAttributes<HTMLElement>>;
 declare module "@solidjs/web" {
   namespace JSX {
-    interface IntrinsicElements {
-      "choco-clearance": HTMLAttributes<HTMLElement>;
-    }
-  }
-}
-declare module "@solidjs/web" {
-  namespace JSX {
-    interface IntrinsicElements {
-      "choco-mascot": HTMLAttributes<HTMLElement>;
-    }
-  }
-}
-declare module "@solidjs/web" {
-  namespace JSX {
-    interface IntrinsicElements {
-      "choco-note": HTMLAttributes<HTMLElement>;
-    }
-  }
-}
-declare module "@solidjs/web" {
-  namespace JSX {
-    interface IntrinsicElements {
-      "choco-near-end": HTMLAttributes<HTMLElement>;
-    }
-  }
-}
-declare module "@solidjs/web" {
-  namespace JSX {
-    interface IntrinsicElements {
-      "choco-theme-switch": HTMLAttributes<HTMLElement>;
-    }
+    interface IntrinsicElements extends Tags {}
   }
 }
 /** The box of pralines with one left: Nightcap, glowing in its cup and flying its flag, links to
@@ -48,7 +23,8 @@ type ButtonProps = {
 /** The design system's button, as a link: `primary` in chocolate, `secondary` on the surface with
  *  a strong edge, or `flavour` in the `--flavour` it's set to, lemon by default. */
 export declare function Button(props: ButtonProps): JSX.Element;
-type Flavour = "strawberry" | "apricot" | "lemon" | "pistachio" | "blueberry" | "lavender";
+declare const FLAVOURS: readonly ["strawberry", "apricot", "lemon", "pistachio", "blueberry", "lavender"];
+type Flavour = (typeof FLAVOURS)[number];
 type SvgProps = JSX.SvgSVGAttributes<SVGSVGElement>;
 /** The design system's line doodles, on their 32 grid, drawn in `currentColor`. */
 declare const DOODLES: {
@@ -149,6 +125,7 @@ export declare function Section(props: SectionProps): JSX.Element;
 /** Where Enrico is elsewhere: a round link for each, on its own flavour. */
 export declare function Socials(): JSX.Element;
 interface Post {
+  /** The post's page is /writing/<slug>/. */
   slug: string;
   title: string;
   /** As shown, such as "Oct 2026". */
