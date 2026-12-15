@@ -29,19 +29,27 @@ export class Clearance extends HTMLElement {
 	#width = 0;
 
 	connectedCallback() {
-		this.#width = window.innerWidth;
-		this.#schedule();
-		// Each time faces finish loading, not document.fonts.ready, which the page's script can
-		// find settled before the stylesheet has asked for any.
-		document.fonts.addEventListener("loadingdone", this.#schedule);
-		window.addEventListener("resize", this.#resized);
+		// A check reads each spot's reach from the stylesheet, which the page's script can run
+		// ahead of.
+		if (document.readyState === "complete") this.#start();
+		else window.addEventListener("load", this.#start, { once: true });
 	}
 
 	disconnectedCallback() {
+		window.removeEventListener("load", this.#start);
 		cancelAnimationFrame(this.#frame);
 		document.fonts.removeEventListener("loadingdone", this.#schedule);
 		window.removeEventListener("resize", this.#resized);
 	}
+
+	#start = () => {
+		this.#width = window.innerWidth;
+		this.#schedule();
+		// Each time faces finish loading, not once at document.fonts.ready: a face can arrive after
+		// the page has loaded, as a note's does when the note asks for it.
+		document.fonts.addEventListener("loadingdone", this.#schedule);
+		window.addEventListener("resize", this.#resized);
+	};
 
 	#schedule = () => {
 		cancelAnimationFrame(this.#frame);

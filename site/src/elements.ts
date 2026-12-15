@@ -15,6 +15,9 @@ function define<Tag extends string>(
 /** The custom elements that give the components their behaviour, by tag: each one's class is
  *  beside the component that renders it. Every page defines them, and so does the design system's
  *  bundle. */
+// Defined as this module runs, before anything renders: WebKit never upgrades an element Solid
+// imports from a template before the page's registry has been used. The stylesheets can still be
+// loading, so an element that reads them waits for the page to load (see Note and Clearance).
 const ELEMENTS = define({
 	"choco-clearance": Clearance,
 	"choco-mascot": Mascot,
