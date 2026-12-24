@@ -182,6 +182,19 @@ const fontFaces = (fonts: Font[], dir: string) =>
 			`@font-face{font-family:"${font.family}";src:url("${dir}${font.file}") format("woff2");font-weight:${font.weight};font-style:${font.style ?? "normal"};font-display:swap}`,
 	);
 
+type Axes = Record<string, number | { min: number; max: number }>;
+
+/** A font with its axes set or narrowed, keeping every glyph, as an sfnt. */
+export function instance(font: Buffer, variationAxes: Axes): Promise<Buffer> {
+	// In a variable, since subset-font's types lack keepAllGlyphs and a literal may not add to them.
+	const options = {
+		targetFormat: "sfnt" as const,
+		keepAllGlyphs: true,
+		variationAxes,
+	};
+	return subsetFont(font, "", options);
+}
+
 /** Stand-ins for a face while it loads: local fonts sized and spaced to the face's metrics, at the
  *  axes its family is set at, so the swap to it moves nothing. Their @font-face rules, and the
  *  face's stack with them after it. */
@@ -196,11 +209,7 @@ async function standIns(
 		const wght = MATCHED_AT[font.family];
 		if (wght === undefined)
 			throw new Error(`no weight to size ${font.family}'s stand-ins at`);
-		source = await subsetFont(source, null, {
-			targetFormat: "sfnt",
-			keepAllGlyphs: true,
-			variationAxes: { ...axes, wght },
-		});
+		source = await instance(source, { ...axes, wght });
 	}
 	const metrics = await fromBuffer(source);
 	const locals =

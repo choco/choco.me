@@ -1,10 +1,9 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { Blob, Face, Font, Buffer as Run, shape, Variation } from "harfbuzzjs";
-import subsetFont from "subset-font";
 import type { Plugin } from "vite";
 import { NOTES } from "../src/data/notes.ts";
-import { styleFace, write } from "./design.ts";
+import { instance, styleFace, write } from "./design.ts";
 
 /** One letter of a note's line, in em: its box's edges along the line, halfway to its neighbours'
  *  ink, and how far it moves at the top of the bounce. */
@@ -80,10 +79,9 @@ async function read(notes: Record<string, readonly string[]>): Promise<{
 }> {
 	const { family, file, axes } = styleFace("note");
 	// The face as a note sets it, but keeping the bounce axis, to read how far each glyph moves.
-	const sfnt = await subsetFont(readFileSync(file), null, {
-		targetFormat: "sfnt",
-		keepAllGlyphs: true,
-		variationAxes: { ...axes, BNCE: { min: 0, max: BOUNCE } },
+	const sfnt = await instance(readFileSync(file), {
+		...axes,
+		BNCE: { min: 0, max: BOUNCE },
 	});
 	const shantell = new Face(new Blob(sfnt));
 	const font = new Font(shantell);
