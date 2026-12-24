@@ -181,10 +181,6 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
-patchedDependencies:
-  '@astrojs/solid-js-renderer@0.2.0': 75873a6f959f3500c8c64c68ef2f36ac8137fb2c7a1b42252f5b82e796db4528
-  '@astrojs/solid-js@8.0.0': 811056b9b4bdf6918f4f37e18a9c0d6f0b8d52999a69f7b07dded33930195e77
-
 importers:
 
   .:
@@ -198,7 +194,7 @@ importers:
     devDependencies:
       '@astrojs/solid-js':
         specifier: 8.0.0
-        version: 8.0.0(patch_hash=811056b9b4bdf6918f4f37e18a9c0d6f0b8d52999a69f7b07dded33930195e77)(@solidjs/web@2.0.4(solid-js@2.0.4))(@types/node@24.19.2)(solid-js@2.0.4)(yaml@2.9.1)
+        version: 8.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(@types/node@24.19.2)(solid-js@2.0.4)(yaml@2.9.1)
       '@biomejs/biome':
         specifier: 2.5.15
         version: 2.5.15
@@ -341,8 +337,11 @@ packages:
   '@astrojs/runtime@0.1.3':
     resolution: {integrity: sha512-fbWItJuF8vFFFqTe3Dko7NoEFVm9ixl3w69/Dgp0yZ8TMIsW487/H/RLXEtcD4EEt9C0oNYPRnQoxDHYSpZu0g==}
 
-  '@astrojs/solid-js-renderer@0.2.0':
-    resolution: {integrity: sha512-Rr/reYVIHnwjAnmGyebK++FX3baLRL7ouugio2VKc4qrDP/ZDO0wgKe2ymkSaSm5Q8hzQn07rEp0sgDetKLT1A==}
+  '@astrojs/runtime@0.1.4':
+    resolution: {integrity: sha512-4ZeG5sIkDbEOss5b++TBTv1nm8Fo6Pal1UWJkyuPQdWrzCdBy0N6A2Am8dGJDXNw0fuGlTWRbdY8N7D99r5Dvw==}
+
+  '@astrojs/solid-js-renderer@0.2.2':
+    resolution: {integrity: sha512-2m9RLXlSuxoDATTqV3RFotEepUcGCPRtsNX2h/Dw/6AMUbOs7JTwJJMsQucqBn7GfTfIeJIQPzrANX087JPDOg==}
     peerDependencies:
       '@solidjs/web': ^2.0.0
       solid-js: ^2.0.0
@@ -2148,19 +2147,24 @@ snapshots:
       '@oslojs/encoding': 1.1.0
       clsx: 2.1.1
 
-  '@astrojs/solid-js-renderer@0.2.0(patch_hash=75873a6f959f3500c8c64c68ef2f36ac8137fb2c7a1b42252f5b82e796db4528)(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)(vite@8.4.0(@types/node@24.19.2)(yaml@2.9.1))':
+  '@astrojs/runtime@0.1.4':
     dependencies:
-      '@astrojs/runtime': 0.1.3
+      '@oslojs/encoding': 1.1.0
+      clsx: 2.1.1
+
+  '@astrojs/solid-js-renderer@0.2.2(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)(vite@8.4.0(@types/node@24.19.2)(yaml@2.9.1))':
+    dependencies:
+      '@astrojs/runtime': 0.1.4
       '@solidjs/web': 2.0.4(solid-js@2.0.4)
       solid-js: 2.0.4
       vitefu: 1.1.4(vite@8.4.0(@types/node@24.19.2)(yaml@2.9.1))
     transitivePeerDependencies:
       - vite
 
-  '@astrojs/solid-js@8.0.0(patch_hash=811056b9b4bdf6918f4f37e18a9c0d6f0b8d52999a69f7b07dded33930195e77)(@solidjs/web@2.0.4(solid-js@2.0.4))(@types/node@24.19.2)(solid-js@2.0.4)(yaml@2.9.1)':
+  '@astrojs/solid-js@8.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(@types/node@24.19.2)(solid-js@2.0.4)(yaml@2.9.1)':
     dependencies:
       '@astrojs/internal-helpers': 0.13.3
-      '@astrojs/solid-js-renderer': 0.2.0(patch_hash=75873a6f959f3500c8c64c68ef2f36ac8137fb2c7a1b42252f5b82e796db4528)(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)(vite@8.4.0(@types/node@24.19.2)(yaml@2.9.1))
+      '@astrojs/solid-js-renderer': 0.2.2(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)(vite@8.4.0(@types/node@24.19.2)(yaml@2.9.1))
       '@solidjs/vite-plugin': 3.0.1(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)(vite@8.4.0(@types/node@24.19.2)(yaml@2.9.1))
       '@solidjs/web': 2.0.4(solid-js@2.0.4)
       solid-js: 2.0.4

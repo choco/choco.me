@@ -1,15 +1,9 @@
 # Only versions published at least two weeks ago, transitive ones included.
 minimumReleaseAge: 20160
-# Fixes for bugs in dependencies, each until a release carries it; pnpm fails the install once the
-# version it patches is gone, so the patch is looked at again with every upgrade.
-patchedDependencies:
-  # Renders a component without a client directive inside NoHydration, so its HTML carries no
-  # hydration keys; and gives Solid a bare copy of a prerendered page's request, so the render
-  # doesn't warn about reading its headers (withastro/astro#18996, fixed after 0.2.1).
-  "@astrojs/solid-js-renderer@0.2.0": patches/@astrojs__solid-js-renderer@0.2.0.patch
-  # Deletes the .vite/manifest.json the client build writes for the render, which Astro leaves in
-  # the site since it removes only the manifests it asked for.
-  "@astrojs/solid-js@8.0.0": patches/@astrojs__solid-js@8.0.0.patch
+# Stops the build warning about a prerendered page's headers; passes the age above on 2026-12-29 at
+# 18:51 UTC, and this entry goes then.
+minimumReleaseAgeExclude:
+  - "@astrojs/solid-js-renderer@0.2.2"
 permissions:
   "@solidjs/web":
     skills: false
