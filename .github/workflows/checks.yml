@@ -5,7 +5,8 @@ name: checks
 on:
   push:
     branches-ignore: [master]
-    paths-ignore: ["**.md"]
+    # A post is Markdown too, so only the docs are left out.
+    paths-ignore: ["*.md", "design/**/*.md", "site/vendor/**/*.md"]
   workflow_call:
     inputs:
       deploy:
