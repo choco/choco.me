@@ -158,6 +158,12 @@ function themeRules(
 	];
 }
 
+// In rem, so text follows the size the visitor's browser is set to; the tokens' px are at 16px.
+const rem = (size: string) => {
+	if (!/^[\d.]+px$/.test(size)) throw new Error(`${size} isn't a size in px`);
+	return `${Number.parseFloat(size) / 16}rem`;
+};
+
 /** The type styles as classes within `scope`, in the components layer so a component's own module
  *  sets over them. Each sets its tracking, normal if it has none, so a product's style replaces
  *  choco.me's of the same name whole. */
@@ -166,7 +172,7 @@ const typeClasses = (tokens: Tokens, scope: string) =>
 		.flatMap(({ family, styles }) =>
 			styles.map(
 				(style) =>
-					`${scope}.${style.name}{font:${style.fontWeight} ${style.fontSize}/${style.lineHeight} var(--family-${family});letter-spacing:${style.letterSpacing ?? "normal"}}`,
+					`${scope}.${style.name}{font:${style.fontWeight} ${rem(style.fontSize)}/${style.lineHeight} var(--family-${family});letter-spacing:${style.letterSpacing ?? "normal"}}`,
 			),
 		)
 		.join("")}}`;

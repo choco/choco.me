@@ -45,7 +45,7 @@
 	}
 }
 
-@media (max-width: 640px) {
+@media (max-width: 40em) {
 	.phone {
 		display: block;
 	}

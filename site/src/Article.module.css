@@ -25,7 +25,7 @@
 	--tracking: normal;
 	max-width: 43.3em;
 	color: var(--ink-body);
-	font-size: 18px;
+	font-size: 1.125rem;
 	font-weight: var(--weight);
 	line-height: var(--leading);
 	letter-spacing: var(--tracking);
@@ -61,20 +61,20 @@
 	text-wrap: balance;
 }
 .body :is(h1, h2) {
-	font-size: 26px;
+	font-size: 1.625rem;
 }
 .body h3 {
-	font-size: 20px;
+	font-size: 1.25rem;
 }
 .body h4 {
-	font-size: 18px;
+	font-size: 1.125rem;
 }
 .body h5 {
-	font-size: 16px;
+	font-size: 1rem;
 }
 .body h6 {
 	color: var(--ink-muted);
-	font-size: 14px;
+	font-size: 0.875rem;
 }
 .body a {
 	text-decoration: underline;
@@ -144,7 +144,7 @@
 	display: block;
 	overflow-x: auto;
 	border-collapse: collapse;
-	font-size: 16px;
+	font-size: 1rem;
 	line-height: 1.5;
 	overflow-wrap: normal;
 }
@@ -166,7 +166,7 @@
 	margin-top: 3em;
 	padding-top: 1.5em;
 	border-top: 2px dashed var(--row-line);
-	font-size: 16px;
+	font-size: 1rem;
 }
 .body :global(.sr-only) {
 	position: absolute;
@@ -177,7 +177,7 @@
 	white-space: nowrap;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 40em) {
 	.main {
 		padding-block: 72px 48px;
 	}

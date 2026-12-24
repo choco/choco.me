@@ -69,7 +69,8 @@
 	z-index: 1;
 }
 
-/* The recipe card tucked under the box, peeking out towards the writing. */
+/* The recipe card tucked under the box, peeking out towards the writing. Its lettering is part of
+   the drawing. */
 .tucked {
 	position: absolute;
 	left: -34px;
@@ -122,7 +123,7 @@
 /* Side by side, narrower than this, the hello would crowd the box and the card and bar peeking
    out of it would reach the screen's edges, so the two stack, with the box centred under the
    hello. */
-@media (max-width: 1023px) {
+@media (max-width: 63.9375em) {
 	.text {
 		flex-basis: 100%;
 	}
@@ -131,12 +132,12 @@
 	}
 }
 /* Stacked, the box sits low in the hello, so the notes under it need the room. */
-@media (min-width: 641px) and (max-width: 1023px) {
+@media (min-width: 40.0625em) and (max-width: 63.9375em) {
 	.hero {
 		padding-bottom: 184px;
 	}
 }
-@media (max-width: 640px) {
+@media (max-width: 40em) {
 	.hero {
 		padding-block: 56px 144px;
 	}

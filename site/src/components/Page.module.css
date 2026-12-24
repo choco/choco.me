@@ -22,7 +22,7 @@
 	pointer-events: none;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 40em) {
 	.footer {
 		margin-top: 0;
 	}

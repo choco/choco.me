@@ -56,7 +56,7 @@
 }
 /* From Nightcap's own breakpoint, the text and the scene share a row, narrowing together while
    it's short of room for both; below it, the scene goes under the text. */
-@media (min-width: 768px) {
+@media (min-width: 48em) {
 	.inner {
 		flex-wrap: nowrap;
 	}
@@ -82,7 +82,7 @@
 	overflow: hidden;
 	border: 1px solid transparent;
 	border-radius: var(--radius-pill);
-	font: 600 17px / 1 var(--family-text);
+	font: 600 1.0625rem / 1 var(--family-text);
 	text-decoration: none;
 	cursor: pointer;
 	transition: transform 420ms cubic-bezier(0.2, 1.6, 0.4, 1);
@@ -132,7 +132,7 @@
 	color: var(--ink);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 40em) {
 	.actions {
 		flex-direction: column;
 		align-items: stretch;

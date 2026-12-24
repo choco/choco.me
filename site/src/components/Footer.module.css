@@ -75,7 +75,7 @@
 }
 .sign {
 	color: var(--milk);
-	font: 850 clamp(30px, 4vw, 44px) / 1.05 var(--family-display);
+	font: 850 clamp(1.875rem, 4vw, 2.75rem) / 1.05 var(--family-display);
 	text-wrap: balance;
 }
 .copy {
@@ -134,13 +134,13 @@
 .cowboy {
 	margin-top: -24px;
 	color: var(--lavender);
-	font: 500 15px / 1.2 var(--family-note);
+	font: 500 0.9375rem / 1.2 var(--family-note);
 	text-align: center;
 	opacity: 0.8;
 }
 
 /* On phones the footer is one centred column; the marshmallows are the break before the meta row. */
-@media (max-width: 640px) {
+@media (max-width: 40em) {
 	.footer {
 		contain-intrinsic-height: auto 808px;
 	}

@@ -42,7 +42,7 @@
 .date,
 .read {
 	color: var(--ink-muted);
-	font: 500 14px / 1.3 var(--family-text);
+	font: 500 0.875rem / 1.3 var(--family-text);
 }
 
 /* The empty notebook: the list's rows, the first being written, and blank recipe cards resting
@@ -70,14 +70,14 @@
 	font-weight: 500;
 }
 .soon {
-	font-size: 18px;
+	font-size: 1.125rem;
 	line-height: 1.3;
 }
 .handLine {
 	display: flex;
 	align-items: flex-end;
 	gap: 2px;
-	font-size: 22px;
+	font-size: 1.375rem;
 	line-height: 1.2;
 }
 /* The pencil scribbles now and then, its tip at the end of the words. */
@@ -112,7 +112,7 @@
 	margin-top: 24px;
 	padding-inline: 4px;
 	color: var(--ink-muted);
-	font: 400 17px / 1.5 var(--family-text);
+	font: 400 1.0625rem / 1.5 var(--family-text);
 }
 .follow a {
 	color: var(--ink);
@@ -200,7 +200,7 @@
 	transform: translate(80px, -16px) rotate(14deg);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 40em) {
 	.section {
 		padding-top: var(--space-20);
 	}
@@ -224,7 +224,7 @@
 		display: none;
 	}
 	.handLine {
-		font-size: 19px;
+		font-size: 1.1875rem;
 	}
 	.pencil {
 		width: 54px;
@@ -232,7 +232,7 @@
 }
 /* Narrower, the cards would cover the words being written, so they sit smaller on the two blank
    rows under them. */
-@media (max-width: 899px) {
+@media (max-width: 56.1875em) {
 	.stack {
 		top: 58px;
 		right: -6px;

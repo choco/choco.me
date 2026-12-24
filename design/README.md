@@ -42,11 +42,12 @@ Write the way Enrico would answer a friend who asked "so, what do you do?".
 - Set display type in Gluten (`display-xl`, `display-l`, `display-m`) at weight 800 to 900: a chewy, rounded face that reads like piped chocolate. Use one `display-xl` per page, for the hello, and Gluten for the footer's line. Never set it in capitals, below 32px or on more than two lines.
 - Set everything else in Onest: `lead` under a headline, `body` for running text near 65 characters a line, `title` for a card's name, `small` for captions and the footer's row, `label` in capitals for eyebrows. An article's paragraphs are 18px with 1.7 line height; at night they drop to weight 380 with 0.01em tracking and 1.75 line height, since light text on a dark ground reads heavier.
 - Set handwritten asides in Shantell Sans (`note`, `note-s`), each pointing at its subject with the curly arrow (`Note`). Its file holds one weight, fully informal. Use four notes on a page at most, and never a paragraph. Don't stack two handwritten lines close together: anything set near a note is in Gluten or Onest.
+- Sizes are in px at a browser's default text size of 16px. Text on a page is set in rem, so it follows the visitor's setting; lettering inside a drawing is part of the drawing, and stays in px.
 - Inside a product's section, use that product's type.
 
 ## Space and shape
 
-- Set content in the `column` (864px, Nightcap's), with side gutters, `gutter`, from `space-4` on phones to `space-12` on wide screens. Section backgrounds run full-bleed around it.
+- Set content in the `column` (54rem, 864px at the default text size, as Nightcap's is), with side gutters, `gutter`, from `space-4` on phones to `space-12` on wide screens. Section backgrounds run full-bleed around it.
 - Spend white space generously. Sections sit `space-32` apart on wide screens and `space-20` on phones, and a headline gets `space-12` before what it introduces.
 - Use `radius-sm` for chips and small tiles, `radius-md` for cups, `radius-lg` for the box, and `radius-pill` for buttons, social icons and sprinkles.
 - Things that sit in the box cast `shadow-sit`; nothing else casts a shadow, apart from what a product section brings with it.

@@ -28,7 +28,7 @@
 	outline-offset: 3px;
 }
 
-@media (max-width: 360px) {
+@media (max-width: 22.5em) {
 	.socials {
 		gap: 10px;
 	}

@@ -256,7 +256,7 @@
 }
 
 /* The app's menus go on phones, and wherever the bar is too narrow for them beside the clock. */
-@media (max-width: 640px) {
+@media (max-width: 40em) {
 	.menus {
 		display: none;
 	}

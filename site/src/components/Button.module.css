@@ -7,7 +7,7 @@
 	padding: 0 var(--space-6);
 	border: 2px solid transparent;
 	border-radius: var(--radius-pill);
-	font: 600 16px / 1 var(--family-text);
+	font: 600 1rem / 1 var(--family-text);
 	text-decoration: none;
 	transition: transform var(--dur-pop) var(--ease-pop);
 }

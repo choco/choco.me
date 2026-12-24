@@ -113,22 +113,23 @@
 	}
 
 	/* The type styles are the design system's (tokens.css, nightcap.css). Headlines balance their
-	   lines, and Gluten never goes below 40px on phones. */
+	   lines, and Gluten never goes below 40px on phones. The hello, whose first line doesn't break,
+	   stops growing where that line would leave the narrowest screen. */
 	.display-xl,
 	.display-l {
 		text-wrap: balance;
 	}
-	@media (max-width: 640px) {
+	@media (max-width: 40em) {
 		.display-xl {
-			font-size: 58px;
+			font-size: min(3.625rem, 18.2vw);
 		}
 		.display-l {
-			font-size: 40px;
+			font-size: 2.5rem;
 		}
 	}
 	/* Nightcap's title comes down from 64px with the screen, to 40px on phones, as Nightcap's site
 	   sets it. */
 	.nightcap-scope .display-l {
-		font-size: clamp(40px, 7vw, 64px);
+		font-size: clamp(2.5rem, 7vw, 4rem);
 	}
 }

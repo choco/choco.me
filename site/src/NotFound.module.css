@@ -19,7 +19,7 @@
 	margin-top: 8px;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 40em) {
 	.main {
 		padding-block: 72px 48px;
 	}
