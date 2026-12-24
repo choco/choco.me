@@ -115,7 +115,8 @@ const colorScheme = [
 	":root{color-scheme:light}",
 	"@media screen{",
 	":root{color-scheme:light dark}",
-	':root[data-theme="light"]{color-scheme:light}',
+	// Safari's Adaptive Dark Mode darkens a page that's merely light while the system is dark.
+	':root[data-theme="light"]{color-scheme:only light}',
 	':root[data-theme="dark"]{color-scheme:dark}',
 	"}",
 ];
