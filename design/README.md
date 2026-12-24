@@ -41,7 +41,7 @@ Write the way Enrico would answer a friend who asked "so, what do you do?".
 
 - Set display type in Gluten (`display-xl`, `display-l`, `display-m`) at weight 800 to 900: a chewy, rounded face that reads like piped chocolate. Use one `display-xl` per page, for the hello, and Gluten for the footer's line. Never set it in capitals, below 32px or on more than two lines.
 - Set everything else in Onest: `lead` under a headline, `body` for running text near 65 characters a line, `title` for a card's name, `small` for captions and the footer's row, `label` in capitals for eyebrows. An article's paragraphs are 18px with 1.7 line height; at night they drop to weight 380 with 0.01em tracking and 1.75 line height, since light text on a dark ground reads heavier.
-- Set handwritten asides in Shantell Sans (`note`, `note-s`), each pointing at its subject with the curly arrow (`Note`). Its file holds one weight, fully informal. Use four notes on a page at most, and never a paragraph. Don't stack two handwritten lines close together: anything set near a note is in Gluten or Onest.
+- Set handwritten asides in Shantell Sans (`note`, `note-s`), each pointing at its subject with the curly arrow (`Note`). Keep them fully informal (`"INFM" 100`). Use four notes on a page at most, and never a paragraph. Don't stack two handwritten lines close together: anything set near a note is in Gluten or Onest.
 - Sizes are in px at a browser's default text size of 16px. Text on a page is set in rem, so it follows the visitor's setting; lettering inside a drawing is part of the drawing, and stays in px.
 - Inside a product's section, use that product's type.
 
@@ -84,9 +84,6 @@ Write the way Enrico would answer a friend who asked "so, what do you do?".
 ## On a page
 
 - `licenses/` holds the licence of everything here drawn or set by others: the three faces (SIL Open Font License) and Bootstrap Icons (MIT). Ship them with whatever uses the faces or the marks; the site puts them under `licenses/`.
-- `fonts/` holds the three faces, from Google Fonts' `latin` files. Gluten and Shantell Sans are cut to the axes set here, with every glyph and layout feature kept; a style that needs another weight needs a new cut from Google's file. Each is cut with fonttools' `fonttools varLib.instancer --no-recalc-timestamp <Google's file> <axes> -o <file>`:
-  - `Gluten-Variable.woff2`: `wght=800:900 slnt=0`.
-  - `ShantellSans-Variable.woff2`: `wght=500 INFM=100 SPAC=0 BNCE=0:70`. The site reads how far each letter of a note bounces from `BNCE`.
 - `tokens.json` holds every value. The site turns it into CSS variables (`site/plugins/design.ts` writes `site/src/styles/tokens.css`, with the three faces from `fonts/`): change a value in `tokens.json`, never in generated CSS.
 - The components are the site's: `components/bundle.js` is its Solid components, with the custom elements that give them their behaviour and the Solid they run on, `components/bundle.css` its stylesheet, and `components/index.d.ts` their types, all built by `pnpm --dir site bundle`. Change a component in `site/src/components/` and build again, never in the bundle. Each `preview.html` mounts them with the bundle's `render` and `h`; the praline, which the site doesn't set, is drawn in its preview by hand, with its own styles.
 - On a page of your own, load `components/bundle.css`, then `components/bundle.js`, which needs no other library, and mount a component with the bundle's own `render` and `h`: `Choco.render(Choco.h(Choco.Button, { variant: "primary", href: "/" }, "Back to the box"), element)`. They are Solid components, not React ones: they can't go inside a React tree or be written as React JSX, and an element `h` returns is a DOM node, so placing it a second time moves it.

@@ -10,6 +10,8 @@ export interface Tokens {
 	duration?: { tokens: Token[] };
 	type: {
 		families: Record<string, string>;
+		/** Axis values a family is set at, beyond its weight, by family. */
+		variations?: Record<string, Record<string, number>>;
 		fonts: Font[];
 		groups: { family: string; styles: TypeStyle[] }[];
 	};
