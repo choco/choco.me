@@ -1,32 +1,21 @@
-import { type Choice, isChoice, THEME_KEY } from "../lib/theme";
-
-/** Points the browser's chrome at a choice. Each page has a theme-color for each appearance
- *  (src/layouts/Base.astro): a light or dark choice turns on that one and off the other, and the
- *  system's hands both back to their media queries. */
-function tintChrome(choice: Choice) {
-	for (const meta of document.querySelectorAll<HTMLMetaElement>(
-		'meta[name="theme-color"]',
-	)) {
-		const scheme = meta.dataset.scheme;
-		meta.media =
-			choice === "system"
-				? `(prefers-color-scheme: ${scheme})`
-				: choice === scheme
-					? "all"
-					: "not all";
-	}
-}
+import { THEME_KEY } from "../lib/theme";
 
 /** `<choco-theme-switch>` (`ThemeSwitch`): its buttons, each with the choice it makes as
- *  `data-choice`, show the page's appearance choice and make it. */
+ *  `data-choice`, make the page's appearance choice and show it, whoever made it: the root's
+ *  `data-theme`, or the system's without one. */
 export class ThemeSwitch extends HTMLElement {
+	#theme = new MutationObserver(() => this.#show());
+
 	connectedCallback() {
-		const saved = document.documentElement.dataset.theme;
-		if (saved === "light" || saved === "dark") this.#show(saved);
+		this.#show();
+		this.#theme.observe(document.documentElement, {
+			attributeFilter: ["data-theme"],
+		});
 		this.addEventListener("click", this.#clicked);
 	}
 
 	disconnectedCallback() {
+		this.#theme.disconnect();
 		this.removeEventListener("click", this.#clicked);
 	}
 
@@ -35,21 +24,22 @@ export class ThemeSwitch extends HTMLElement {
 		const choice =
 			event.target.closest<HTMLElement>("[data-choice]")?.dataset.choice;
 		if (choice === undefined) return;
-		if (!isChoice(choice)) throw new Error(`"${choice}" isn't a choice`);
-		if (choice === "system") delete document.documentElement.dataset.theme;
-		else document.documentElement.dataset.theme = choice;
-		this.#show(choice);
-		// Last, so storage refused (blocked site data) still leaves the choice for this visit.
-		if (choice === "system") localStorage.removeItem(THEME_KEY);
-		else localStorage.setItem(THEME_KEY, choice);
+		// Saved last, so storage refused (blocked site data) still leaves the choice for this visit.
+		if (choice === "system") {
+			delete document.documentElement.dataset.theme;
+			localStorage.removeItem(THEME_KEY);
+		} else {
+			document.documentElement.dataset.theme = choice;
+			localStorage.setItem(THEME_KEY, choice);
+		}
 	};
 
-	#show(choice: Choice) {
+	#show() {
+		const choice = document.documentElement.dataset.theme ?? "system";
 		for (const button of this.querySelectorAll<HTMLElement>("[data-choice]"))
 			button.setAttribute(
 				"aria-pressed",
 				String(button.dataset.choice === choice),
 			);
-		tintChrome(choice);
 	}
 }

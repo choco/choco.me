@@ -1,9 +1,9 @@
 ---
 import Base from "../layouts/Base.astro";
+import { PAGES } from "../lib/head";
 import { NotFound } from "../NotFound";
 ---
 
-<Base title="Not in the box · Enrico Ghirardi">
-	<meta slot="head" name="robots" content="noindex" />
+<Base head={PAGES.notFound}>
 	<NotFound />
 </Base>

@@ -28,7 +28,7 @@ const CHOICES: { choice: Choice; label: string; icon: () => JSX.Element }[] = [
 ];
 
 /** The footer's appearance switch: match the system, or keep the page light or dark. The choice
- *  is remembered, and each page applies it before its first paint (plugins/design.ts). The page
+ *  is remembered, and each page applies it before its first paint (src/layouts/Base.astro). The page
  *  arrives showing the system's, since only the visitor's browser knows theirs, and
  *  `<choco-theme-switch>` shows theirs. */
 export function ThemeSwitch() {

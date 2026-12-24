@@ -2,36 +2,12 @@
 import { App } from "../App";
 import { LINKS } from "../data/links";
 import Base from "../layouts/Base.astro";
+import { PAGES } from "../lib/head";
 import { posts } from "../lib/posts";
-
-const url = new URL(Astro.url.pathname, Astro.site);
 ---
 
-<Base title="Enrico Ghirardi">
-	<Fragment slot="head">
-		<meta
-			name="description"
-			content="Enrico Ghirardi is a software engineer into security, who also loves UX and UI design and illustration."
-		/>
-		<link rel="canonical" href={url} />
-		<meta property="og:type" content="website" />
-		<meta property="og:url" content={url} />
-		<meta property="og:site_name" content="choco.me" />
-		<meta property="og:title" content="Enrico Ghirardi" />
-		<meta
-			property="og:description"
-			content="Software engineer into security, who also loves UX and UI design and illustration."
-		/>
-		<meta property="og:image" content={new URL("/og.png", Astro.site)} />
-		<meta property="og:image:width" content="1200" />
-		<meta property="og:image:height" content="630" />
-		<meta
-			property="og:image:alt"
-			content="Hi, I'm Enrico: the hello beside a box of pralines with one left, and a chocolate bar who ate the rest"
-		/>
-		<meta name="twitter:card" content="summary_large_image" />
-		{/* How Mastodon verifies the profile's link to choco.me. */}
-		<link rel="me" href={LINKS.mastodon} />
-	</Fragment>
+<Base head={PAGES.home}>
+	{/* How Mastodon verifies the profile's link to choco.me. */}
+	<link slot="head" rel="me" href={LINKS.mastodon} />
 	<App posts={await posts()} />
 </Base>

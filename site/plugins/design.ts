@@ -106,11 +106,14 @@ function themed(
 }
 
 /** The page's appearance: the system's, or the one chosen (`data-theme`), which every colour token
- *  follows through light-dark(). */
+ *  follows through light-dark(). On paper it's light. */
 const colorScheme = [
+	":root{color-scheme:light}",
+	"@media screen{",
 	":root{color-scheme:light dark}",
 	':root[data-theme="light"]{color-scheme:light}',
 	':root[data-theme="dark"]{color-scheme:dark}',
+	"}",
 ];
 
 /** A theme's rules for `scope`: each colour once, with `declarations`, as light-dark() of its two
