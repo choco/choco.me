@@ -31,6 +31,10 @@
 	letter-spacing: var(--tracking);
 	text-wrap: pretty;
 }
+.head,
+.body {
+	overflow-wrap: anywhere;
+}
 /* At night, a step lighter and looser: light text on a dark ground reads heavier. */
 @media (prefers-color-scheme: dark) {
 	:root:not([data-theme="light"]) .body {
@@ -48,8 +52,7 @@
 .body > * + * {
 	margin-top: 1.2em;
 }
-.body h2,
-.body h3 {
+.body :is(h1, h2, h3, h4, h5, h6) {
 	margin-top: 2em;
 	color: var(--ink);
 	font-weight: 650;
@@ -57,11 +60,21 @@
 	letter-spacing: normal;
 	text-wrap: balance;
 }
-.body h2 {
+.body :is(h1, h2) {
 	font-size: 26px;
 }
 .body h3 {
 	font-size: 20px;
+}
+.body h4 {
+	font-size: 18px;
+}
+.body h5 {
+	font-size: 16px;
+}
+.body h6 {
+	color: var(--ink-muted);
+	font-size: 14px;
 }
 .body a {
 	text-decoration: underline;
@@ -82,8 +95,23 @@
 .body li + li {
 	margin-top: 0.4em;
 }
+.body li:has(> p) + li,
+.body :is(li, blockquote) > * + *,
+.body li > :is(pre, blockquote, table) {
+	margin-top: 0.8em;
+}
 .body li::marker {
 	color: var(--tint);
+}
+/* A task's box hangs where a bullet would. */
+.body :global(.task-list-item) {
+	list-style: none;
+}
+.body :global(.task-list-item) input {
+	width: 1em;
+	height: 1em;
+	margin: 0 0.15em 0 -1.4em;
+	vertical-align: -0.1em;
 }
 .body blockquote {
 	padding-left: 1em;
@@ -98,6 +126,7 @@
 }
 .body :not(pre) > code {
 	padding: 0.1em 0.35em;
+	border: 1px solid var(--row-line);
 	border-radius: var(--radius-sm);
 	background: var(--surface);
 }
@@ -109,8 +138,43 @@
 	background: var(--surface);
 	line-height: 1.5;
 }
+/* As a block, a table wider than the page scrolls inside itself. Its words stay whole: broken
+   anywhere, they would let every column shrink to a letter. */
+.body table {
+	display: block;
+	overflow-x: auto;
+	border-collapse: collapse;
+	font-size: 16px;
+	line-height: 1.5;
+	overflow-wrap: normal;
+}
+.body :is(th, td) {
+	padding: 12px 18px 12px 4px;
+	border-bottom: 2px dashed var(--row-line);
+	text-align: left;
+}
+.body th {
+	color: var(--ink);
+	font-weight: 650;
+}
 .body img {
 	border-radius: var(--radius-md);
+}
+
+/* Astro's footnotes come after a heading of their own, marked to be read out and not shown. */
+.body [data-footnotes] {
+	margin-top: 3em;
+	padding-top: 1.5em;
+	border-top: 2px dashed var(--row-line);
+	font-size: 16px;
+}
+.body :global(.sr-only) {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
 }
 
 @media (max-width: 640px) {

@@ -7,12 +7,25 @@ export default defineConfig({
 	site: "https://choco.me",
 	outDir: "../build/site",
 	integrations: [licences(), solid()],
-	// The writing's code isn't highlighted: Shiki colours it with inline styles of its own, which
-	// the policy below would have to allow.
-	markdown: { syntaxHighlight: false },
+	markdown: {
+		// Shiki colours each word with a style attribute, which the policy below allows, though Astro
+		// warns at every build that it doesn't. Both themes read at 4.5:1 or more on `surface`.
+		shikiConfig: {
+			themes: { light: "github-light-default", dark: "catppuccin-mocha" },
+			defaultColor: "light-dark()",
+			transformers: [
+				{
+					// The block's own colours are the site's (Article.module.css).
+					pre(node) {
+						delete node.properties.style;
+					},
+				},
+			],
+		},
+	},
 	security: {
 		// A page loads only its own files, frames and posts nothing, and no script writes HTML. Style
-		// attributes are the components' own: positions and colours set as they render.
+		// attributes are the components' own, positions and colours set as they render, and Shiki's.
 		csp: {
 			directives: [
 				"default-src 'none'",
