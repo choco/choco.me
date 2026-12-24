@@ -49,23 +49,33 @@ const products = readdirSync(vendor, { withFileTypes: true })
 	}));
 type Product = (typeof products)[number];
 
-// The weight each variable face's stand-ins are sized at: the text a late face would move most, the
-// hello in Gluten, the notes in Shantell Sans and paragraphs in the rest.
+// The weight the stand-ins of each face with a range of them are sized at: the text a late face would
+// move most, the hello in Gluten and paragraphs in the rest.
 const MATCHED_AT: Record<string, number> = {
 	Gluten: 900,
 	Onest: 400,
-	"Shantell Sans": 500,
 	Figtree: 400,
+};
+
+// Arial Black's metrics, which Capsize has none of, as its unpack package reads them from the font.
+const arialBlack = {
+	familyName: "Arial Black",
+	fullName: "Arial Black",
+	postscriptName: "Arial-Black",
+	ascent: 2254,
+	descent: -634,
+	lineGap: 0,
+	unitsPerEm: 2048,
+	xWidthAvg: 1133,
 };
 
 const read = (file: string): Tokens => JSON.parse(readFileSync(file, "utf8"));
 
-/** The face a design system type style draws with: its family's font file, and the axes the style
- *  sets it at, its weight among them. */
+/** The face a design system type style draws with: its family's font file, and the style's weight. */
 export function styleFace(name: string): {
 	family: string;
 	file: string;
-	axes: Record<string, number>;
+	weight: number;
 } {
 	const tokens = read(choco.tokens);
 	const group = tokens.type.groups.find((group) =>
@@ -79,15 +89,9 @@ export function styleFace(name: string): {
 	return {
 		family: font.family,
 		file: choco.design + font.file,
-		axes: { ...tokens.type.variations?.[group.family], wght: style.fontWeight },
+		weight: style.fontWeight,
 	};
 }
-
-// A family's axis values as font-variation-settings.
-const settings = (tokens: Tokens, family: string) =>
-	Object.entries(tokens.type.variations?.[family] ?? {})
-		.map(([tag, value]) => `"${tag}" ${value}`)
-		.join(", ") || "normal";
 
 // A value that names another token, such as "{cocoa}", is that token's variable.
 const css = (value: string) =>
@@ -155,26 +159,23 @@ function themeRules(
 }
 
 /** The type styles as classes within `scope`, in the components layer so a component's own module
- *  sets over them. Each sets its tracking and its family's axes, normal if it has none, so a
- *  product's style replaces choco.me's of the same name whole. */
+ *  sets over them. Each sets its tracking, normal if it has none, so a product's style replaces
+ *  choco.me's of the same name whole. */
 const typeClasses = (tokens: Tokens, scope: string) =>
 	`@layer components{${tokens.type.groups
 		.flatMap(({ family, styles }) =>
 			styles.map(
 				(style) =>
-					`${scope}.${style.name}{font:${style.fontWeight} ${style.fontSize}/${style.lineHeight} var(--family-${family});font-variation-settings:var(--variations-${family});letter-spacing:${style.letterSpacing ?? "normal"}}`,
+					`${scope}.${style.name}{font:${style.fontWeight} ${style.fontSize}/${style.lineHeight} var(--family-${family});letter-spacing:${style.letterSpacing ?? "normal"}}`,
 			),
 		)
 		.join("")}}`;
 
-/** Each family's stack as --family-<name>, and its axis values as --variations-<name>, which the
- *  `font` shorthand resets: a rule setting a family with it sets them after it. A product's scope
- *  swaps both for its own. */
-const familyVariables = (tokens: Tokens, stacks: Record<string, string>) =>
-	Object.entries(stacks).flatMap(([family, stack]) => [
-		`--family-${family}:${stack}`,
-		`--variations-${family}:${settings(tokens, family)}`,
-	]);
+/** Each family's stack as --family-<name>, which a product's scope swaps for its own. */
+const familyVariables = (stacks: Record<string, string>) =>
+	Object.entries(stacks).map(
+		([family, stack]) => `--family-${family}:${stack}`,
+	);
 
 const declare = (tokens: Token[]) =>
 	tokens.map(({ name, value }) => `--${name}:${value}`);
@@ -198,35 +199,39 @@ export function instance(font: Buffer, variationAxes: Axes): Promise<Buffer> {
 	return subsetFont(font, "", options);
 }
 
-/** Stand-ins for a face while it loads: local fonts sized and spaced to the face's metrics, at the
- *  axes its family is set at, so the swap to it moves nothing. Their @font-face rules, and the
- *  face's stack with them after it. */
-async function standIns(
-	font: Font,
-	file: string,
-	stack: string,
-	axes: Record<string, number>,
-) {
+/** Stand-ins for a face while it loads: local fonts sized and spaced to the face's metrics, at its
+ *  one weight or the one MATCHED_AT names, so the swap to it moves nothing. Their @font-face
+ *  rules, and the face's stack with them after it. */
+async function standIns(font: Font, file: string, stack: string) {
 	let source: Buffer = readFileSync(file);
 	if (font.weight.includes(" ")) {
 		const wght = MATCHED_AT[font.family];
 		if (wght === undefined)
 			throw new Error(`no weight to size ${font.family}'s stand-ins at`);
-		source = await instance(source, { ...axes, wght });
+		source = await instance(source, { wght });
 	}
 	const metrics = await fromBuffer(source);
 	const locals =
 		stack.split(", ").at(-1) === "serif"
 			? [georgia, notoSerif]
 			: [arial, roboto];
-	const { fontFamily, fontFaces } = createFontStack([
-		{ ...metrics, familyName: font.family },
-		...locals,
-	]);
+	const face = { ...metrics, familyName: font.family };
+	const { fontFamily, fontFaces } = createFontStack([face, ...locals]);
 	// createFontStack lists the face, then a stand-in for each local font, then the locals.
 	const named = fontFamily.split(", ").slice(1, 1 + locals.length);
 	const [first, ...rest] = stack.split(", ");
-	return { faces: fontFaces, stack: [first, ...named, ...rest].join(", ") };
+	if (font.family !== "Gluten")
+		return { faces: fontFaces, stack: [first, ...named, ...rest].join(", ") };
+	// Gluten is so wide and low that Arial, sized to its width, stands tall enough to run into the
+	// line above. Arial Black is nearer its proportions, where the system has it; its weight is
+	// declared so the browser doesn't embolden it.
+	const black = createFontStack([face, arialBlack], {
+		fontFaceProperties: { fontWeight: font.weight },
+	});
+	return {
+		faces: `${black.fontFaces}\n${fontFaces}`,
+		stack: [first, '"Gluten Fallback"', ...named, ...rest].join(", "),
+	};
 }
 
 /** Each family's stack with its face's stand-ins, and their @font-face rules. A family whose face
@@ -240,12 +245,7 @@ async function families(tokens: Tokens, dir: string, fonts: Font[]) {
 			stacks[key] = stack;
 			continue;
 		}
-		const fitted = await standIns(
-			font,
-			dir + font.file,
-			stack,
-			tokens.type.variations?.[key] ?? {},
-		);
+		const fitted = await standIns(font, dir + font.file, stack);
 		faces.push(fitted.faces);
 		stacks[key] = fitted.stack;
 	}
@@ -272,7 +272,7 @@ function chocoCss(tokens: Tokens, { faces, stacks }: Families): string {
 		...colorScheme,
 		...themeRules(file, tokens, ":root", [
 			...declare(plain),
-			...familyVariables(tokens, stacks),
+			...familyVariables(stacks),
 		]),
 		typeClasses(tokens, ""),
 		"",
@@ -297,7 +297,7 @@ function productCss(
 		...faces,
 		...themeRules(file, tokens, product.scope, [
 			...declare(tokens.radius?.tokens ?? []),
-			...familyVariables(tokens, stacks),
+			...familyVariables(stacks),
 			"font-family:var(--family-text)",
 			"color:var(--ink)",
 		]),

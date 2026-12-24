@@ -135,7 +135,6 @@
 	margin-top: -24px;
 	color: var(--lavender);
 	font: 500 15px / 1.2 var(--family-note);
-	font-variation-settings: var(--variations-note);
 	text-align: center;
 	opacity: 0.8;
 }

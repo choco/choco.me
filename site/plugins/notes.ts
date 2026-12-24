@@ -13,7 +13,7 @@ interface Letter {
 	dy: number;
 }
 
-// How far the notes bounce, on Shantell Sans' bounce axis.
+// How far the notes bounce, on Shantell Sans' bounce axis: at most what design/fonts/ keeps of it.
 const BOUNCE = 70;
 // How far the first and last letters' boxes reach past their ink.
 const MARGIN = 0.3;
@@ -77,10 +77,8 @@ async function read(notes: Record<string, readonly string[]>): Promise<{
 	font: string;
 	lines: Record<string, Letter[]>;
 }> {
-	const { family, file, axes } = styleFace("note");
-	// The face as a note sets it, but keeping the bounce axis, to read how far each glyph moves.
+	const { family, file, weight } = styleFace("note");
 	const sfnt = await instance(readFileSync(file), {
-		...axes,
 		BNCE: { min: 0, max: BOUNCE },
 	});
 	const shantell = new Face(new Blob(sfnt));
@@ -92,7 +90,7 @@ async function read(notes: Record<string, readonly string[]>): Promise<{
 			.flat()
 			.map((line) => [line, letters(font, lifted, shantell.upem, line)]),
 	);
-	return { font: `${axes.wght} 1em "${family}"`, lines };
+	return { font: `${weight} 1em "${family}"`, lines };
 }
 
 /** src/data/note-letters.json: each line of the notes in src/data/notes.ts, as its letters,
