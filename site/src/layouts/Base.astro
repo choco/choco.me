@@ -76,6 +76,11 @@ const url = new URL(Astro.url.pathname, Astro.site);
 			};
 			addEventListener("storage", apply);
 			addEventListener("pageshow", (event) => event.persisted && apply());
+			// Only a link within the page scrolls smoothly (main.css). WebKit finds its place on a page
+			// arrived at after the page has loaded, so nothing earlier than a click tells the two apart.
+			addEventListener("click", ({ target }) => {
+				if (target.closest('a[href^="#"]')) dataset.smooth = "";
+			});
 			// Last, as it throws where storage is refused (blocked site data).
 			apply();
 		</script>

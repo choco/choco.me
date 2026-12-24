@@ -81,16 +81,16 @@
 	   background there instead whenever it has one, so the page's ground is Page's. */
 	html {
 		background: var(--ground);
-		scroll-behavior: smooth;
 		line-height: normal;
 		-webkit-tap-highlight-color: transparent;
 	}
 	html[data-near-end] {
 		background: var(--cocoa);
 	}
-	@media (prefers-reduced-motion: reduce) {
-		html {
-			scroll-behavior: auto;
+	/* A link within the page scrolls to its place; one from another page arrives there at once. */
+	@media (prefers-reduced-motion: no-preference) {
+		html[data-smooth] {
+			scroll-behavior: smooth;
 		}
 	}
 	body {
