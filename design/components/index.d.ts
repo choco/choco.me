@@ -4,7 +4,7 @@ import h from "@solidjs/h";
 /** The custom elements that give the components their behaviour, by tag: each one's class is
  *  beside the component that renders it. Every page defines them, and so does the design system's
  *  bundle. */
-declare const ELEMENTS: Record<"choco-clearance" | "choco-mascot" | "choco-near-end" | "choco-note" | "choco-theme-switch", CustomElementConstructor>;
+declare const ELEMENTS: Record<"choco-clearance" | "choco-mascot" | "choco-near-end" | "choco-note" | "choco-theme-switch" | "choco-year", CustomElementConstructor>;
 type Tags = Record<keyof typeof ELEMENTS, JSX.HTMLAttributes<HTMLElement>>;
 declare module "@solidjs/web" {
   namespace JSX {

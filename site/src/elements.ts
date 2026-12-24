@@ -1,5 +1,6 @@
 import type { JSX } from "@solidjs/web";
 import { Clearance } from "./components/Doodles.element";
+import { Year } from "./components/Footer.element";
 import { Mascot } from "./components/Mascot.element";
 import { Note } from "./components/Note.element";
 import { NearEnd } from "./components/Page.element";
@@ -24,6 +25,7 @@ const ELEMENTS = define({
 	"choco-near-end": NearEnd,
 	"choco-note": Note,
 	"choco-theme-switch": ThemeSwitch,
+	"choco-year": Year,
 });
 
 type Tags = Record<keyof typeof ELEMENTS, JSX.HTMLAttributes<HTMLElement>>;

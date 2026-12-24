@@ -219,3 +219,9 @@ test.describe("a saved theme", () => {
 		await expectTheme(page, "dark");
 	});
 });
+
+test("shows the visitor's year", async ({ page }) => {
+	await page.clock.setFixedTime(new Date(2040, 5, 1));
+	await page.goto("/");
+	await expect(page.getByText("© 2040 Enrico Ghirardi")).toHaveCount(1);
+});

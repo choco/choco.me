@@ -97,7 +97,8 @@ export function Footer(props: FooterProps) {
 					</div>
 					<div class={styles.meta}>
 						<span class={["small", styles.copyright]}>
-							{`© ${new Date().getFullYear()} Enrico Ghirardi`}
+							© <choco-year>{new Date().getFullYear()}</choco-year> Enrico
+							Ghirardi
 							<span class={styles.metaDot}> · </span>
 							<span class={styles.made}>
 								made with{" "}
