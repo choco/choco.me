@@ -1,5 +1,12 @@
+/* Skipped while it's out of view: its animations keep the system's compositor busy wherever they
+   are. The intrinsic height is the drawn one less the padding, rounded up so the page's end is
+   within reach. The padding keeps the tilted note, which rises above the surface, from being
+   clipped. */
 .footer {
 	position: relative;
+	padding-top: 24px;
+	content-visibility: auto;
+	contain-intrinsic-height: auto 593px;
 }
 .surface {
 	position: relative;
@@ -135,6 +142,9 @@
 
 /* On phones the footer is one centred column; the marshmallows are the break before the meta row. */
 @media (max-width: 640px) {
+	.footer {
+		contain-intrinsic-height: auto 808px;
+	}
 	.note {
 		top: 10px;
 		left: 16px;

@@ -22,11 +22,10 @@ function obstacles(root: HTMLElement): DOMRect[] {
 }
 
 /** `<choco-clearance>` (`Cleared`): hides each scattered thing inside it that would overlap text
- *  or a marked drawing (`data-clear`), once it's laid out and again when the window's width
- *  changes or the web fonts reflow its text; then shows the layers. */
+ *  or a marked drawing (`data-clear`), once it's laid out and again when its size changes or the
+ *  web fonts reflow its text; then shows the layers. */
 export class Clearance extends HTMLElement {
-	#frame = 0;
-	#width = 0;
+	#size = new ResizeObserver(() => this.#check());
 
 	connectedCallback() {
 		// A check reads each spot's reach from the stylesheet, which the page's script can run
@@ -37,35 +36,21 @@ export class Clearance extends HTMLElement {
 
 	disconnectedCallback() {
 		window.removeEventListener("load", this.#start);
-		cancelAnimationFrame(this.#frame);
-		document.fonts.removeEventListener("loadingdone", this.#schedule);
-		window.removeEventListener("resize", this.#resized);
+		this.#size.disconnect();
+		document.fonts.removeEventListener("loadingdone", this.#check);
 	}
 
 	#start = () => {
-		this.#width = window.innerWidth;
-		this.#schedule();
+		this.#size.observe(this);
 		// Each time faces finish loading, not once at document.fonts.ready: a face can arrive after
 		// the page has loaded, as a note's does when the note asks for it.
-		document.fonts.addEventListener("loadingdone", this.#schedule);
-		window.addEventListener("resize", this.#resized);
-	};
-
-	#schedule = () => {
-		cancelAnimationFrame(this.#frame);
-		this.#frame = requestAnimationFrame(() => this.#check());
-	};
-
-	// Only the width moves anything; a phone's toolbar sliding away resizes the window too.
-	#resized = () => {
-		if (window.innerWidth === this.#width) return;
-		this.#width = window.innerWidth;
-		this.#schedule();
+		document.fonts.addEventListener("loadingdone", this.#check);
 	};
 
 	// Every measure comes before any change, so the page is laid out once per check. A clash only
-	// hides a spot (visibility), so a hidden spot still measures where it is.
-	#check() {
+	// hides a spot (visibility), so a hidden spot still measures where it is, and the size this is
+	// observed for stays as it was.
+	#check = () => {
 		const spots = [...this.querySelectorAll<HTMLElement>("[data-spot]")];
 		const boxes = obstacles(this);
 		const clashes = spots.map((spot) => {
@@ -96,5 +81,5 @@ export class Clearance extends HTMLElement {
 			spot.toggleAttribute("data-clash", clashes[i]);
 		for (const layer of this.querySelectorAll<HTMLElement>("[data-doodles]"))
 			layer.dataset.ready = "";
-	}
+	};
 }

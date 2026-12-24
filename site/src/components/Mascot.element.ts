@@ -2,20 +2,30 @@
  *  follow the pointer while it's on screen, unless the visitor asks for less motion. */
 export class Mascot extends HTMLElement {
 	#frame = 0;
-	#onScreen?: IntersectionObserver;
+	#lessMotion = matchMedia("(prefers-reduced-motion: reduce)");
+	#onScreen = new IntersectionObserver(([entry]) => {
+		if (entry.isIntersecting)
+			window.addEventListener("pointermove", this.#look, { passive: true });
+		else window.removeEventListener("pointermove", this.#look);
+	});
 
 	connectedCallback() {
-		if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-		this.#onScreen = new IntersectionObserver(([entry]) => {
-			if (entry.isIntersecting)
-				window.addEventListener("pointermove", this.#look, { passive: true });
-			else window.removeEventListener("pointermove", this.#look);
-		});
-		this.#onScreen.observe(this);
+		this.#lessMotion.addEventListener("change", this.#follow);
+		this.#follow();
 	}
 
 	disconnectedCallback() {
-		this.#onScreen?.disconnect();
+		this.#lessMotion.removeEventListener("change", this.#follow);
+		this.#stop();
+	}
+
+	#follow = () => {
+		if (this.#lessMotion.matches) this.#stop();
+		else this.#onScreen.observe(this);
+	};
+
+	#stop() {
+		this.#onScreen.disconnect();
 		cancelAnimationFrame(this.#frame);
 		window.removeEventListener("pointermove", this.#look);
 	}

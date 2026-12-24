@@ -8,9 +8,9 @@
 	transition: background-color 300ms ease;
 }
 
-/* The hot cocoa, well clear of the page's content. */
+/* The hot cocoa, well clear of the page's content, with the footer's own padding on top of this. */
 .footer {
-	margin-top: 120px;
+	margin-top: 96px;
 }
 
 /* The page's lower half, which the viewport's middle line is in while the page is scrolled nearer
@@ -24,6 +24,6 @@
 
 @media (max-width: 640px) {
 	.footer {
-		margin-top: 24px;
+		margin-top: 0;
 	}
 }
